@@ -112,7 +112,7 @@ export default function Hero() {
             Get in Touch
           </motion.a>
           <motion.a
-            href="/assets/resume.pdf"
+            href="/assets/Harsh_Mayekar_Resume.pdf"
             download="Harsh_Mayekar_Resume.pdf"
             className={styles.btnSecondary}
             whileHover={{ scale: 1.04, y: -3 }}
