@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import useTypewriter, { WORDS } from '../hooks/useTypewriter'
 import { BrandIcon } from '../data/icons'
 import HangingIdCard from './HangingIdCard'
@@ -13,44 +13,19 @@ const container = {
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 }
 
-const socialBarVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
-      delay: 0.55,
-      delayChildren: 0.72,
-      staggerChildren: 0.08,
-    },
-  },
-}
-
-const socialItemVariants = {
-  hidden: { opacity: 0, y: 18, scale: 0.55, rotate: -12 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    rotate: 0,
-    transition: { type: 'spring', stiffness: 320, damping: 18 },
-  },
-}
-
 /* ── Social links data ── */
 const SOCIALS = [
-  { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919372972446', cls: 'whatsapp' },
-  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/harsh-mayekar/', cls: 'linkedin' },
-  { id: 'gmail', label: 'Email', href: 'mailto:hvpharsh0801@gmail.com', cls: 'email' },
-  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@harshmayekar6641', cls: 'youtube' },
-  { id: 'github', label: 'GitHub', href: 'https://github.com/hmcommits', cls: 'github' },
+  { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919372972446', cls: 'whatsapp', brandColor: '#25d366', brandGlow: 'rgba(37, 211, 102, 0.5)' },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/harsh-mayekar/', cls: 'linkedin', brandColor: '#0a66c2', brandGlow: 'rgba(10, 102, 194, 0.52)' },
+  { id: 'gmail', label: 'Email', href: 'mailto:hvpharsh0801@gmail.com', cls: 'email', brandColor: '#ea4335', brandGlow: 'rgba(234, 67, 53, 0.48)' },
+  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@harshmayekar6641', cls: 'youtube', brandColor: '#ff0000', brandGlow: 'rgba(255, 0, 0, 0.5)' },
+  { id: 'github', label: 'GitHub', href: 'https://github.com/hmcommits', cls: 'github', brandColor: '#333b44', brandGlow: 'rgba(240, 246, 252, 0.35)' },
 ]
 
 /* ── Main Hero component ── */
 export default function Hero() {
   const typedWord = useTypewriter()
+  const reducedMotion = useReducedMotion()
 
   return (
     <section className={styles.hero} id="hero">
@@ -141,27 +116,74 @@ export default function Hero() {
         {/* Social bar */}
         <motion.div
           className={`${styles.socialBar} glass-card`}
-          variants={socialBarVariants}
-          initial="hidden"
-          animate="show"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.28 }}
         >
           <span className={styles.socialLabel}>Connect</span>
           <div className={styles.socialIcons}>
-            {SOCIALS.map((s) => (
-              <motion.a
-                key={s.id}
-                href={s.href}
-                target={s.href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className={`${styles.socialIcon} ${styles[s.cls]}`}
-                variants={socialItemVariants}
-                whileHover={{ y: -5, scale: 1.14 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <BrandIcon name={s.id} />
-              </motion.a>
-            ))}
+            {SOCIALS.map((s, idx) => {
+              const itemDelay = 0.45 + idx * 0.1
+              return (
+                <motion.a
+                  key={s.id}
+                  href={s.href}
+                  target={s.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className={`${styles.socialIcon} ${styles[s.cls]}`}
+                  initial={{ opacity: 0, y: 20, scale: 0.5, rotate: -14 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    rotate: 0,
+                    ...(reducedMotion
+                      ? {}
+                      : {
+                          boxShadow: [
+                            '0 0 0 rgba(0,0,0,0)',
+                            `0 6px 22px ${s.brandGlow}`,
+                            `0 6px 22px ${s.brandGlow}`,
+                            '0 0 0 rgba(0,0,0,0)',
+                          ],
+                        }),
+                  }}
+                  transition={{
+                    opacity: { duration: 0.3, delay: itemDelay },
+                    y: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
+                    scale: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
+                    rotate: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
+                    boxShadow: { duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay },
+                  }}
+                  whileHover={{ y: -5, scale: 1.14 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {!reducedMotion && (
+                    <motion.span
+                      className={styles.socialEntranceFill}
+                      aria-hidden="true"
+                      style={{ background: s.brandColor }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: [0, 1, 1, 0] }}
+                      transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
+                    />
+                  )}
+                  <motion.span
+                    className={styles.socialGlyph}
+                    initial={reducedMotion ? false : { color: '#8892b0' }}
+                    animate={
+                      reducedMotion
+                        ? undefined
+                        : { color: ['#8892b0', '#ffffff', '#ffffff', '#8892b0'] }
+                    }
+                    transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
+                  >
+                    <BrandIcon name={s.id} />
+                  </motion.span>
+                </motion.a>
+              )
+            })}
           </div>
         </motion.div>
       </aside>

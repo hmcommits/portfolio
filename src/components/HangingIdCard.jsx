@@ -67,91 +67,145 @@ function FlipIcon() {
   )
 }
 
-/* All-red folded strap cuff, D-ring, swivel & lobster clasp matching reference photo */
+/* Premium crimson-gold stitched cuff, beveled ruby-titanium D-ring, knurled swivel & faceted clasp */
 function RedLanyardHardware() {
   return (
     <div className={styles.claspAssembly} aria-hidden="true">
-      <svg className={styles.claspSvg} viewBox="0 0 48 70" fill="none">
+      <svg className={styles.claspSvg} viewBox="0 0 52 76" fill="none">
         <defs>
+          {/* Folded satin/twill ribbon cuff gradient */}
           <linearGradient id="cuffFabricRed" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#520608" />
-            <stop offset="18%" stopColor="#8a1114" />
-            <stop offset="50%" stopColor="#a8181c" />
-            <stop offset="82%" stopColor="#8a1114" />
-            <stop offset="100%" stopColor="#520608" />
+            <stop offset="0%" stopColor="#3c0306" />
+            <stop offset="14%" stopColor="#851015" />
+            <stop offset="32%" stopColor="#a81920" />
+            <stop offset="50%" stopColor="#65090e" />
+            <stop offset="68%" stopColor="#a81920" />
+            <stop offset="86%" stopColor="#851015" />
+            <stop offset="100%" stopColor="#3c0306" />
           </linearGradient>
-          <pattern id="cuffRibs" width="30" height="3" patternUnits="userSpaceOnUse">
-            <rect width="30" height="1" fill="rgba(255,255,255,0.08)" />
-            <rect y="1" width="30" height="2" fill="rgba(0,0,0,0.28)" />
+          <pattern id="cuffRibs" width="32" height="3" patternUnits="userSpaceOnUse">
+            <rect width="32" height="1" fill="rgba(255,255,255,0.08)" />
+            <rect y="1" width="32" height="2" fill="rgba(0,0,0,0.34)" />
           </pattern>
-          <linearGradient id="redMetal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ff796e" />
-            <stop offset="30%" stopColor="#d32f2f" />
-            <stop offset="68%" stopColor="#861215" />
-            <stop offset="100%" stopColor="#420608" />
+
+          {/* Machined anodized ruby-titanium metal gradients */}
+          <linearGradient id="rubyMetalDiag" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ffb3ac" />
+            <stop offset="22%" stopColor="#e53935" />
+            <stop offset="55%" stopColor="#8c1116" />
+            <stop offset="82%" stopColor="#460508" />
+            <stop offset="100%" stopColor="#9e191e" />
           </linearGradient>
-          <linearGradient id="redMetalVert" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#5c080a" />
-            <stop offset="28%" stopColor="#e53935" />
-            <stop offset="52%" stopColor="#ff8a80" />
-            <stop offset="76%" stopColor="#c62828" />
-            <stop offset="100%" stopColor="#4a0608" />
+          <linearGradient id="rubyMetalVert" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2e0305" />
+            <stop offset="22%" stopColor="#a8181f" />
+            <stop offset="46%" stopColor="#ff9a91" />
+            <stop offset="62%" stopColor="#d32f2f" />
+            <stop offset="84%" stopColor="#66080d" />
+            <stop offset="100%" stopColor="#2a0204" />
           </linearGradient>
+          <linearGradient id="rubyBevelEdge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffc7c2" />
+            <stop offset="50%" stopColor="#d32f2f" />
+            <stop offset="100%" stopColor="#52060a" />
+          </linearGradient>
+          <radialGradient id="rubyRivet" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#ffd8d4" />
+            <stop offset="40%" stopColor="#d32f2f" />
+            <stop offset="100%" stopColor="#330306" />
+          </radialGradient>
         </defs>
 
-        {/* Red anodized D-ring */}
+        {/* Beveled anodized ruby-crimson D-ring with inner highlight channel */}
         <path
-          d="M12.5 13.5 H35.5 V20.5 C35.5 26.8 30.4 31 24 31 C17.6 31 12.5 26.8 12.5 20.5 Z"
-          stroke="url(#redMetal)"
-          strokeWidth="3.2"
+          d="M13 14.5 H39 V22 C39 29.2 33.2 33.8 26 33.8 C18.8 33.8 13 29.2 13 22 Z"
+          stroke="url(#rubyMetalDiag)"
+          strokeWidth="3.8"
           strokeLinejoin="round"
         />
-
-        {/* Folded & stitched red nylon loop cuff gripping top bar of D-ring */}
-        <rect x="9" y="0" width="30" height="16.5" rx="2" fill="url(#cuffFabricRed)" />
-        <rect x="9" y="0" width="30" height="16.5" rx="2" fill="url(#cuffRibs)" />
-        <line x1="9" y1="11.5" x2="39" y2="11.5" stroke="#2c0203" strokeWidth="1.4" />
-        <line x1="10" y1="12.7" x2="38" y2="12.7" stroke="rgba(255, 138, 128, 0.3)" strokeWidth="0.8" strokeDasharray="2 1.5" />
-
-        {/* Swivel collar & head */}
-        <rect x="21" y="28.5" width="6" height="3" rx="1.2" fill="url(#redMetalVert)" />
-        <rect x="18" y="31" width="12" height="5" rx="2" fill="url(#redMetalVert)" stroke="#ff8a80" strokeOpacity="0.35" strokeWidth="0.6" />
-        <rect x="19.5" y="35.8" width="9" height="3" rx="1" fill="url(#redMetalVert)" />
-
-        {/* Lobster clasp body + thumb trigger tab on right */}
         <path
-          d="M19.5 38.5 H28.5 L31.2 46.5 C31.6 47.9 30.6 49.2 29.1 49.2 H18.9 C17.4 49.2 16.4 47.9 16.8 46.5 Z"
-          fill="url(#redMetal)"
-          stroke="#ff8a80"
-          strokeOpacity="0.32"
-          strokeWidth="0.6"
-        />
-        <path
-          d="M30.2 43.2 H35.2 C36.6 43.2 37.5 44.1 37.5 45.4 C37.5 46.7 36.6 47.6 35.2 47.6 H29.8 Z"
-          fill="url(#redMetal)"
-          stroke="#ff8a80"
-          strokeOpacity="0.35"
-          strokeWidth="0.6"
-        />
-
-        {/* Hinged spring gate arm on left + J-hook passing through card punch hole */}
-        <path
-          d="M27.6 49.2 C31.2 52.8 31.2 61.5 26.2 64.8 C22.5 67.2 17.5 65.4 16.5 61.4 C15.8 58.6 17.2 55.6 19.6 54.4"
-          stroke="url(#redMetal)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M18.4 49.2 L16.2 57.2"
-          stroke="url(#redMetalVert)"
-          strokeWidth="3.1"
-          strokeLinecap="round"
-        />
-        {/* Specular clasp ridge highlights */}
-        <path
-          d="M28.6 52.2 C30.4 55.5 29.8 61.4 25.8 63.8"
-          stroke="rgba(255, 195, 190, 0.5)"
+          d="M14.2 21.8 C14.2 28.2 19.4 32.6 26 32.6 C32.6 32.6 37.8 28.2 37.8 21.8"
+          stroke="rgba(255, 200, 195, 0.45)"
           strokeWidth="0.9"
+          strokeLinecap="round"
+        />
+
+        {/* Folded nylon ribbon keeper cuff + double gold-thread bar-tack stitch + keeper rivet */}
+        <rect x="10" y="0" width="32" height="18" rx="2" fill="url(#cuffFabricRed)" />
+        <rect x="10" y="0" width="32" height="18" rx="2" fill="url(#cuffRibs)" />
+        {/* Edge fold creases */}
+        <line x1="15" y1="0" x2="15" y2="18" stroke="rgba(255, 209, 102, 0.35)" strokeWidth="0.8" strokeDasharray="2 1.5" />
+        <line x1="37" y1="0" x2="37" y2="18" stroke="rgba(255, 209, 102, 0.35)" strokeWidth="0.8" strokeDasharray="2 1.5" />
+        {/* Bar-tack hem seam & gold stitch */}
+        <line x1="10" y1="12.2" x2="42" y2="12.2" stroke="#220103" strokeWidth="1.6" />
+        <line x1="11" y1="13.8" x2="41" y2="13.8" stroke="rgba(255, 209, 102, 0.65)" strokeWidth="0.9" strokeDasharray="2.2 1.4" />
+        {/* Mini ruby-gold engraved keeper plate on cuff */}
+        <rect x="20" y="3.5" width="12" height="5.5" rx="1.6" fill="url(#rubyMetalVert)" stroke="#ffd166" strokeOpacity="0.45" strokeWidth="0.6" />
+        <circle cx="22.4" cy="6.25" r="0.8" fill="#ffd166" opacity="0.7" />
+        <circle cx="29.6" cy="6.25" r="0.8" fill="#ffd166" opacity="0.7" />
+
+        {/* Stepped knurled swivel collar & flange */}
+        <rect x="22.5" y="31.5" width="7" height="3.2" rx="1.2" fill="url(#rubyMetalVert)" />
+        <rect x="18.8" y="34.2" width="14.4" height="5.4" rx="2.2" fill="url(#rubyMetalVert)" stroke="#ffb3ac" strokeOpacity="0.4" strokeWidth="0.6" />
+        {/* Fine knurled lines on swivel cylinder */}
+        <line x1="22" y1="34.8" x2="22" y2="39" stroke="rgba(30,0,2,0.45)" strokeWidth="0.8" />
+        <line x1="26" y1="34.8" x2="26" y2="39" stroke="rgba(255,220,215,0.45)" strokeWidth="0.8" />
+        <line x1="30" y1="34.8" x2="30" y2="39" stroke="rgba(30,0,2,0.45)" strokeWidth="0.8" />
+        <rect x="20.5" y="39.4" width="11" height="2.8" rx="1" fill="url(#rubyMetalVert)" />
+
+        {/* Sculpted faceted lobster clasp housing + right-side ridged thumb lever */}
+        <path
+          d="M20.5 41.8 H31.5 L34.6 50.6 C35 52.1 33.9 53.6 32.3 53.6 H19.7 C18.1 53.6 17 52.1 17.4 50.6 Z"
+          fill="url(#rubyMetalDiag)"
+          stroke="url(#rubyBevelEdge)"
+          strokeWidth="0.8"
+        />
+        {/* Inner beveled facet highlight on clasp housing */}
+        <path
+          d="M22 43.2 H30 L32 49.6 H20 Z"
+          fill="rgba(255, 255, 255, 0.08)"
+          stroke="rgba(255, 200, 195, 0.25)"
+          strokeWidth="0.5"
+        />
+        {/* Recessed metallic pivot rivet in housing center */}
+        <circle cx="26" cy="47.8" r="2.6" fill="#2a0204" stroke="#ff9a91" strokeOpacity="0.45" strokeWidth="0.6" />
+        <circle cx="26" cy="47.8" r="1.5" fill="url(#rubyRivet)" />
+
+        {/* Ergonomic ridged thumb trigger tab on right */}
+        <path
+          d="M33.2 46.5 H38.8 C40.4 46.5 41.5 47.6 41.5 49.1 C41.5 50.6 40.4 51.7 38.8 51.7 H32.8 Z"
+          fill="url(#rubyMetalDiag)"
+          stroke="#ffb3ac"
+          strokeOpacity="0.4"
+          strokeWidth="0.65"
+        />
+        <line x1="37" y1="47.4" x2="37" y2="50.8" stroke="rgba(255, 220, 215, 0.4)" strokeWidth="0.7" />
+        <line x1="39" y1="47.7" x2="39" y2="50.5" stroke="rgba(40, 0, 2, 0.5)" strokeWidth="0.7" />
+
+        {/* Hinged left spring gate + curved J-hook passing through card eyelet */}
+        <path
+          d="M30.2 53.4 C34 57.2 34 66.8 28.4 70.4 C24.2 73 18.6 71.2 17.5 66.8 C16.7 63.6 18.3 60.2 21.1 58.9"
+          stroke="url(#rubyMetalDiag)"
+          strokeWidth="3.9"
+          strokeLinecap="round"
+        />
+        <path
+          d="M19.8 53.4 L17.3 62.2"
+          stroke="url(#rubyMetalVert)"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+        {/* Bright metallic catchlights along hook curve */}
+        <path
+          d="M31.2 56.6 C33.2 60.4 32.4 66.8 28 69.4"
+          stroke="rgba(255, 215, 210, 0.62)"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
+        <path
+          d="M19.5 54.4 L17.7 60.8"
+          stroke="rgba(255, 215, 210, 0.45)"
+          strokeWidth="0.85"
           strokeLinecap="round"
         />
       </svg>
@@ -191,7 +245,7 @@ export default function HangingIdCard({ className = '' }) {
   const pointerStartRef = useRef(null)
   const didDragRef = useRef(false)
 
-  const strapLen = isCompact ? 54 : 740
+  const strapLen = isCompact ? 56 : 740
   const strapLenMv = useMotionValue(strapLen)
   const enableDrag = canDrag && !isCompact && !reducedMotion
 
@@ -207,7 +261,7 @@ export default function HangingIdCard({ className = '' }) {
       const compact = compactMq.matches
       setIsCompact(compact)
       setCanDrag(hoverMq.matches)
-      strapLenMv.set(compact ? 54 : 740)
+      strapLenMv.set(compact ? 56 : 740)
     }
 
     sync()
@@ -220,7 +274,7 @@ export default function HangingIdCard({ className = '' }) {
   }, [strapLenMv])
 
   // Dynamic lanyard strap rotation & length so strap stays locked to folded cuff during drag
-  const strapTop = useTransform(strapLenMv, (len) => -44 - len)
+  const strapTop = useTransform(strapLenMv, (len) => -49 - len)
   const strapRotate = useTransform([dragX, dragY, strapLenMv], ([cx, cy, len]) =>
     (Math.atan2(-cx, len + cy) * 180) / Math.PI
   )
