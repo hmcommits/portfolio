@@ -1,0 +1,641 @@
+/* ══════════════════════════════════════════════════
+   Hanging Lanyard ID Card — HangingIdCard.module.css
+   ══════════════════════════════════════════════════ */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 304px;
+  flex-shrink: 0;
+  overflow: visible;
+  z-index: 20;
+  user-select: none;
+}
+
+/* Entrance pendulum rig — pivots high above the card so strap + badge swing together */
+.pendulumRig {
+  position: relative;
+  width: 304px;
+  height: 416px;
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% -560px;
+  overflow: visible;
+}
+
+/* ─── Woven Lanyard Strap ─── */
+.lanyardStrap {
+  position: absolute;
+  left: 50%;
+  margin-left: -14px;
+  width: 28px;
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(
+      90deg,
+      #2b0608 0%,
+      #5d1216 18%,
+      #8b1c20 50%,
+      #5d1216 82%,
+      #2b0608 100%
+    );
+  border-left: 1px solid rgba(255, 102, 89, 0.24);
+  border-right: 1px solid rgba(255, 102, 89, 0.24);
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.55),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Center subtle woven seam */
+.lanyardStrap::after {
+  content: '';
+  position: absolute;
+  inset: 0 11px;
+  border-left: 1px dashed rgba(255, 209, 102, 0.16);
+  border-right: 1px dashed rgba(0, 0, 0, 0.35);
+}
+
+/* ─── Draggable Carrier ─── */
+.dragAnchor {
+  position: relative;
+  width: 304px;
+  height: 416px;
+  z-index: 6;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.dragAnchor:active {
+  cursor: grabbing;
+}
+.noDrag {
+  cursor: pointer;
+}
+
+/* ─── Swivel Metal Clasp (stays forward while card flips 3D) ─── */
+.claspAssembly {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.crimpCollar {
+  width: 34px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1b1d24 0%, #5b6070 30%, #8b91a3 50%, #5b6070 70%, #1b1d24 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.swivelPin {
+  width: 14px;
+  height: 7px;
+  margin-top: -1px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #272a34, #7c8294, #272a34);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.claspHook {
+  width: 12px;
+  height: 18px;
+  margin-top: -2px;
+  border-radius: 6px;
+  border: 2.5px solid #7e8598;
+  background: transparent;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* ─── Card Swing + 3D Tilt Shell ─── */
+.swingLayer {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 14px;
+  perspective: 1150px;
+}
+
+.tiltLayer {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* ─── Shared Card Face ─── */
+.cardFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  padding: 26px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(211, 47, 47, 0.24), transparent 52%),
+    radial-gradient(circle at 88% 100%, rgba(255, 102, 89, 0.12), transparent 50%),
+    linear-gradient(160deg, #1d0709 0%, #100304 56%, #180507 100%);
+  border: 1px solid rgba(255, 102, 89, 0.28);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(211, 47, 47, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(211, 47, 47, 0.22);
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+}
+
+.faceInactive {
+  pointer-events: none;
+}
+
+/* Physical slot cutout inside top of badge */
+.slotPunch {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 9px;
+  border-radius: 100px;
+  background: #080102;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
+  z-index: 3;
+}
+
+/* Specular hover glare overlay */
+.glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.7;
+  mix-blend-mode: screen;
+}
+
+/* Subtle dot texture on card plastic */
+.cardTexture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ─── Card Top Meta Row ─── */
+.cardHeader {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.brandCluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 3px 10px rgba(211, 47, 47, 0.45);
+}
+
+.passCode {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 1.2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.flipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.flipBtn:hover {
+  background: rgba(211, 47, 47, 0.26);
+  border-color: rgba(255, 102, 89, 0.5);
+  transform: translateY(-1px);
+}
+.flipBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ─── Front Portrait Frame ─── */
+.photoBox {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 212px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(211, 47, 47, 0.18), rgba(255, 102, 89, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.photoVignette {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 56px;
+  background: linear-gradient(to top, rgba(16, 3, 4, 0.78), transparent);
+  pointer-events: none;
+}
+
+.statusPill {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(12, 3, 4, 0.78);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: #d8ffe4;
+  letter-spacing: 0.4px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+.photoPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+.photoPlaceholder svg {
+  width: 44px;
+  height: 44px;
+  opacity: 0.4;
+}
+
+/* ─── Front Highlight Pills ─── */
+.highlightRow {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.highlightChip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.highlightNum {
+  color: var(--accent-gold);
+  font-weight: 800;
+}
+
+/* ─── Front Identity + QR Footer ─── */
+.identityFooter {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.identityMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cardName {
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.cardRole {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+}
+
+.cardOrg {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.qrTile {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f5f0e8;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── Back Face Content ─── */
+.statsGrid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.statTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.statEmoji {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.statValue {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: var(--gradient-type);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.statLabel {
+  font-size: 0.6rem;
+  line-height: 1.2;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.backLinks {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.backLink:hover {
+  background: rgba(211, 47, 47, 0.18);
+  border-color: rgba(255, 102, 89, 0.42);
+  transform: translateX(2px);
+}
+
+.backLinkLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.backLinkLeft svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+}
+
+.backLinkText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backLinkArrow {
+  width: 13px;
+  height: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.backFooter {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backQrText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scanLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scanSub {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: var(--text-secondary);
+}
+
+/* ─── Subtle Interactive Hint Below Card ─── */
+.hint {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ─── Mobile / Tablet adjustments ─── */
+@media (max-width: 1024px) {
+  .pendulumRig {
+    transform-origin: 50% -64px;
+  }
+
+  .lanyardStrap {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    width: 276px;
+  }
+
+  .pendulumRig,
+  .dragAnchor {
+    width: 276px;
+    height: 388px;
+  }
+
+  .photoBox {
+    height: 192px;
+  }
+
+  .cardFace {
+    padding: 25px 14px 14px;
+  }
+
+  .highlightChip {
+    font-size: 0.64rem;
+    padding: 4px 6px;
+  }
+
+  .cardName {
+    font-size: 1.04rem;
+  }
+
+  .qrTile {
+    width: 52px;
+    height: 52px;
+  }
+
+  .backLink {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+  }
+}

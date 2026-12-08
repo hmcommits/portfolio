@@ -213,133 +213,15 @@
   padding-top: 0;
 }
 
-/* ─── Achievement cards — anchored to the photo's corners ─── */
-.achievementPos {
-  position: absolute;
-  z-index: 6;
-}
-.achievementTop    { top: 16px;    left: -64px; }
-.achievementMid    { bottom: 30px;  left: -64px; }
-.achievementBottom { bottom: 100px; right: -64px; }
-
-.achievementCard {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 19px;
-  border-radius: var(--radius-md);
-  width: max-content;
-  background: rgba(10, 15, 32, 0.72);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  animation: floatCard 6s ease-in-out infinite;
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
-}
-.achievementBottom .achievementCard {
-  animation-duration: 7s;
-  animation-delay: 1.4s;
-}
-.achievementMid .achievementCard {
-  animation-duration: 8s;
-  animation-delay: 0.7s;
-}
-.achievementPos:hover .achievementCard {
-  border-color: rgba(255, 209, 102, 0.4);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 209, 102, 0.15);
-}
-@keyframes floatCard {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-9px); }
-}
-
-.achieveIcon { font-size: 1.6rem; filter: drop-shadow(0 0 8px rgba(255,209,102,0.6)); }
-.achieveInfo { display: flex; flex-direction: column; }
-.achieveNumber {
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1;
-  background: var(--gradient-type);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.achieveLabel { font-size: 0.72rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
-
-/* ─── Profile photo ─── */
-.photoWrapper {
+.idCardSlot {
   position: relative;
-  width: 290px;
-  height: 350px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  z-index: 20;
 }
-/* Rotating conic-gradient ring — falls back to a static gradient
-   in browsers without @property support */
-@property --ring-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-.photoRing {
-  position: absolute;
-  inset: -8px;
-  border-radius: var(--radius-xl);
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--bg-base), var(--bg-base)) padding-box,
-    conic-gradient(from var(--ring-angle),
-      rgba(211, 47, 47,0.85), rgba(255, 102, 89,0.6), rgba(255,107,157,0.5),
-      rgba(255,209,102,0.45), rgba(211, 47, 47,0.85)) border-box;
-  animation: ringSpin 9s linear infinite, ringGlow 4s ease-in-out infinite alternate;
-  pointer-events: none;
-  isolation: isolate;
-}
-@keyframes ringSpin {
-  to { --ring-angle: 360deg; }
-}
-@keyframes ringGlow {
-  from { opacity: 0.65; }
-  to   { opacity: 1;    box-shadow: 0 0 34px rgba(211, 47, 47,0.3); }
-}
-.photoFrame {
-  width: 290px;
-  height: 350px;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  background: linear-gradient(145deg, rgba(211, 47, 47,0.15), rgba(255, 102, 89,0.08));
-  border: 1px solid rgba(211, 47, 47,0.25);
-  box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 0 40px rgba(211, 47, 47,0.12), inset 0 1px 0 rgba(255,255,255,0.08);
-  contain: layout paint;
-  isolation: isolate;
-}
-.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  transition: transform 0.4s ease;
-}
-.photoFrame:hover .photo { transform: scale(1.04); }
-.photoPlaceholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  height: 100%;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  text-align: center;
-  padding: 24px;
-  line-height: 1.6;
-}
-.photoPlaceholder svg { width: 56px; height: 56px; opacity: 0.35; }
 
 /* ─── Social bar ─── */
 .socialBar {
+  position: relative;
+  z-index: 5;
   width: 100%;
   border-radius: var(--radius-md);
   padding: 16px 20px;
@@ -422,12 +304,11 @@
   .name { order: 2; }
   .typewriterRow { order: 3; }
 
-  /* Give photoWrapper enough horizontal breathing room for the cards */
-  .photoWrapper {
+  /* Hanging ID card positioned prominently below the intro headline */
+  .idCardSlot {
     order: 4;
     align-self: center;
-    margin: 24px 72px 24px;   /* 72px side margin = card width clearance */
-    overflow: visible;
+    margin: 56px auto 8px;
   }
 
   .ctaRow { order: 5; justify-content: center; padding-top: 4px; }
@@ -435,30 +316,11 @@
   .aboutCard { order: 6; margin-top: 8px; }
 
   .socialBar { order: 7; align-self: center; width: 100%; max-width: 440px; }
-
-  /* Stat cards pinned to the photo corners, pulled inward */
-  .achievementTop    { top: 10px;    left: -68px; }
-  .achievementMid    { bottom: 18px;  left: -68px; }
-  .achievementBottom { bottom: 88px;  right: -68px; }
-  .achievementCard { padding: 10px 15px; gap: 10px; }
-  .achieveIcon { font-size: 1.3rem; }
-  .achieveNumber { font-size: 1.15rem; }
-  .achieveLabel { font-size: 0.66rem; }
 }
 @media (max-width: 640px) {
   .hero { padding: 24px 20px 44px; }
   .name { font-size: 1.9rem; }
-  .photoWrapper {
-    margin: 24px 60px 24px;
-    width: 220px;
-    height: 270px;
-  }
-  .photoFrame { width: 220px; height: 270px; }
-
-  /* Bring cards slightly closer on very narrow screens */
-  .achievementTop    { top: 8px;    left: -56px; }
-  .achievementMid    { bottom: 10px; left: -56px; }
-  .achievementBottom { bottom: 72px; right: -56px; }
+  .idCardSlot { margin: 48px auto 6px; }
 
   .ctaRow { width: 100%; flex-direction: column; }
   .btnPrimary, .btnSecondary, .btnGithub {

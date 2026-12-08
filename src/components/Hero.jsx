@@ -1,11 +1,8 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import useTypewriter, { WORDS } from '../hooks/useTypewriter'
 import { BrandIcon } from '../data/icons'
+import HangingIdCard from './HangingIdCard'
 import styles from './Hero.module.css'
-import { IMAGES } from '../data/images'
-
-const profileImg = IMAGES.profile
 
 /* ── animation variants ── */
 const fadeDown  = { hidden: { opacity: 0, y: -20 }, show: { opacity: 1, y: 0 } }
@@ -24,35 +21,6 @@ const SOCIALS = [
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@harshmayekar6641', cls: 'youtube' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/hmcommits', cls: 'github' },
 ]
-
-/* ── Profile photo with fallback ── */
-function ProfilePhoto() {
-  const [imgError, setImgError] = useState(false)
-  return (
-    <div className={styles.photoFrame}>
-      <img
-        src={profileImg}
-        alt="Harsh Prakash Mayekar"
-        className={styles.photo}
-        style={{ display: imgError ? 'none' : 'block' }}
-        onError={() => setImgError(true)}
-        loading="eager"
-        fetchPriority="high"
-        width="800"
-        height="1022"
-      />
-      {imgError && (
-        <div className={styles.photoPlaceholder}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-          </svg>
-          <span>Add photo to<br />public/assets/profile.webp</span>
-        </div>
-      )}
-    </div>
-  )
-}
 
 /* ── Main Hero component ── */
 export default function Hero() {
@@ -141,67 +109,8 @@ export default function Hero() {
 
       {/* ── RIGHT ── */}
       <aside className={styles.right}>
-        {/* Photo with floating stat cards anchored to its corners */}
-        <motion.div
-          className={styles.photoWrapper}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-        >
-          <div className={styles.photoRing} aria-hidden="true" />
-          <ProfilePhoto />
-
-          {/* Achievement top-left */}
-          <motion.div
-            className={`${styles.achievementPos} ${styles.achievementTop}`}
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            whileHover={{ scale: 1.06 }}
-          >
-            <div className={`${styles.achievementCard} glass-card`}>
-              <span className={styles.achieveIcon}>🏆</span>
-              <div className={styles.achieveInfo}>
-                <span className={styles.achieveNumber}>3×</span>
-                <span className={styles.achieveLabel}>Hackathon Winner</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Achievement mid-left */}
-          <motion.div
-            className={`${styles.achievementPos} ${styles.achievementMid}`}
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            whileHover={{ scale: 1.06 }}
-          >
-            <div className={`${styles.achievementCard} glass-card`}>
-              <span className={styles.achieveIcon}>💡</span>
-              <div className={styles.achieveInfo}>
-                <span className={styles.achieveNumber}>1×</span>
-                <span className={styles.achieveLabel}>Ideathon Winner</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Achievement bottom-right */}
-          <motion.div
-            className={`${styles.achievementPos} ${styles.achievementBottom}`}
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            whileHover={{ scale: 1.06 }}
-          >
-            <div className={`${styles.achievementCard} glass-card`}>
-              <span className={styles.achieveIcon}>⭐</span>
-              <div className={styles.achieveInfo}>
-                <span className={styles.achieveNumber}>8+</span>
-                <span className={styles.achieveLabel}>Achievements</span>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+        {/* Interactive hanging lanyard ID card */}
+        <HangingIdCard className={styles.idCardSlot} />
 
         {/* Social bar */}
         <motion.div
