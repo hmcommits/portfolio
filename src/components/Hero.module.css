@@ -6,7 +6,7 @@
   grid-template-columns: 1fr 400px;
   gap: 48px;
   min-height: 100vh;
-  padding: 52px 60px 52px 100px;
+  padding: 64px 60px 44px 100px;
   align-items: center;
 }
 
@@ -224,8 +224,8 @@
   z-index: 5;
   width: 100%;
   border-radius: var(--radius-md);
-  padding: 16px 20px;
-  margin-top: 24px;
+  padding: 14px 20px;
+  margin-top: 18px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -308,7 +308,7 @@
   .idCardSlot {
     order: 4;
     align-self: center;
-    margin: 56px auto 8px;
+    margin: 92px auto 8px;
   }
 
   .ctaRow { order: 5; justify-content: center; padding-top: 4px; }
@@ -318,9 +318,9 @@
   .socialBar { order: 7; align-self: center; width: 100%; max-width: 440px; }
 }
 @media (max-width: 640px) {
-  .hero { padding: 24px 20px 44px; }
-  .name { font-size: 1.9rem; }
-  .idCardSlot { margin: 48px auto 6px; }
+  .hero { padding: 18px 20px 44px; gap: 14px; }
+  .name { font-size: 1.85rem; }
+  .idCardSlot { margin: 74px auto 4px; }
 
   .ctaRow { width: 100%; flex-direction: column; }
   .btnPrimary, .btnSecondary, .btnGithub {

@@ -9,7 +9,7 @@ import {
 } from 'framer-motion'
 import { BrandIcon } from '../data/icons'
 import { IMAGES } from '../data/images'
-import { QR_CONNECT, QR_PORTFOLIO } from '../data/qrCode'
+import { QR_CONNECT } from '../data/qrCode'
 import styles from './HangingIdCard.module.css'
 
 const CARD_STATS = [
@@ -41,6 +41,13 @@ const PASS_LINKS = [
     iconType: 'brand',
   },
   {
+    id: 'whatsapp',
+    label: '+91 93729 72446 · WhatsApp',
+    href: 'https://wa.me/919372972446',
+    external: true,
+    iconType: 'brand',
+  },
+  {
     id: 'resume',
     label: 'Download Resume (PDF)',
     href: '/assets/Harsh_Mayekar_Resume.pdf',
@@ -57,6 +64,98 @@ function FlipIcon() {
       <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
       <path d="M16 16h5v5" />
     </svg>
+  )
+}
+
+/* All-red folded strap cuff, D-ring, swivel & lobster clasp matching reference photo */
+function RedLanyardHardware() {
+  return (
+    <div className={styles.claspAssembly} aria-hidden="true">
+      <svg className={styles.claspSvg} viewBox="0 0 48 70" fill="none">
+        <defs>
+          <linearGradient id="cuffFabricRed" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#520608" />
+            <stop offset="18%" stopColor="#8a1114" />
+            <stop offset="50%" stopColor="#a8181c" />
+            <stop offset="82%" stopColor="#8a1114" />
+            <stop offset="100%" stopColor="#520608" />
+          </linearGradient>
+          <pattern id="cuffRibs" width="30" height="3" patternUnits="userSpaceOnUse">
+            <rect width="30" height="1" fill="rgba(255,255,255,0.08)" />
+            <rect y="1" width="30" height="2" fill="rgba(0,0,0,0.28)" />
+          </pattern>
+          <linearGradient id="redMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#ff796e" />
+            <stop offset="30%" stopColor="#d32f2f" />
+            <stop offset="68%" stopColor="#861215" />
+            <stop offset="100%" stopColor="#420608" />
+          </linearGradient>
+          <linearGradient id="redMetalVert" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#5c080a" />
+            <stop offset="28%" stopColor="#e53935" />
+            <stop offset="52%" stopColor="#ff8a80" />
+            <stop offset="76%" stopColor="#c62828" />
+            <stop offset="100%" stopColor="#4a0608" />
+          </linearGradient>
+        </defs>
+
+        {/* Red anodized D-ring */}
+        <path
+          d="M12.5 13.5 H35.5 V20.5 C35.5 26.8 30.4 31 24 31 C17.6 31 12.5 26.8 12.5 20.5 Z"
+          stroke="url(#redMetal)"
+          strokeWidth="3.2"
+          strokeLinejoin="round"
+        />
+
+        {/* Folded & stitched red nylon loop cuff gripping top bar of D-ring */}
+        <rect x="9" y="0" width="30" height="16.5" rx="2" fill="url(#cuffFabricRed)" />
+        <rect x="9" y="0" width="30" height="16.5" rx="2" fill="url(#cuffRibs)" />
+        <line x1="9" y1="11.5" x2="39" y2="11.5" stroke="#2c0203" strokeWidth="1.4" />
+        <line x1="10" y1="12.7" x2="38" y2="12.7" stroke="rgba(255, 138, 128, 0.3)" strokeWidth="0.8" strokeDasharray="2 1.5" />
+
+        {/* Swivel collar & head */}
+        <rect x="21" y="28.5" width="6" height="3" rx="1.2" fill="url(#redMetalVert)" />
+        <rect x="18" y="31" width="12" height="5" rx="2" fill="url(#redMetalVert)" stroke="#ff8a80" strokeOpacity="0.35" strokeWidth="0.6" />
+        <rect x="19.5" y="35.8" width="9" height="3" rx="1" fill="url(#redMetalVert)" />
+
+        {/* Lobster clasp body + thumb trigger tab on right */}
+        <path
+          d="M19.5 38.5 H28.5 L31.2 46.5 C31.6 47.9 30.6 49.2 29.1 49.2 H18.9 C17.4 49.2 16.4 47.9 16.8 46.5 Z"
+          fill="url(#redMetal)"
+          stroke="#ff8a80"
+          strokeOpacity="0.32"
+          strokeWidth="0.6"
+        />
+        <path
+          d="M30.2 43.2 H35.2 C36.6 43.2 37.5 44.1 37.5 45.4 C37.5 46.7 36.6 47.6 35.2 47.6 H29.8 Z"
+          fill="url(#redMetal)"
+          stroke="#ff8a80"
+          strokeOpacity="0.35"
+          strokeWidth="0.6"
+        />
+
+        {/* Hinged spring gate arm on left + J-hook passing through card punch hole */}
+        <path
+          d="M27.6 49.2 C31.2 52.8 31.2 61.5 26.2 64.8 C22.5 67.2 17.5 65.4 16.5 61.4 C15.8 58.6 17.2 55.6 19.6 54.4"
+          stroke="url(#redMetal)"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M18.4 49.2 L16.2 57.2"
+          stroke="url(#redMetalVert)"
+          strokeWidth="3.1"
+          strokeLinecap="round"
+        />
+        {/* Specular clasp ridge highlights */}
+        <path
+          d="M28.6 52.2 C30.4 55.5 29.8 61.4 25.8 63.8"
+          stroke="rgba(255, 195, 190, 0.5)"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
   )
 }
 
@@ -91,7 +190,8 @@ export default function HangingIdCard({ className = '' }) {
 
   const pointerStartRef = useRef(null)
   const didDragRef = useRef(false)
-  const strapLen = isCompact ? 76 : 640
+
+  const strapLen = isCompact ? 54 : 740
   const strapLenMv = useMotionValue(strapLen)
   const enableDrag = canDrag && !isCompact && !reducedMotion
 
@@ -107,7 +207,7 @@ export default function HangingIdCard({ className = '' }) {
       const compact = compactMq.matches
       setIsCompact(compact)
       setCanDrag(hoverMq.matches)
-      strapLenMv.set(compact ? 76 : 640)
+      strapLenMv.set(compact ? 54 : 740)
     }
 
     sync()
@@ -119,8 +219,8 @@ export default function HangingIdCard({ className = '' }) {
     }
   }, [strapLenMv])
 
-  // Dynamic lanyard strap rotation & length so strap stays locked to swivel clip during drag
-  const strapTop = useTransform(strapLenMv, (len) => 12 - len)
+  // Dynamic lanyard strap rotation & length so strap stays locked to folded cuff during drag
+  const strapTop = useTransform(strapLenMv, (len) => -44 - len)
   const strapRotate = useTransform([dragX, dragY, strapLenMv], ([cx, cy, len]) =>
     (Math.atan2(-cx, len + cy) * 180) / Math.PI
   )
@@ -165,7 +265,6 @@ export default function HangingIdCard({ className = '' }) {
   }
 
   const handleCardClick = (e) => {
-    // Let links and explicit flip buttons handle their own clicks
     if (e.target.closest('a, button')) return
     if (didDragRef.current) {
       didDragRef.current = false
@@ -189,6 +288,10 @@ export default function HangingIdCard({ className = '' }) {
     setIsFlipped((f) => !f)
   }
 
+  const dropOffset = isCompact ? -150 : -420
+  const dropSwing = isCompact ? -8 : -13
+  const dropShift = isCompact ? -14 : -30
+
   return (
     <div className={`${styles.stage} ${className}`}>
       <motion.div
@@ -196,16 +299,30 @@ export default function HangingIdCard({ className = '' }) {
         initial={
           reducedMotion
             ? { opacity: 0 }
-            : { opacity: 0, y: isCompact ? -24 : -72, rotate: isCompact ? -2 : -5 }
+            : { opacity: 0, y: dropOffset, x: dropShift, rotate: dropSwing }
         }
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
+        animate={
+          reducedMotion
+            ? { opacity: 1 }
+            : {
+                opacity: 1,
+                y: [dropOffset, 14, -6, 3, -1, 0],
+                x: [dropShift, 14, -7, 3, -1, 0],
+                rotate: [dropSwing, 6.5, -3.2, 1.4, -0.5, 0],
+              }
+        }
         transition={
           reducedMotion
-            ? { duration: 0.3 }
-            : { type: 'spring', stiffness: 105, damping: 11, mass: 1.15, delay: 0.12 }
+            ? { duration: 0.25 }
+            : {
+                opacity: { duration: 0.22 },
+                duration: 1.45,
+                times: [0, 0.3, 0.52, 0.72, 0.87, 1],
+                ease: 'easeOut',
+              }
         }
       >
-        {/* Woven lanyard ribbon anchored above the viewport */}
+        {/* Flat ribbed red woven lanyard strap anchored above the viewport */}
         <motion.div
           className={styles.lanyardStrap}
           aria-hidden="true"
@@ -225,23 +342,21 @@ export default function HangingIdCard({ className = '' }) {
           dragElastic={0.28}
           dragSnapToOrigin
           dragTransition={{ bounceStiffness: 250, bounceDamping: 16 }}
-          onDragStart={() => { didDragRef.current = true }}
+          onDragStart={() => {
+            didDragRef.current = true
+          }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           onClick={handleCardClick}
         >
-          {/* Metal swivel clasp pinned right to the slot punch */}
-          <div className={styles.claspAssembly} aria-hidden="true">
-            <div className={styles.crimpCollar} />
-            <div className={styles.swivelPin} />
-            <div className={styles.claspHook} />
-          </div>
-
           <motion.div
             className={styles.swingLayer}
             style={{ rotateZ: reducedMotion ? 0 : cardSwing }}
           >
+            {/* All-red cuff, D-ring, swivel & lobster clasp hooked through punch hole */}
+            <RedLanyardHardware />
+
             <motion.div
               className={styles.tiltLayer}
               style={reducedMotion ? undefined : { rotateX: tiltX, rotateY: tiltY }}
@@ -255,13 +370,14 @@ export default function HangingIdCard({ className = '' }) {
                     : { type: 'spring', stiffness: 210, damping: 24, mass: 0.9 }
                 }
               >
-                {/* ─── FRONT FACE ─── */}
+                {/* ─── FRONT FACE (Full photo + 3 achievement cards, no QR) ─── */}
                 <div
                   className={`${styles.cardFace} ${isFlipped ? styles.faceInactive : ''}`}
                   aria-hidden={isFlipped}
                 >
-                  <div className={styles.slotPunch} aria-hidden="true" />
+                  <div className={styles.punchHole} aria-hidden="true" />
                   <div className={styles.cardTexture} aria-hidden="true" />
+                  {!reducedMotion && <div className={styles.periodicShine} aria-hidden="true" />}
                   {!reducedMotion && (
                     <motion.div
                       className={styles.glare}
@@ -280,7 +396,7 @@ export default function HangingIdCard({ className = '' }) {
                       className={styles.flipBtn}
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={toggleFlip}
-                      aria-label="Flip ID card to view credentials and links"
+                      aria-label="Flip ID card to view QR code and connect links"
                       tabIndex={isFlipped ? -1 : 0}
                     >
                       <span>Flip</span>
@@ -310,43 +426,38 @@ export default function HangingIdCard({ className = '' }) {
                         <span>Profile photo unavailable</span>
                       </div>
                     )}
-                    <div className={styles.photoVignette} aria-hidden="true" />
-                    <div className={styles.statusPill}>
-                      <span className={styles.statusDot} aria-hidden="true" />
-                      Open to Work
-                    </div>
                   </div>
 
-                  <div className={styles.highlightRow}>
-                    <div className={styles.highlightChip}>
-                      <span aria-hidden="true">🏆</span>
-                      <span className={styles.highlightNum}>3×</span>
-                      <span>Hackathons</span>
-                    </div>
-                    <div className={styles.highlightChip}>
-                      <span aria-hidden="true">⭐</span>
-                      <span className={styles.highlightNum}>8+</span>
-                      <span>Achievements</span>
-                    </div>
-                  </div>
-
-                  <div className={styles.identityFooter}>
+                  <div className={styles.identityRow}>
                     <div className={styles.identityMeta}>
                       <span className={styles.cardName}>Harsh Mayekar</span>
-                      <span className={styles.cardRole}>Full-Stack &amp; AI Engineer</span>
-                      <span className={styles.cardOrg}>DMCE · MUMBAI</span>
+                      <span className={styles.cardRole}>Full-Stack &amp; AI Engineer · DMCE</span>
                     </div>
-                    <QrBadge qr={QR_PORTFOLIO} label="QR code for Harsh Mayekar portfolio" />
+                    <span className={styles.statusPill}>
+                      <span className={styles.statusDot} aria-hidden="true" />
+                      Open
+                    </span>
+                  </div>
+
+                  <div className={styles.statsGrid}>
+                    {CARD_STATS.map((stat) => (
+                      <div key={stat.label} className={styles.statTile}>
+                        <span className={styles.statEmoji} aria-hidden="true">{stat.emoji}</span>
+                        <span className={styles.statValue}>{stat.value}</span>
+                        <span className={styles.statLabel}>{stat.label}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* ─── BACK FACE ─── */}
+                {/* ─── BACK FACE (Connect links + QR code) ─── */}
                 <div
                   className={`${styles.cardFace} ${styles.cardBack} ${!isFlipped ? styles.faceInactive : ''}`}
                   aria-hidden={!isFlipped}
                 >
-                  <div className={styles.slotPunch} aria-hidden="true" />
+                  <div className={styles.punchHole} aria-hidden="true" />
                   <div className={styles.cardTexture} aria-hidden="true" />
+                  {!reducedMotion && <div className={styles.periodicShine} aria-hidden="true" />}
                   {!reducedMotion && (
                     <motion.div
                       className={styles.glare}
@@ -358,7 +469,7 @@ export default function HangingIdCard({ className = '' }) {
                   <div className={styles.cardHeader}>
                     <div className={styles.brandCluster}>
                       <span className={styles.monogram} aria-hidden="true">HM</span>
-                      <span className={styles.passCode}>CREDENTIALS</span>
+                      <span className={styles.passCode}>CONNECT</span>
                     </div>
                     <button
                       type="button"
@@ -373,14 +484,10 @@ export default function HangingIdCard({ className = '' }) {
                     </button>
                   </div>
 
-                  <div className={styles.statsGrid}>
-                    {CARD_STATS.map((stat) => (
-                      <div key={stat.label} className={styles.statTile}>
-                        <span className={styles.statEmoji} aria-hidden="true">{stat.emoji}</span>
-                        <span className={styles.statValue}>{stat.value}</span>
-                        <span className={styles.statLabel}>{stat.label}</span>
-                      </div>
-                    ))}
+                  <div className={styles.backIntro}>
+                    <span className={styles.backName}>Harsh Prakash Mayekar</span>
+                    <span className={styles.backDegree}>B.E. Computer Engineering · DMCE</span>
+                    <span className={styles.backLocation}>Mumbai, India · Batch of 2028</span>
                   </div>
 
                   <div className={styles.backLinks}>
@@ -422,7 +529,8 @@ export default function HangingIdCard({ className = '' }) {
                     <QrBadge qr={QR_CONNECT} label="QR code for Harsh Mayekar LinkedIn" />
                     <div className={styles.backQrText}>
                       <span className={styles.scanLabel}>Scan to connect</span>
-                      <span className={styles.scanSub}>VERIFIED · DMCE · 2028</span>
+                      <span className={styles.scanSub}>LinkedIn · Verified Profile</span>
+                      <span className={styles.scanHint}>PASS ID · HM-2026</span>
                     </div>
                   </div>
                 </div>

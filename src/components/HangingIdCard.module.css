@@ -7,25 +7,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 304px;
+  width: 298px;
   flex-shrink: 0;
   overflow: visible;
   z-index: 20;
   user-select: none;
 }
 
-/* Entrance pendulum rig — pivots high above the card so strap + badge swing together */
+/* Entrance pendulum rig — falls from above, swings, and settles */
 .pendulumRig {
   position: relative;
-  width: 304px;
-  height: 416px;
+  width: 298px;
+  height: 532px;
   display: flex;
   justify-content: center;
-  transform-origin: 50% -560px;
+  transform-origin: 50% -600px;
   overflow: visible;
 }
 
-/* ─── Woven Lanyard Strap ─── */
+/* ─── Flat Ribbed Red Woven Lanyard Strap (matched to reference photo, in red) ─── */
 .lanyardStrap {
   position: absolute;
   left: 50%;
@@ -34,44 +34,48 @@
   transform-origin: 50% 0%;
   pointer-events: none;
   z-index: 4;
-  border-radius: 2px;
-  background:
+  border-radius: 1px;
+  /* Horizontal fine nylon weave + subtle flat edge binding channels */
+  background-color: #8f1417;
+  background-image:
     repeating-linear-gradient(
-      -45deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 2px,
-      transparent 2px,
-      transparent 6px
+      0deg,
+      rgba(255, 255, 255, 0.065) 0px,
+      rgba(255, 255, 255, 0.065) 1px,
+      rgba(10, 0, 0, 0.3) 1px,
+      rgba(10, 0, 0, 0.3) 3px
     ),
     linear-gradient(
       90deg,
-      #2b0608 0%,
-      #5d1216 18%,
-      #8b1c20 50%,
-      #5d1216 82%,
-      #2b0608 100%
+      #59080b 0%,
+      #841215 10%,
+      #59080b 14%,
+      #a1191d 22%,
+      #96161a 50%,
+      #a1191d 78%,
+      #59080b 86%,
+      #841215 90%,
+      #59080b 100%
     );
-  border-left: 1px solid rgba(255, 102, 89, 0.24);
-  border-right: 1px solid rgba(255, 102, 89, 0.24);
   box-shadow:
-    inset 0 0 8px rgba(0, 0, 0, 0.55),
-    0 12px 28px rgba(0, 0, 0, 0.45);
+    inset 0 0 4px rgba(0, 0, 0, 0.35),
+    0 14px 28px rgba(0, 0, 0, 0.5);
 }
 
-/* Center subtle woven seam */
+/* Subtle center flat-fabric sheen without cylindrical pipe highlight */
 .lanyardStrap::after {
   content: '';
   position: absolute;
-  inset: 0 11px;
-  border-left: 1px dashed rgba(255, 209, 102, 0.16);
-  border-right: 1px dashed rgba(0, 0, 0, 0.35);
+  inset: 0 4px;
+  border-left: 1px solid rgba(255, 118, 108, 0.14);
+  border-right: 1px solid rgba(255, 118, 108, 0.14);
 }
 
 /* ─── Draggable Carrier ─── */
 .dragAnchor {
   position: relative;
-  width: 304px;
-  height: 416px;
+  width: 298px;
+  height: 532px;
   z-index: 6;
   cursor: grab;
   touch-action: pan-y;
@@ -83,57 +87,32 @@
   cursor: pointer;
 }
 
-/* ─── Swivel Metal Clasp (stays forward while card flips 3D) ─── */
-.claspAssembly {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 38px;
-  height: 36px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-  z-index: 15;
-}
-
-.crimpCollar {
-  width: 34px;
-  height: 12px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #1b1d24 0%, #5b6070 30%, #8b91a3 50%, #5b6070 70%, #1b1d24 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
-}
-
-.swivelPin {
-  width: 14px;
-  height: 7px;
-  margin-top: -1px;
-  border-radius: 0 0 4px 4px;
-  background: linear-gradient(90deg, #272a34, #7c8294, #272a34);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.claspHook {
-  width: 12px;
-  height: 18px;
-  margin-top: -2px;
-  border-radius: 6px;
-  border: 2.5px solid #7e8598;
-  background: transparent;
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.3),
-    0 3px 6px rgba(0, 0, 0, 0.55);
-}
-
-/* ─── Card Swing + 3D Tilt Shell ─── */
+/* ─── Swing + 3D Tilt Shell (pivots around top lanyard loop) ─── */
 .swingLayer {
+  position: relative;
   width: 100%;
   height: 100%;
-  transform-origin: 50% 14px;
-  perspective: 1150px;
+  transform-origin: 50% -32px;
+  perspective: 1200px;
+}
+
+/* All-red folded strap cuff + D-ring + swivel + lobster clasp */
+.claspAssembly {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 70px;
+  pointer-events: none;
+  z-index: 18;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+}
+
+.claspSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .tiltLayer {
@@ -153,22 +132,22 @@
 .cardFace {
   position: absolute;
   inset: 0;
-  border-radius: 26px;
-  padding: 26px 16px 16px;
+  border-radius: 24px;
+  padding: 32px 22px 15px;
   display: flex;
   flex-direction: column;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 0%, rgba(211, 47, 47, 0.24), transparent 52%),
-    radial-gradient(circle at 88% 100%, rgba(255, 102, 89, 0.12), transparent 50%),
-    linear-gradient(160deg, #1d0709 0%, #100304 56%, #180507 100%);
-  border: 1px solid rgba(255, 102, 89, 0.28);
+    radial-gradient(circle at 14% 0%, rgba(211, 47, 47, 0.25), transparent 52%),
+    radial-gradient(circle at 86% 100%, rgba(255, 102, 89, 0.14), transparent 48%),
+    linear-gradient(160deg, #1f0709 0%, #100304 56%, #190507 100%);
+  border: 1px solid rgba(255, 102, 89, 0.3);
   box-shadow:
-    0 28px 64px rgba(0, 0, 0, 0.65),
-    0 0 36px rgba(211, 47, 47, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 28px 64px rgba(0, 0, 0, 0.68),
+    0 0 38px rgba(211, 47, 47, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 0 rgba(211, 47, 47, 0.22);
 }
 
@@ -180,18 +159,20 @@
   pointer-events: none;
 }
 
-/* Physical slot cutout inside top of badge */
-.slotPunch {
+/* Circular punch hole matching reference lanyard clasp */
+.punchHole {
   position: absolute;
-  top: 11px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: 42px;
-  height: 9px;
-  border-radius: 100px;
-  background: #080102;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #070102;
+  border: 1.5px solid rgba(255, 102, 89, 0.38);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.14);
   z-index: 3;
 }
 
@@ -201,8 +182,39 @@
   inset: 0;
   pointer-events: none;
   z-index: 5;
-  opacity: 0.7;
+  opacity: 0.72;
   mix-blend-mode: screen;
+}
+
+/* Periodic automatic diagonal card shine sweep */
+.periodicShine {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 58%;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    105deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 138, 128, 0.14) 58%,
+    transparent 80%
+  );
+  transform: translateX(-180%) skewX(-18deg);
+  animation: cardShineSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 1.8s;
+}
+
+@keyframes cardShineSweep {
+  0%, 74% {
+    transform: translateX(-180%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(340%) skewX(-18deg);
+  }
 }
 
 /* Subtle dot texture on card plastic */
@@ -210,7 +222,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.2;
   background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
   background-size: 16px 16px;
 }
@@ -248,7 +260,7 @@
 
 .passCode {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   letter-spacing: 1.2px;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -260,11 +272,11 @@
   gap: 5px;
   padding: 4px 10px;
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -276,68 +288,28 @@
   transform: translateY(-1px);
 }
 .flipBtn svg {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
 }
 
-/* ─── Front Portrait Frame ─── */
+/* ─── Full Uncropped Portrait Box (matches 800x1022 aspect ratio) ─── */
 .photoBox {
   position: relative;
   z-index: 4;
   width: 100%;
-  height: 212px;
-  border-radius: 16px;
+  aspect-ratio: 800 / 1022;
+  border-radius: 15px;
   overflow: hidden;
   background: linear-gradient(145deg, rgba(211, 47, 47, 0.18), rgba(255, 102, 89, 0.06));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
 .photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
+  object-fit: contain;
   display: block;
-}
-
-.photoVignette {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 56px;
-  background: linear-gradient(to top, rgba(16, 3, 4, 0.78), transparent);
-  pointer-events: none;
-}
-
-.statusPill {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 100px;
-  background: rgba(12, 3, 4, 0.78);
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 500;
-  color: #d8ffe4;
-  letter-spacing: 0.4px;
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: pulseDot 2s ease-in-out infinite;
-}
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
 }
 
 .photoPlaceholder {
@@ -357,46 +329,15 @@
   opacity: 0.4;
 }
 
-/* ─── Front Highlight Pills ─── */
-.highlightRow {
+/* ─── Front Identity Band (below full photo, no QR) ─── */
+.identityRow {
   position: relative;
   z-index: 4;
   display: flex;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.highlightChip {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 5px 8px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.highlightNum {
-  color: var(--accent-gold);
-  font-weight: 800;
-}
-
-/* ─── Front Identity + QR Footer ─── */
-.identityFooter {
-  position: relative;
-  z-index: 4;
-  margin-top: auto;
-  padding-top: 10px;
-  display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .identityMeta {
@@ -407,7 +348,7 @@
 }
 
 .cardName {
-  font-size: 1.14rem;
+  font-size: 1.06rem;
   font-weight: 800;
   line-height: 1.15;
   color: var(--text-primary);
@@ -415,47 +356,52 @@
 }
 
 .cardRole {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent-secondary);
+  white-space: nowrap;
 }
 
-.cardOrg {
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.5px;
-  margin-top: 2px;
-}
-
-.qrTile {
-  width: 58px;
-  height: 58px;
-  flex-shrink: 0;
-  padding: 4px;
-  border-radius: 10px;
-  background: #f5f0e8;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  display: flex;
+.statusPill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: rgba(12, 3, 4, 0.75);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: #d8ffe4;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
-.qrSvg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
 }
 
-/* ─── Back Face Content ─── */
+/* ─── Front 3 Achievement Cards (below photo + identity) ─── */
 .statsGrid {
   position: relative;
   z-index: 4;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 4px;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .statTile {
@@ -463,20 +409,21 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 3px;
-  padding: 10px 6px;
-  border-radius: 12px;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .statEmoji {
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   line-height: 1;
 }
 
 .statValue {
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 800;
   line-height: 1.1;
   background: var(--gradient-type);
@@ -486,10 +433,44 @@
 }
 
 .statLabel {
-  font-size: 0.6rem;
-  line-height: 1.2;
+  font-size: 0.56rem;
+  line-height: 1.18;
   color: var(--text-secondary);
   font-weight: 500;
+}
+
+/* ─── Back Face Content (Connect + QR) ─── */
+.backIntro {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 2px;
+}
+
+.backName {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.backDegree {
+  font-size: 0.7rem;
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+.backLocation {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  margin-top: 1px;
 }
 
 .backLinks {
@@ -505,14 +486,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 11px;
+  padding: 9px 11px;
   border-radius: 10px;
   text-decoration: none;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-primary);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 500;
+  cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -553,11 +535,31 @@
   position: relative;
   z-index: 4;
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.qrTile {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: 11px;
+  background: #f5f0e8;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .backQrText {
@@ -567,15 +569,23 @@
 }
 
 .scanLabel {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .scanSub {
   font-family: var(--font-mono);
-  font-size: 0.63rem;
+  font-size: 0.62rem;
   color: var(--text-secondary);
+}
+
+.scanHint {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--accent-secondary);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
 }
 
 /* ─── Subtle Interactive Hint Below Card ─── */
@@ -584,15 +594,21 @@
   font-family: var(--font-mono);
   font-size: 0.64rem;
   letter-spacing: 0.8px;
-  color: var(--text-muted);
+  color: rgba(168, 179, 207, 0.78);
   text-transform: uppercase;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .periodicShine {
+    display: none;
+  }
 }
 
 /* ─── Mobile / Tablet adjustments ─── */
 @media (max-width: 1024px) {
   .pendulumRig {
-    transform-origin: 50% -64px;
+    transform-origin: 50% -110px;
   }
 
   .lanyardStrap {
@@ -603,39 +619,55 @@
 
 @media (max-width: 640px) {
   .stage {
-    width: 276px;
+    width: 262px;
   }
 
   .pendulumRig,
   .dragAnchor {
-    width: 276px;
-    height: 388px;
-  }
-
-  .photoBox {
-    height: 192px;
+    width: 262px;
+    height: 472px;
   }
 
   .cardFace {
-    padding: 25px 14px 14px;
-  }
-
-  .highlightChip {
-    font-size: 0.64rem;
-    padding: 4px 6px;
+    padding: 28px 18px 12px;
   }
 
   .cardName {
-    font-size: 1.04rem;
+    font-size: 0.98rem;
   }
 
-  .qrTile {
-    width: 52px;
-    height: 52px;
+  .cardRole {
+    font-size: 0.65rem;
+  }
+
+  .statTile {
+    padding: 6px 3px;
+  }
+
+  .statValue {
+    font-size: 0.88rem;
+  }
+
+  .backIntro {
+    padding: 8px 10px;
+  }
+
+  .backLinks {
+    gap: 5px;
+    margin-top: 9px;
   }
 
   .backLink {
-    padding: 7px 10px;
-    font-size: 0.72rem;
+    padding: 6.5px 9px;
+    font-size: 0.7rem;
+  }
+
+  .backFooter {
+    padding-top: 9px;
+  }
+
+  .qrTile {
+    width: 60px;
+    height: 60px;
   }
 }

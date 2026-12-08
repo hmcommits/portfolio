@@ -13,6 +13,32 @@ const container = {
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 }
 
+const socialBarVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+      delay: 0.55,
+      delayChildren: 0.72,
+      staggerChildren: 0.08,
+    },
+  },
+}
+
+const socialItemVariants = {
+  hidden: { opacity: 0, y: 18, scale: 0.55, rotate: -12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { type: 'spring', stiffness: 320, damping: 18 },
+  },
+}
+
 /* ── Social links data ── */
 const SOCIALS = [
   { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919372972446', cls: 'whatsapp' },
@@ -115,9 +141,9 @@ export default function Hero() {
         {/* Social bar */}
         <motion.div
           className={`${styles.socialBar} glass-card`}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
+          variants={socialBarVariants}
+          initial="hidden"
+          animate="show"
         >
           <span className={styles.socialLabel}>Connect</span>
           <div className={styles.socialIcons}>
@@ -129,6 +155,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 aria-label={s.label}
                 className={`${styles.socialIcon} ${styles[s.cls]}`}
+                variants={socialItemVariants}
                 whileHover={{ y: -5, scale: 1.14 }}
                 whileTap={{ scale: 0.95 }}
               >
