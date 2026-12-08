@@ -67,145 +67,154 @@ function FlipIcon() {
   )
 }
 
-/* Premium crimson-gold stitched cuff, beveled ruby-titanium D-ring, knurled swivel & faceted clasp */
-function RedLanyardHardware() {
+/* Crimson folded strap + brushed gunmetal keeper clamp, D-ring, swivel & lobster clasp */
+function LanyardHardware() {
   return (
     <div className={styles.claspAssembly} aria-hidden="true">
-      <svg className={styles.claspSvg} viewBox="0 0 52 76" fill="none">
+      <svg className={styles.claspSvg} viewBox="0 0 56 76" fill="none">
         <defs>
-          {/* Folded satin/twill ribbon cuff gradient */}
-          <linearGradient id="cuffFabricRed" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#3c0306" />
-            <stop offset="14%" stopColor="#851015" />
-            <stop offset="32%" stopColor="#a81920" />
-            <stop offset="50%" stopColor="#65090e" />
-            <stop offset="68%" stopColor="#a81920" />
-            <stop offset="86%" stopColor="#851015" />
-            <stop offset="100%" stopColor="#3c0306" />
+          {/* Folded crimson twill ribbon end */}
+          <linearGradient id="cuffCrimson" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#420609" />
+            <stop offset="14%" stopColor="#7b1015" />
+            <stop offset="50%" stopColor="#a81c23" />
+            <stop offset="86%" stopColor="#7b1015" />
+            <stop offset="100%" stopColor="#420609" />
           </linearGradient>
-          <pattern id="cuffRibs" width="32" height="3" patternUnits="userSpaceOnUse">
-            <rect width="32" height="1" fill="rgba(255,255,255,0.08)" />
-            <rect y="1" width="32" height="2" fill="rgba(0,0,0,0.34)" />
+          <pattern id="cuffRibs" width="26" height="3" patternUnits="userSpaceOnUse">
+            <rect width="26" height="1" fill="rgba(255,255,255,0.08)" />
+            <rect y="1" width="26" height="2" fill="rgba(12,0,2,0.34)" />
           </pattern>
 
-          {/* Machined anodized ruby-titanium metal gradients */}
-          <linearGradient id="rubyMetalDiag" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffb3ac" />
-            <stop offset="22%" stopColor="#e53935" />
-            <stop offset="55%" stopColor="#8c1116" />
-            <stop offset="82%" stopColor="#460508" />
-            <stop offset="100%" stopColor="#9e191e" />
+          {/* Brushed gunmetal / dark silver chrome gradients */}
+          <linearGradient id="gunmetalHoriz" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#272a30" />
+            <stop offset="16%" stopColor="#6b7280" />
+            <stop offset="44%" stopColor="#e5e7eb" />
+            <stop offset="62%" stopColor="#9ca3af" />
+            <stop offset="84%" stopColor="#4b5563" />
+            <stop offset="100%" stopColor="#1f2937" />
           </linearGradient>
-          <linearGradient id="rubyMetalVert" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#2e0305" />
-            <stop offset="22%" stopColor="#a8181f" />
-            <stop offset="46%" stopColor="#ff9a91" />
-            <stop offset="62%" stopColor="#d32f2f" />
-            <stop offset="84%" stopColor="#66080d" />
-            <stop offset="100%" stopColor="#2a0204" />
+          <linearGradient id="gunmetalDiag" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#e5e7eb" />
+            <stop offset="25%" stopColor="#9ca3af" />
+            <stop offset="56%" stopColor="#4b5563" />
+            <stop offset="84%" stopColor="#1f2937" />
+            <stop offset="100%" stopColor="#6b7280" />
           </linearGradient>
-          <linearGradient id="rubyBevelEdge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffc7c2" />
-            <stop offset="50%" stopColor="#d32f2f" />
-            <stop offset="100%" stopColor="#52060a" />
+          <linearGradient id="gunmetalVert" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f3f4f6" />
+            <stop offset="35%" stopColor="#9ca3af" />
+            <stop offset="72%" stopColor="#4b5563" />
+            <stop offset="100%" stopColor="#1f2937" />
           </linearGradient>
-          <radialGradient id="rubyRivet" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#ffd8d4" />
-            <stop offset="40%" stopColor="#d32f2f" />
-            <stop offset="100%" stopColor="#330306" />
+          <radialGradient id="steelRivet" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="45%" stopColor="#9ca3af" />
+            <stop offset="100%" stopColor="#272a30" />
           </radialGradient>
         </defs>
 
-        {/* Beveled anodized ruby-crimson D-ring with inner highlight channel */}
+        {/* Brushed gunmetal D-ring emerging from folded crimson strap */}
         <path
-          d="M13 14.5 H39 V22 C39 29.2 33.2 33.8 26 33.8 C18.8 33.8 13 29.2 13 22 Z"
-          stroke="url(#rubyMetalDiag)"
+          d="M15.5 14.5 H40.5 V21.5 C40.5 28.4 34.4 33 28 33 C21.6 33 15.5 28.4 15.5 21.5 Z"
+          stroke="url(#gunmetalDiag)"
           strokeWidth="3.8"
           strokeLinejoin="round"
         />
         <path
-          d="M14.2 21.8 C14.2 28.2 19.4 32.6 26 32.6 C32.6 32.6 37.8 28.2 37.8 21.8"
-          stroke="rgba(255, 200, 195, 0.45)"
+          d="M16.8 21.6 C16.8 27.6 22 31.8 28 31.8 C34 31.8 39.2 27.6 39.2 21.6"
+          stroke="rgba(255, 255, 255, 0.55)"
           strokeWidth="0.9"
           strokeLinecap="round"
         />
 
-        {/* Folded nylon ribbon keeper cuff + double gold-thread bar-tack stitch + keeper rivet */}
-        <rect x="10" y="0" width="32" height="18" rx="2" fill="url(#cuffFabricRed)" />
-        <rect x="10" y="0" width="32" height="18" rx="2" fill="url(#cuffRibs)" />
-        {/* Edge fold creases */}
-        <line x1="15" y1="0" x2="15" y2="18" stroke="rgba(255, 209, 102, 0.35)" strokeWidth="0.8" strokeDasharray="2 1.5" />
-        <line x1="37" y1="0" x2="37" y2="18" stroke="rgba(255, 209, 102, 0.35)" strokeWidth="0.8" strokeDasharray="2 1.5" />
-        {/* Bar-tack hem seam & gold stitch */}
-        <line x1="10" y1="12.2" x2="42" y2="12.2" stroke="#220103" strokeWidth="1.6" />
-        <line x1="11" y1="13.8" x2="41" y2="13.8" stroke="rgba(255, 209, 102, 0.65)" strokeWidth="0.9" strokeDasharray="2.2 1.4" />
-        {/* Mini ruby-gold engraved keeper plate on cuff */}
-        <rect x="20" y="3.5" width="12" height="5.5" rx="1.6" fill="url(#rubyMetalVert)" stroke="#ffd166" strokeOpacity="0.45" strokeWidth="0.6" />
-        <circle cx="22.4" cy="6.25" r="0.8" fill="#ffd166" opacity="0.7" />
-        <circle cx="29.6" cy="6.25" r="0.8" fill="#ffd166" opacity="0.7" />
+        {/* Folded crimson strap loop */}
+        <rect x="15" y="0" width="26" height="17" rx="1.5" fill="url(#cuffCrimson)" />
+        <rect x="15" y="0" width="26" height="17" rx="1.5" fill="url(#cuffRibs)" />
+        <line x1="18.5" y1="0" x2="18.5" y2="17" stroke="rgba(255,128,118,0.22)" strokeWidth="0.8" strokeDasharray="2 1.5" />
+        <line x1="37.5" y1="0" x2="37.5" y2="17" stroke="rgba(255,128,118,0.22)" strokeWidth="0.8" strokeDasharray="2 1.5" />
 
-        {/* Stepped knurled swivel collar & flange */}
-        <rect x="22.5" y="31.5" width="7" height="3.2" rx="1.2" fill="url(#rubyMetalVert)" />
-        <rect x="18.8" y="34.2" width="14.4" height="5.4" rx="2.2" fill="url(#rubyMetalVert)" stroke="#ffb3ac" strokeOpacity="0.4" strokeWidth="0.6" />
-        {/* Fine knurled lines on swivel cylinder */}
-        <line x1="22" y1="34.8" x2="22" y2="39" stroke="rgba(30,0,2,0.45)" strokeWidth="0.8" />
-        <line x1="26" y1="34.8" x2="26" y2="39" stroke="rgba(255,220,215,0.45)" strokeWidth="0.8" />
-        <line x1="30" y1="34.8" x2="30" y2="39" stroke="rgba(30,0,2,0.45)" strokeWidth="0.8" />
-        <rect x="20.5" y="39.4" width="11" height="2.8" rx="1" fill="url(#rubyMetalVert)" />
-
-        {/* Sculpted faceted lobster clasp housing + right-side ridged thumb lever */}
-        <path
-          d="M20.5 41.8 H31.5 L34.6 50.6 C35 52.1 33.9 53.6 32.3 53.6 H19.7 C18.1 53.6 17 52.1 17.4 50.6 Z"
-          fill="url(#rubyMetalDiag)"
-          stroke="url(#rubyBevelEdge)"
-          strokeWidth="0.8"
-        />
-        {/* Inner beveled facet highlight on clasp housing */}
-        <path
-          d="M22 43.2 H30 L32 49.6 H20 Z"
-          fill="rgba(255, 255, 255, 0.08)"
-          stroke="rgba(255, 200, 195, 0.25)"
-          strokeWidth="0.5"
-        />
-        {/* Recessed metallic pivot rivet in housing center */}
-        <circle cx="26" cy="47.8" r="2.6" fill="#2a0204" stroke="#ff9a91" strokeOpacity="0.45" strokeWidth="0.6" />
-        <circle cx="26" cy="47.8" r="1.5" fill="url(#rubyRivet)" />
-
-        {/* Ergonomic ridged thumb trigger tab on right */}
-        <path
-          d="M33.2 46.5 H38.8 C40.4 46.5 41.5 47.6 41.5 49.1 C41.5 50.6 40.4 51.7 38.8 51.7 H32.8 Z"
-          fill="url(#rubyMetalDiag)"
-          stroke="#ffb3ac"
-          strokeOpacity="0.4"
+        {/* Brushed gunmetal horizontal keeper clamp with 2 circular rivets */}
+        <rect
+          x="13.5"
+          y="4.2"
+          width="29"
+          height="8"
+          rx="2"
+          fill="url(#gunmetalVert)"
+          stroke="rgba(255,255,255,0.38)"
           strokeWidth="0.65"
         />
-        <line x1="37" y1="47.4" x2="37" y2="50.8" stroke="rgba(255, 220, 215, 0.4)" strokeWidth="0.7" />
-        <line x1="39" y1="47.7" x2="39" y2="50.5" stroke="rgba(40, 0, 2, 0.5)" strokeWidth="0.7" />
+        <line x1="14.5" y1="5.2" x2="41.5" y2="5.2" stroke="rgba(255,255,255,0.45)" strokeWidth="0.6" />
+        <circle cx="23.5" cy="8.2" r="1.7" fill="#1f2937" />
+        <circle cx="23.5" cy="8.2" r="1.2" fill="url(#steelRivet)" />
+        <circle cx="32.5" cy="8.2" r="1.7" fill="#1f2937" />
+        <circle cx="32.5" cy="8.2" r="1.2" fill="url(#steelRivet)" />
 
-        {/* Hinged left spring gate + curved J-hook passing through card eyelet */}
+        {/* Stepped gunmetal swivel head & collar */}
+        <rect x="24.5" y="30.8" width="7" height="3.2" rx="1.2" fill="url(#gunmetalHoriz)" />
+        <rect
+          x="21"
+          y="33.5"
+          width="14"
+          height="5.2"
+          rx="2"
+          fill="url(#gunmetalHoriz)"
+          stroke="rgba(255,255,255,0.36)"
+          strokeWidth="0.6"
+        />
+        <rect x="22.5" y="38.5" width="11" height="2.8" rx="1" fill="url(#gunmetalHoriz)" />
+
+        {/* Sculpted brushed gunmetal lobster clasp housing + right-side thumb lever */}
         <path
-          d="M30.2 53.4 C34 57.2 34 66.8 28.4 70.4 C24.2 73 18.6 71.2 17.5 66.8 C16.7 63.6 18.3 60.2 21.1 58.9"
-          stroke="url(#rubyMetalDiag)"
-          strokeWidth="3.9"
+          d="M22.5 41 H33.5 L36.4 49.8 C36.8 51.3 35.7 52.8 34.1 52.8 H21.9 C20.3 52.8 19.2 51.3 19.6 49.8 Z"
+          fill="url(#gunmetalDiag)"
+          stroke="rgba(255,255,255,0.38)"
+          strokeWidth="0.7"
+        />
+        <path
+          d="M24 42.4 H32 L33.8 49 H22.2 Z"
+          fill="rgba(255, 255, 255, 0.08)"
+          stroke="rgba(255, 255, 255, 0.2)"
+          strokeWidth="0.5"
+        />
+        {/* Recessed clasp pivot pin */}
+        <circle cx="28" cy="47.2" r="2.6" fill="#1f2937" stroke="rgba(255,255,255,0.35)" strokeWidth="0.6" />
+        <circle cx="28" cy="47.2" r="1.5" fill="url(#steelRivet)" />
+
+        {/* Thumb trigger tab sticking out on right */}
+        <path
+          d="M35.2 46 H40.5 C42 46 43 47 43 48.5 C43 50 42 51 40.5 51 H34.8 Z"
+          fill="url(#gunmetalDiag)"
+          stroke="rgba(255,255,255,0.38)"
+          strokeWidth="0.6"
+        />
+
+        {/* Curved J-hook & split spring gate wrapping neatly into pill slot */}
+        <path
+          d="M32.2 52.6 C35.8 56.4 35.8 66.2 30.2 69.8 C26 72.4 20.5 70.6 19.4 66.2 C18.6 63 20.2 59.8 23 58.5"
+          stroke="url(#gunmetalDiag)"
+          strokeWidth="3.8"
           strokeLinecap="round"
         />
         <path
-          d="M19.8 53.4 L17.3 62.2"
-          stroke="url(#rubyMetalVert)"
-          strokeWidth="3.4"
+          d="M21.8 52.6 L19.4 61.5"
+          stroke="url(#gunmetalHoriz)"
+          strokeWidth="3.3"
           strokeLinecap="round"
         />
-        {/* Bright metallic catchlights along hook curve */}
+        {/* Crisp metallic rim highlights */}
         <path
-          d="M31.2 56.6 C33.2 60.4 32.4 66.8 28 69.4"
-          stroke="rgba(255, 215, 210, 0.62)"
-          strokeWidth="1.05"
+          d="M33.2 55.8 C35.1 59.6 34.4 66 29.8 68.7"
+          stroke="rgba(255, 255, 255, 0.65)"
+          strokeWidth="1"
           strokeLinecap="round"
         />
         <path
-          d="M19.5 54.4 L17.7 60.8"
-          stroke="rgba(255, 215, 210, 0.45)"
-          strokeWidth="0.85"
+          d="M21.5 53.6 L19.8 60"
+          stroke="rgba(255, 255, 255, 0.45)"
+          strokeWidth="0.8"
           strokeLinecap="round"
         />
       </svg>
@@ -408,8 +417,8 @@ export default function HangingIdCard({ className = '' }) {
             className={styles.swingLayer}
             style={{ rotateZ: reducedMotion ? 0 : cardSwing }}
           >
-            {/* All-red cuff, D-ring, swivel & lobster clasp hooked through punch hole */}
-            <RedLanyardHardware />
+            {/* Crimson strap fold + gunmetal clamp, D-ring, swivel & lobster clasp */}
+            <LanyardHardware />
 
             <motion.div
               className={styles.tiltLayer}
@@ -429,7 +438,7 @@ export default function HangingIdCard({ className = '' }) {
                   className={`${styles.cardFace} ${isFlipped ? styles.faceInactive : ''}`}
                   aria-hidden={isFlipped}
                 >
-                  <div className={styles.punchHole} aria-hidden="true" />
+                  <div className={styles.slotPunch} aria-hidden="true" />
                   <div className={styles.cardTexture} aria-hidden="true" />
                   {!reducedMotion && <div className={styles.periodicShine} aria-hidden="true" />}
                   {!reducedMotion && (
@@ -471,6 +480,10 @@ export default function HangingIdCard({ className = '' }) {
                       width="800"
                       height="1022"
                     />
+                    <span className={styles.cornerTL} aria-hidden="true" />
+                    <span className={styles.cornerTR} aria-hidden="true" />
+                    <span className={styles.cornerBL} aria-hidden="true" />
+                    <span className={styles.cornerBR} aria-hidden="true" />
                     {imgError && (
                       <div className={styles.photoPlaceholder}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -509,7 +522,7 @@ export default function HangingIdCard({ className = '' }) {
                   className={`${styles.cardFace} ${styles.cardBack} ${!isFlipped ? styles.faceInactive : ''}`}
                   aria-hidden={!isFlipped}
                 >
-                  <div className={styles.punchHole} aria-hidden="true" />
+                  <div className={styles.slotPunch} aria-hidden="true" />
                   <div className={styles.cardTexture} aria-hidden="true" />
                   {!reducedMotion && <div className={styles.periodicShine} aria-hidden="true" />}
                   {!reducedMotion && (
