@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════
-   TechStack Section — Morph Left + Right Inspector Window
+   TechStack Section — Locked Grid Morph + Hue Inspector + Tools Ticker
    ══════════════════════════════════════════════════ */
 
 .section {
@@ -9,7 +9,7 @@
 }
 
 .inner {
-  max-width: 1220px;
+  max-width: 1260px;
   margin: 0 auto;
 }
 
@@ -27,26 +27,30 @@
   border: 1px solid rgba(255, 102, 89, 0.25);
   border-radius: 100px;
   padding: 5px 16px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  font-family: var(--font-mono);
   color: var(--accent-secondary);
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   margin-bottom: 16px;
 }
 
 .sectionTitle {
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
   font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1.1;
+  letter-spacing: -0.6px;
+  line-height: 1.08;
+  color: #f8f9fc;
 }
 
-.sectionTitleGrad {
-  background: linear-gradient(135deg, #fff 0%, #ffcccc 50%, #ffd8c2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.sectionTitleSerif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: 0;
+  color: var(--accent-secondary);
 }
 
 .sectionDesc {
@@ -64,7 +68,7 @@
   font-weight: 500;
 }
 
-/* ── Morphing Workbench Split Layout ── */
+/* ── Morphing Workbench (Left column maintains constant ~700px track -> ZERO pill crossing overlap) ── */
 .workbench {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -72,18 +76,17 @@
 }
 
 .workbenchSplit {
-  grid-template-columns: minmax(0, 1.05fr) minmax(350px, 0.95fr);
+  grid-template-columns: minmax(0, 744px) minmax(350px, 1fr);
   gap: 34px;
 }
 
 .stackColumn {
-  max-width: 1000px;
-  margin: 0 auto;
   width: 100%;
+  max-width: 744px;
+  margin: 0 auto;
 }
 
 .stackColumnLeft {
-  max-width: 100%;
   margin: 0;
 }
 
@@ -95,21 +98,20 @@
 
 /* ── Category group ── */
 .categoryGroup {
-  margin-bottom: 38px;
+  margin-bottom: 34px;
 }
-
 .categoryGroup:last-child {
   margin-bottom: 0;
 }
 
 .categoryTitle {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,7 +124,6 @@
   height: 1px;
   background: linear-gradient(to left, rgba(255, 255, 255, 0.08), transparent);
 }
-
 .categoryTitle::after {
   content: '';
   flex: 1;
@@ -133,53 +134,84 @@
 .categoryTitleLeft {
   justify-content: flex-start;
 }
-
 .categoryTitleLeft::before {
   display: none;
 }
 
-/* ── Tech pill grid ── */
+/* Strict Uniform CSS Grid (guarantees identical slot layout during center<->left slide) */
 .pillGrid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 11px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
 }
 
-.pillGridLeft {
-  justify-content: flex-start;
-}
-
-/* ── Individual interactive tech pill ── */
+/* ── Interactive Tech Pill (30% opacity dim on non-selected) ── */
 .techPill {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 13px 9px 9px;
-  border-radius: 14px;
+  gap: 7px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 13px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   cursor: pointer;
   font-family: var(--font-main);
-  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-  text-decoration: none;
+  text-align: left;
+  min-width: 0;
+  transition: opacity 0.22s ease, filter 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .techPill:hover {
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 118, 108, 0.38);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  border-color: rgba(255, 118, 108, 0.36);
+}
+
+.techPillDimmed {
+  opacity: 0.3;
+  filter: saturate(0.65);
+}
+.techPillDimmed:hover {
+  opacity: 0.85;
+  filter: saturate(1);
 }
 
 .techPillActive {
-  background: linear-gradient(135deg, rgba(211, 47, 47, 0.28), rgba(255, 102, 89, 0.14));
-  border-color: rgba(255, 209, 102, 0.68);
-  box-shadow: 0 0 24px rgba(211, 47, 47, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  opacity: 1;
+  background: color-mix(in srgb, var(--pill-hue, #ff6659) 14%, rgba(20, 10, 13, 0.9));
+  border-color: color-mix(in srgb, var(--pill-hue, #ff6659) 70%, rgba(255, 255, 255, 0.3));
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--pill-hue, #ff6659) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.techPillIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.techPillIcon svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.techPillName {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .techCount {
+  margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   min-width: 18px;
   height: 18px;
@@ -190,54 +222,45 @@
   justify-content: center;
   background: rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .techPillActive .techCount {
-  background: rgba(255, 209, 102, 0.22);
-  color: var(--accent-gold);
-}
-
-.techPillIcon {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.techPillIcon svg {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-}
-
-.techPillName {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
+  background: color-mix(in srgb, var(--pill-hue, #ffd166) 24%, transparent);
+  color: #fff;
 }
 
 /* ══════════════════════════════════════════════════
-   Curved Right-Side Project Inspector Window
+   Curved Inspector Window with Signature Hue Top Glow
    ══════════════════════════════════════════════════ */
 .inspectorWindow {
+  --inspector-hue: #ff6659;
+  position: relative;
   border-radius: 26px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 116px);
   background:
-    radial-gradient(circle at 12% 0%, rgba(211, 47, 47, 0.2), transparent 52%),
-    radial-gradient(circle at 90% 100%, rgba(255, 209, 102, 0.08), transparent 45%),
-    linear-gradient(160deg, rgba(28, 14, 17, 0.96) 0%, rgba(14, 6, 8, 0.98) 100%);
-  border: 1px solid rgba(255, 118, 108, 0.36);
+    radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--inspector-hue) 22%, transparent), transparent 54%),
+    linear-gradient(160deg, rgba(24, 12, 15, 0.96) 0%, rgba(12, 5, 7, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: color-mix(in srgb, var(--inspector-hue) 68%, rgba(255, 255, 255, 0.2));
   box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.65),
-    0 0 36px rgba(211, 47, 47, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 28px 70px rgba(0, 0, 0, 0.66),
+    0 -4px 28px color-mix(in srgb, var(--inspector-hue) 16%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.inspectorTopGlowLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--inspector-hue), transparent);
+  opacity: 0.95;
+  pointer-events: none;
 }
 
 .windowChrome {
@@ -246,8 +269,8 @@
   justify-content: space-between;
   gap: 10px;
   padding: 12px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.26);
 }
 
 .windowDots {
@@ -256,22 +279,19 @@
   gap: 6px;
 }
 
-.dotCrimson,
-.dotGold,
+.dotHue {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--inspector-hue);
+  box-shadow: 0 0 8px var(--inspector-hue);
+}
+
 .dotMuted {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-}
-
-.dotCrimson {
-  background: #ff5f56;
-}
-.dotGold {
-  background: #ffbd2e;
-}
-.dotMuted {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .windowLabel {
@@ -288,8 +308,8 @@
 .clearBtn {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 0.64rem;
@@ -298,8 +318,8 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 .clearBtn:hover {
-  background: rgba(211, 47, 47, 0.3);
-  border-color: rgba(255, 118, 108, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--inspector-hue);
 }
 
 .inspectorHeader {
@@ -327,7 +347,6 @@
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
-
 .inspectorIcon svg {
   width: 22px;
   height: 22px;
@@ -343,15 +362,15 @@
 .spotlightMeta {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--accent-gold);
+  color: color-mix(in srgb, var(--inspector-hue) 75%, #fff);
   margin-top: 2px;
 }
 
 .viewMatchesBtn {
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 118, 108, 0.38);
-  background: rgba(211, 47, 47, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -361,8 +380,8 @@
 }
 .viewMatchesBtn:hover {
   transform: translateY(-1px);
-  background: rgba(211, 47, 47, 0.34);
-  border-color: rgba(255, 209, 102, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--inspector-hue);
 }
 
 .spotlightDesc {
@@ -389,13 +408,12 @@
   padding: 13px 15px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
-
 .inspectorProjCard:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 118, 108, 0.34);
+  border-color: color-mix(in srgb, var(--inspector-hue) 48%, rgba(255, 255, 255, 0.16));
   transform: translateY(-2px);
 }
 
@@ -422,7 +440,7 @@
   text-align: left;
 }
 .inspectorProjTitleBtn:hover {
-  color: var(--accent-secondary);
+  color: var(--inspector-hue);
 }
 
 .projArrow {
@@ -468,7 +486,7 @@
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary);
   text-decoration: none;
@@ -478,14 +496,14 @@
 
 .miniLink:hover,
 .miniActionBtn:hover {
-  background: rgba(211, 47, 47, 0.24);
-  border-color: rgba(255, 118, 108, 0.45);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--inspector-hue);
 }
 
 .miniActionBtn {
   margin-left: auto;
   color: var(--accent-gold);
-  border-color: rgba(255, 209, 102, 0.3);
+  border-color: rgba(255, 209, 102, 0.28);
 }
 
 .fallbackActions {
@@ -501,18 +519,18 @@
   gap: 6px;
   padding: 8px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(255, 118, 108, 0.35);
-  background: rgba(211, 47, 47, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .jumpChip:hover {
   transform: translateY(-2px);
-  background: rgba(211, 47, 47, 0.32);
+  border-color: var(--inspector-hue);
 }
 
 /* Mobile / Tablet Bottom Curved Sheet */
@@ -544,23 +562,25 @@
   margin: 56px 0;
 }
 
-/* ── Tools subsection ── */
+/* ── Tools subsection: Edge-faded continuous horizontal ticker ── */
 .toolsHeader {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   text-align: center;
 }
 
 .toolsTitle {
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.3px;
+  color: #f8f9fc;
 }
 
-.toolsTitleGrad {
-  background: linear-gradient(135deg, #ffd166 0%, #ff6b9d 60%, #d32f2f 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.toolsTitleSerif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15em;
+  color: var(--accent-secondary);
 }
 
 .toolsDesc {
@@ -570,43 +590,64 @@
   text-align: center;
 }
 
-.toolsGrid {
+.toolsTickerWrap {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 0;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.toolsTrack {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  justify-content: center;
+  gap: 16px;
+  width: max-content;
+  animation: toolsTicker 30s linear infinite;
+}
+
+.toolsTickerWrap:hover .toolsTrack {
+  animation-play-state: paused;
+}
+
+@keyframes toolsTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .toolCard {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 22px 14px 14px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 13px 20px 13px 13px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
   cursor: default;
-  min-width: 160px;
+  flex-shrink: 0;
+  min-width: 174px;
 }
 
 .toolCard:hover {
-  transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
 .toolIcon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .toolIcon svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .toolInfo {
@@ -616,15 +657,31 @@
 }
 
 .toolName {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .toolDesc {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolsTickerWrap {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .toolsTrack {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+  .toolsTrack > :nth-child(n + 8) {
+    display: none;
+  }
 }
 
 /* ── Responsive ── */
@@ -632,16 +689,16 @@
   .section {
     padding: 64px 36px;
   }
+  .pillGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
   .section {
     padding: 48px 20px;
   }
-  .techPill {
-    padding: 8px 12px 8px 8px;
-  }
-  .toolCard {
-    min-width: 140px;
+  .pillGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

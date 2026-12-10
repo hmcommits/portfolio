@@ -6,6 +6,40 @@ import { getFeaturedProjectsForTech, getProjectsForTech } from '../data/techUsag
 import { usePortfolio } from '../context/PortfolioContext'
 import styles from './Projects.module.css'
 
+const BENTO_PREVIEWS = [
+  {
+    id: 'finsheild',
+    title: 'FINSHEILD',
+    catKey: 'winning',
+    stack: 'Python · FastAPI · TreeSHAP',
+  },
+  {
+    id: 'poweraudit-ai',
+    title: 'PowerAudit-AI',
+    catKey: 'winning',
+    stack: 'React · Node.js · Gemini',
+  },
+  {
+    id: 'mulenet',
+    title: 'MuleNet',
+    catKey: 'finalist',
+    stack: 'GraphSAGE · FastAPI · Vercel',
+  },
+  {
+    id: 'varna',
+    title: 'Varna Store',
+    catKey: 'freelance',
+    stack: 'Next.js · TypeScript · MongoDB',
+  },
+]
+
+const AMBIENT_GLOWS = [
+  'rgba(255, 102, 89, 0.22)',
+  'rgba(211, 47, 47, 0.24)',
+  'rgba(255, 209, 102, 0.18)',
+  'rgba(56, 189, 248, 0.2)',
+]
+
 /* ── SVG icons for action buttons ── */
 const GithubIcon = () => <BrandIcon name="github" />
 const DemoIcon = () => <BrandIcon name="youtube" />
@@ -61,18 +95,14 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
   const isDimmed = hasMatches && !isMatch
   const cat = CATEGORY_META[project.categoryKey] || CATEGORY_META.other
 
-  // Parallax ref for the image panel
   const blockRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: blockRef, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [40, -40])
+  const y = useTransform(scrollYProgress, [0, 1], [18, -18])
 
-  const gradients = [
-    'linear-gradient(135deg, #d32f2f 0%, #ff6659 100%)',
-    'linear-gradient(135deg, #ff4081 0%, #ff6b9d 100%)',
-    'linear-gradient(135deg, #ffd166 0%, #ff9e00 100%)',
-    'linear-gradient(135deg, #6c63ff 0%, #00d4ff 100%)',
-  ]
-  const panelGradient = gradients[index % gradients.length]
+  const ambientColor = AMBIENT_GLOWS[index % AMBIENT_GLOWS.length]
+  const hostSlug = project.live
+    ? project.live.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : `github.com/hmcommits/${project.title}`
 
   return (
     <article
@@ -82,7 +112,7 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
         hasMatches && isMatch ? styles.projectMatched : ''
       } ${isDimmed ? styles.projectDimmed : ''}`}
     >
-      {/* Visual Panel */}
+      {/* Frosted-Glass Browser Bezel + Soft Ambient Radial Backlight */}
       <a
         href={cardHref}
         target="_blank"
@@ -90,15 +120,31 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
         className={styles.visualColumn}
         aria-label={`Open ${project.title}`}
       >
-        <div className={styles.mockupContainer} style={{ background: panelGradient }}>
-          <div className={styles.mockupGlow} />
-          <motion.img
-            style={{ y }}
-            src={project.image}
-            alt={project.title}
-            className={styles.mockupImage}
-            loading="lazy"
-          />
+        <div
+          className={styles.ambientBacklight}
+          style={{
+            background: `radial-gradient(circle at 50% 50%, ${ambientColor} 0%, transparent 70%)`,
+          }}
+          aria-hidden="true"
+        />
+        <div className={styles.mockupContainer}>
+          <div className={styles.browserHeader} aria-hidden="true">
+            <span className={styles.browserDots}>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className={styles.browserSlug}>{hostSlug}</span>
+          </div>
+          <div className={styles.screenViewport}>
+            <motion.img
+              style={{ y }}
+              src={project.image}
+              alt={project.title}
+              className={styles.mockupImage}
+              loading="lazy"
+            />
+          </div>
         </div>
       </a>
 
@@ -166,130 +212,162 @@ export default function Projects() {
 
   return (
     <section className={styles.section} id="projects">
-      {/* Header */}
-      <motion.div
-        className={styles.sectionHeader}
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
-      >
-        <div className={styles.sectionTag}>
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
-            <circle cx="5" cy="5" r="5" />
-          </svg>
-          Selected Works
-        </div>
-        <h2 className={styles.sectionTitle}>
-          Editorial <span className={styles.sectionTitleGrad}>Case Studies</span>
-        </h2>
-
-        <AnimatePresence>
-          {selectedTech && allMatches.length > 0 && (
-            <motion.div
-              className={styles.filterBanner}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22 }}
-            >
-              <span className={styles.filterLabel}>
-                {activeTechInfo && (
-                  <span className={styles.pillIcon} style={{ color: activeTechInfo.color }}>
-                    {activeTechInfo.svg}
-                  </span>
-                )}
-                {hasMatches ? (
-                  <>
-                    Highlighting <strong>{featuredMatches.length}</strong> featured
-                    {allMatches.length > featuredMatches.length && (
-                      <> ({allMatches.length} total across portfolio)</>
-                    )}{' '}
-                    using <strong>{activeTechInfo?.label || selectedTech}</strong>
-                  </>
-                ) : (
-                  <>
-                    <strong>{allMatches.length}</strong>{' '}
-                    {allMatches.length === 1 ? 'project' : 'projects'} in archive using{' '}
-                    <strong>{activeTechInfo?.label || selectedTech}</strong>
-                  </>
-                )}
-              </span>
-              <div className={styles.filterActions}>
-                <button
-                  type="button"
-                  className={styles.filterArchiveBtn}
-                  onClick={() => navigateToProjects({ tech: selectedTech })}
-                >
-                  Open {allMatches.length} in /projects →
-                </button>
-                <button
-                  type="button"
-                  className={styles.filterJumpBtn}
-                  onClick={() =>
-                    document.getElementById('techstack')?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                >
-                  Inspect Stack ↑
-                </button>
-                <button
-                  type="button"
-                  className={styles.filterClearBtn}
-                  onClick={() => setSelectedTech(null)}
-                >
-                  Clear ×
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Project Stack */}
-      <div className={styles.projectStack}>
-        {PROJECTS.map((project, i) => (
-          <ProjectBlock
-            key={project.id}
-            project={project}
-            index={i}
-            selectedTech={selectedTech}
-            hasMatches={hasMatches}
-            onToggleTech={toggleTech}
-          />
-        ))}
-      </div>
-
-      {/* View All Projects CTA -> Separate /projects Page */}
-      <motion.div
-        className={styles.viewAllWrap}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className={styles.viewAllCard}>
-          <div className={styles.viewAllInfo}>
-            <span className={styles.viewAllEyebrow}>FULL ARCHIVE · {ALL_PROJECTS.length} SHIPPED BUILDS</span>
-            <h3 className={styles.viewAllHeading}>Explore Every Hackathon Win, Finalist &amp; Client Build</h3>
-            <p className={styles.viewAllSub}>
-              Browse all {ALL_PROJECTS.length} projects including FINSHEILD, PowerAudit-AI, Sahayak, YatraSarthi, MuleNet, LifeOS, Varna, and more — filterable by category and technology.
-            </p>
+      <div className={styles.inner}>
+        {/* Left-Aligned Editorial Header with subtle index + hairline rule */}
+        <motion.div
+          className={styles.sectionHeader}
+          initial={{ opacity: 0, y: -18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+        >
+          <div className={styles.headerTopRow}>
+            <span className={styles.headerIndex} aria-hidden="true">01</span>
+            <span className={styles.sectionTag}>Selected Works</span>
+            <div className={styles.headerRule} aria-hidden="true" />
           </div>
-          <a
-            href="/projects"
-            className={styles.viewAllBtn}
-            onClick={(e) => {
-              e.preventDefault()
-              navigateToProjects({ category: 'all', tech: null })
-            }}
-          >
-            <span>View All {ALL_PROJECTS.length} Projects</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </a>
+          <h2 className={styles.sectionTitle}>
+            Editorial <em className={styles.sectionTitleSerif}>Case Studies</em>
+          </h2>
+
+          <AnimatePresence>
+            {selectedTech && allMatches.length > 0 && (
+              <motion.div
+                className={styles.filterBanner}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
+              >
+                <span className={styles.filterLabel}>
+                  {activeTechInfo && (
+                    <span className={styles.pillIcon} style={{ color: activeTechInfo.color }}>
+                      {activeTechInfo.svg}
+                    </span>
+                  )}
+                  {hasMatches ? (
+                    <>
+                      Highlighting <strong>{featuredMatches.length}</strong> featured
+                      {allMatches.length > featuredMatches.length && (
+                        <> ({allMatches.length} total across portfolio)</>
+                      )}{' '}
+                      using <strong>{activeTechInfo?.label || selectedTech}</strong>
+                    </>
+                  ) : (
+                    <>
+                      <strong>{allMatches.length}</strong>{' '}
+                      {allMatches.length === 1 ? 'project' : 'projects'} in archive using{' '}
+                      <strong>{activeTechInfo?.label || selectedTech}</strong>
+                    </>
+                  )}
+                </span>
+                <div className={styles.filterActions}>
+                  <button
+                    type="button"
+                    className={styles.filterArchiveBtn}
+                    onClick={() => navigateToProjects({ tech: selectedTech })}
+                  >
+                    Open {allMatches.length} in /projects →
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.filterJumpBtn}
+                    onClick={() =>
+                      document.getElementById('techstack')?.scrollIntoView({ behavior: 'smooth' })
+                    }
+                  >
+                    Inspect Stack ↑
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.filterClearBtn}
+                    onClick={() => setSelectedTech(null)}
+                  >
+                    Clear ×
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Project Stack */}
+        <div className={styles.projectStack}>
+          {PROJECTS.map((project, i) => (
+            <ProjectBlock
+              key={project.id}
+              project={project}
+              index={i}
+              selectedTech={selectedTech}
+              hasMatches={hasMatches}
+              onToggleTech={toggleTech}
+            />
+          ))}
         </div>
-      </motion.div>
+
+        {/* Dark Obsidian Bento Banner with Peeking Tilted Cards -> /projects */}
+        <motion.div
+          className={styles.viewAllWrap}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className={styles.bentoBanner}>
+            <div className={styles.bentoLeft}>
+              <span className={styles.viewAllEyebrow}>FULL ARCHIVE · {ALL_PROJECTS.length} SHIPPED BUILDS</span>
+              <h3 className={styles.viewAllHeading}>
+                Explore the Complete <em className={styles.headingSerif}>Project Index</em>
+              </h3>
+              <p className={styles.viewAllSub}>
+                12 additional hackathon wins, finalists, freelance launches, and AI systems waiting inside—filterable by tier and tech stack.
+              </p>
+              <a
+                href="/projects"
+                className={styles.viewAllBtn}
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigateToProjects({ category: 'all', tech: null })
+                }}
+              >
+                <span>View All {ALL_PROJECTS.length} Projects</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div
+              className={styles.bentoPreviewStage}
+              onClick={() => navigateToProjects({ category: 'all', tech: null })}
+              role="presentation"
+            >
+              {BENTO_PREVIEWS.map((item, idx) => {
+                const cat = CATEGORY_META[item.catKey]
+                return (
+                  <div
+                    key={item.id}
+                    className={`${styles.peekCard} ${styles[`peekCard${idx}`]}`}
+                  >
+                    <div className={styles.peekTop}>
+                      <span
+                        className={styles.peekDot}
+                        style={{ background: cat.color, boxShadow: `0 0 8px ${cat.color}` }}
+                        aria-hidden="true"
+                      />
+                      <span className={styles.peekCat} style={{ color: cat.color }}>
+                        {cat.shortLabel}
+                      </span>
+                    </div>
+                    <p className={styles.peekTitle}>{item.title}</p>
+                    <p className={styles.peekStack}>{item.stack}</p>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   )
 }

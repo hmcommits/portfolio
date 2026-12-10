@@ -1,5 +1,13 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion'
 import Lightbox from './Lightbox'
 import styles from './Achievements.module.css'
 import { IMAGES } from '../data/images'
@@ -19,7 +27,7 @@ function SafeImg({ src, alt, className, width, height, style }) {
           background: 'rgba(255,255,255,0.03)',
         }}
       >
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2">
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <circle cx="8.5" cy="8.5" r="1.5" />
           <polyline points="21 15 16 10 5 21" />
@@ -42,7 +50,6 @@ function SafeImg({ src, alt, className, width, height, style }) {
   )
 }
 
-/* Keyboard activation for card-as-button pattern (Enter + Space) */
 const pressKeys = (fn) => (e) => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault()
@@ -51,7 +58,7 @@ const pressKeys = (fn) => (e) => {
 }
 
 /* ════════════════════════════════════════════
-   UNIFIED 5 ACHIEVEMENT CARDS (Including Coral Top 50)
+   UNIFIED 5 COLLECTIBLE ACHIEVEMENT PASSES
    ════════════════════════════════════════════ */
 const ACHIEVEMENT_PASSES = [
   {
@@ -59,22 +66,24 @@ const ACHIEVEMENT_PASSES = [
     passNo: '01',
     roleTag: 'TEAM LEADER',
     medal: '🥈',
-    rank: '1st Runner Up (Team Lead)',
+    rank: '1st Runner Up · Team Lead',
     rankClass: 'rankGold',
+    hue: '#ffd166',
     title: 'RocketRide × HackwithIndia Hackathon',
     org: 'BVUDET NM Chapter, Navi Mumbai',
     image: IMAGES.rocketride,
     imageWidth: 1599,
     imageHeight: 899,
-    desc: 'Secured 1st Runner-Up at a hackathon organized by RocketRide, Devnovate, and HackwithIndia, hosted at Bharati Vidyapeeth University, Navi Mumbai. Pitched directly to RocketRide founders Rod Christensen and Ryan Christensen.',
+    desc: 'Secured 1st Runner-Up at the hackathon organized by RocketRide, Devnovate, and HackwithIndia at Bharati Vidyapeeth University, Navi Mumbai. Pitched directly to RocketRide founders Rod Christensen and Ryan Christensen.',
   },
   {
     id: 'nhitm',
     passNo: '02',
     roleTag: 'TEAM LEADER',
     medal: '🥈',
-    rank: '2nd Position (Team Lead)',
+    rank: '2nd Position · Team Lead',
     rankClass: 'rankGold',
+    hue: '#ffd166',
     title: 'Pitch-Perfect Ideathon',
     org: 'NHITM — IIC & R&D Cell, Navi Mumbai',
     image: IMAGES.nhitm,
@@ -87,28 +96,30 @@ const ACHIEVEMENT_PASSES = [
     passNo: '03',
     roleTag: 'SOLO',
     medal: '🥈',
-    rank: '1st Runner Up (Solo)',
+    rank: '1st Runner Up · Solo',
     rankClass: 'rankGold',
+    hue: '#ff6659',
     title: 'AttentionX Hackathon',
     org: 'by UnsaidTalks',
     image: IMAGES.unsaidtalkshackathon,
     imageWidth: 1400,
     imageHeight: 990,
-    desc: 'Built AttentionX — an autonomous AI video repurposing engine converting hours of podcasts and keynotes into sharp 60-second vertical Shorts with speaker framing and kinetic captions.',
+    desc: 'Built AttentionX solo — an autonomous AI video repurposing engine converting hours of podcasts and keynotes into sharp 60-second vertical Shorts with speaker face tracking and kinetic captions.',
   },
   {
     id: 'devlynix',
     passNo: '04',
     roleTag: 'SOLO',
     medal: '🥉',
-    rank: '2nd Runner Up (Solo)',
+    rank: '2nd Runner Up · Solo',
     rankClass: 'rankSilver',
+    hue: '#e2e8f0',
     title: 'Devlynix Buildathon',
     org: 'by Devlynix',
     image: IMAGES.devlynixhackathon,
     imageWidth: 1400,
     imageHeight: 992,
-    desc: 'Competed against strong teams in an intensive rapid buildathon sprint and secured 2nd Runner Up, engineering and shipping a complete solution end-to-end under strict time limits.',
+    desc: 'Competed solo in an intensive rapid buildathon sprint and secured 2nd Runner Up, architecting, building, and shipping a complete end-to-end solution under tight competition deadlines.',
   },
   {
     id: 'coral',
@@ -117,6 +128,7 @@ const ACHIEVEMENT_PASSES = [
     medal: '🌊',
     rank: 'Top 50 Internationally',
     rankClass: 'rankOcean',
+    hue: '#38bdf8',
     title: 'WeMakeDevs × Coral Hackathon',
     org: 'WeMakeDevs × Coral Protocol',
     image: IMAGES.coralhackathon,
@@ -132,6 +144,7 @@ const CERTS = [
     badge: 'Certification',
     title: 'Software Engineering Job Simulation',
     issuer: 'JPMorgan Chase & Co.',
+    meta: 'Mar 2026 · Verified Credential',
     image: IMAGES.jpmorganjobsim,
     imageWidth: 1400,
     imageHeight: 992,
@@ -142,16 +155,13 @@ const CERTS = [
     badge: 'Training Program',
     title: 'Artificial Intelligence Training',
     issuer: 'Acmegrade',
+    meta: 'Verified Completion · AI Track',
     image: IMAGES.aiacmegrade,
     imageWidth: 1400,
     imageHeight: 1068,
     issuerColor: '#1b4f72',
   },
 ]
-
-// Held-in-hand fan parameters when user has not entered / has left the section
-const HAND_ANGLES = [-12, -6, 0, 6, 12]
-const HAND_Y = [22, 7, 0, 7, 22]
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -173,99 +183,352 @@ function FlipIcon() {
   )
 }
 
-function SubLabel({ children, certStyle }) {
+function SubLabel({ children, certStyle, action }) {
   return (
-    <p className={`${styles.subLabel} ${certStyle ? styles.subLabelCert : ''}`}>
-      {children}
-    </p>
+    <div className={`${styles.subLabelRow} ${certStyle ? styles.subLabelCert : ''}`}>
+      <span className={styles.subLabelLine} aria-hidden="true" />
+      <p className={styles.subLabel}>{children}</p>
+      <span className={styles.subLabelLine} aria-hidden="true" />
+      {action}
+    </div>
   )
 }
 
 /* ══════════════════════════════════════════
-   Collectible Metallic Pass Stub (Held in Hand <-> Scattered)
+   Large Collectible Metallic Pass Card
+   (Table-deal hand gather <-> wide exhibition scatter + 3D glare)
    ══════════════════════════════════════════ */
 function AchievementPassCard({
   pass,
   index,
+  total,
+  handOffset,
   isScattered,
-  isCompact,
-  onOpen,
+  isMobile,
+  slotRef,
+  onOpenExhibit,
 }) {
   const [isFlipped, setIsFlipped] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const reducedMotion = useReducedMotion()
 
-  const openCert = () => onOpen(pass.image, pass.title)
+  // Subtle silky mouse-tracked 3D tilt & specular glare on scattered cards
+  const tiltX = useSpring(0, { stiffness: 180, damping: 26, mass: 0.7 })
+  const tiltY = useSpring(0, { stiffness: 180, damping: 26, mass: 0.7 })
+  const glareX = useMotionValue(50)
+  const glareY = useMotionValue(20)
+  const glareBg = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.14), rgba(255, 209, 102, 0.05) 35%, transparent 65%)`
 
-  // Hand-gathered vs Separate scattered target transform (pure GPU transform, zero reflow)
-  const gatheredTarget = isCompact
+  const handlePointerMove = (e) => {
+    if (isMobile || reducedMotion || !isScattered) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width
+    const py = (e.clientY - rect.top) / rect.height
+    tiltX.set((0.5 - py) * 7)
+    tiltY.set((px - 0.5) * 9)
+    glareX.set(px * 100)
+    glareY.set(py * 100)
+  }
+
+  const resetTilt = () => {
+    setIsHovered(false)
+    tiltX.set(0)
+    tiltY.set(0)
+    glareX.set(50)
+    glareY.set(20)
+  }
+
+  const centerOffset = index - (total - 1) / 2
+  const gatheredTarget = isMobile
     ? {
         x: 0,
-        y: (2 - index) * 28,
-        rotate: [-3, 1.5, 0, -1.5, 3][index] ?? 0,
+        y: -centerOffset * 24,
+        rotate: (index % 2 === 0 ? -1 : 1) * 2.5,
         scale: 0.94,
       }
     : {
-        x: `${(2 - index) * 86}%`,
-        y: HAND_Y[index] ?? 0,
-        rotate: HAND_ANGLES[index] ?? 0,
-        scale: 0.94,
+        x: (handOffset?.dx || 0) + centerOffset * 42,
+        y: (handOffset?.dy || 0) + Math.pow(centerOffset, 2) * 8,
+        rotate: centerOffset * 7,
+        scale: 0.88,
       }
 
   const scatteredTarget = {
-    x: isCompact ? 0 : '0%',
-    y: isHovered && !isCompact ? -10 : 0,
+    x: 0,
+    y: isHovered && !isMobile ? -12 : 0,
     rotate: 0,
-    scale: isHovered && !isCompact ? 1.03 : 1,
+    scale: isHovered && !isMobile ? 1.025 : 1,
   }
 
   const targetTransform = reducedMotion || isScattered ? scatteredTarget : gatheredTarget
 
   return (
     <motion.div
+      ref={slotRef}
       className={styles.passSlot}
       style={{
-        zIndex: isHovered ? 30 : isScattered ? 2 : index + 2,
+        zIndex: isHovered ? 35 : isScattered ? 3 + index : 10 + index,
+        '--pass-hue': pass.hue,
+        '--card-idx': index,
       }}
       animate={targetTransform}
       transition={
         reducedMotion
           ? { duration: 0.01 }
-          : {
-              type: 'spring',
-              stiffness: 185,
-              damping: 22,
-              mass: 0.85,
-              delay: isHovered ? 0 : (isScattered ? index * 0.045 : (4 - index) * 0.025),
-            }
+          : isHovered
+            ? { type: 'spring', stiffness: 190, damping: 24, mass: 0.8 }
+            : {
+                type: 'spring',
+                stiffness: 112,
+                damping: 22,
+                mass: 1.05,
+                delay: isScattered ? index * 0.065 : (total - 1 - index) * 0.035,
+              }
       }
-      onMouseEnter={() => { if (!isCompact) setIsHovered(true) }}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={() => {
+        if (!isMobile) setIsHovered(true)
+      }}
+      onMouseMove={handlePointerMove}
+      onMouseLeave={resetTilt}
     >
-      <div className={styles.passPerspective}>
-        <motion.div
-          className={styles.passFlipper}
-          animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={
-            reducedMotion
-              ? { duration: 0.12 }
-              : { type: 'spring', stiffness: 210, damping: 24, mass: 0.9 }
-          }
-        >
-          {/* ─── FRONT PASS FACE ─── */}
-          <article
-            className={`${styles.passFace} ${isHovered ? styles.passActive : ''} ${isFlipped ? styles.faceInactive : ''}`}
-            aria-hidden={isFlipped}
-            onClick={openCert}
-            role="button"
-            tabIndex={isFlipped ? -1 : 0}
-            onKeyDown={pressKeys(openCert)}
-            title="Click to inspect certificate"
+      <div
+        className={`${styles.passFloatLayer} ${
+          isScattered && !reducedMotion && !isHovered && !isFlipped ? styles.passBreathing : ''
+        }`}
+      >
+        <div className={styles.passPerspective}>
+          <motion.div
+            className={styles.passTiltStage}
+            style={reducedMotion || isMobile ? undefined : { rotateX: tiltX, rotateY: tiltY }}
           >
-            <div className={styles.slotPunch} aria-hidden="true" />
-            <div className={styles.passGridTex} aria-hidden="true" />
+            <motion.div
+              className={styles.passFlipper}
+              animate={{ rotateY: isFlipped ? 180 : 0 }}
+              transition={
+                reducedMotion
+                  ? { duration: 0.12 }
+                  : { type: 'spring', stiffness: 145, damping: 22, mass: 1.0 }
+              }
+            >
+            {/* ─── FRONT PASS FACE ─── */}
+            <article
+              className={`${styles.passFace} ${isHovered ? styles.passActive : ''} ${
+                isFlipped ? styles.faceInactive : ''
+              }`}
+              aria-hidden={isFlipped}
+              onClick={() => onOpenExhibit(index)}
+              role="button"
+              tabIndex={isFlipped ? -1 : 0}
+              onKeyDown={pressKeys(() => onOpenExhibit(index))}
+              title={`Open ${pass.title} exhibition drawer`}
+            >
+              <div className={styles.slotPunch} aria-hidden="true" />
+              <div className={styles.passGridTex} aria-hidden="true" />
+              <div className={styles.passBreathHalo} aria-hidden="true" />
+              {!reducedMotion && (
+                <motion.div
+                  className={styles.passGlare}
+                  style={{ background: glareBg }}
+                  aria-hidden="true"
+                />
+              )}
 
-            <div className={styles.passHeader}>
+              <div className={styles.passHeader}>
+                <div className={styles.passSerialGroup}>
+                  <span className={styles.passId}>PASS #{pass.passNo}</span>
+                  <span
+                    className={`${styles.roleBadge} ${
+                      pass.rankClass === 'rankOcean' ? styles.roleBadgeOcean : ''
+                    }`}
+                  >
+                    {pass.roleTag}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className={styles.passFlipBtn}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setIsFlipped(true)
+                  }}
+                  aria-label={`Flip ${pass.title} pass to read details`}
+                  tabIndex={isFlipped ? -1 : 0}
+                >
+                  <span>Flip</span>
+                  <FlipIcon />
+                </button>
+              </div>
+
+              <div className={styles.passPhotoWrap}>
+                <SafeImg
+                  src={pass.image}
+                  alt={pass.title}
+                  width={pass.imageWidth}
+                  height={pass.imageHeight}
+                  className={styles.passImg}
+                />
+                <span className={styles.cornerTL} aria-hidden="true" />
+                <span className={styles.cornerTR} aria-hidden="true" />
+                <span className={styles.cornerBL} aria-hidden="true" />
+                <span className={styles.cornerBR} aria-hidden="true" />
+                <span className={styles.zoomHint}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  Inspect Cert
+                </span>
+              </div>
+
+              {/* Perforated tear seam + die-cut side notches */}
+              <div className={styles.perforation}>
+                <span className={styles.notchLeft} aria-hidden="true" />
+                <span className={styles.perfLine} aria-hidden="true" />
+                <span className={styles.notchRight} aria-hidden="true" />
+              </div>
+
+              <div className={styles.stubFooter}>
+                <div className={styles.hackRankRow}>
+                  <span className={styles.hackMedal}>{pass.medal}</span>
+                  <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+                </div>
+                <h3 className={styles.hackTitle}>{pass.title}</h3>
+                <p className={styles.hackOrg}>{pass.org}</p>
+
+                <div className={styles.barcodeRow} aria-hidden="true">
+                  <div className={styles.barcodeLines} />
+                  <span className={styles.stubCode}>HM // 2026</span>
+                </div>
+              </div>
+            </article>
+
+            {/* ─── BACK PASS FACE ─── */}
+            <div
+              className={`${styles.passFace} ${styles.passBack} ${
+                !isFlipped ? styles.faceInactive : ''
+              }`}
+              aria-hidden={!isFlipped}
+            >
+              <div className={styles.slotPunch} aria-hidden="true" />
+              <div className={styles.passGridTex} aria-hidden="true" />
+              <div className={styles.passBreathHalo} aria-hidden="true" />
+
+              <div className={styles.passHeader}>
+                <div className={styles.passSerialGroup}>
+                  <span className={styles.passId}>LOG #{pass.passNo}</span>
+                  <span
+                    className={`${styles.roleBadge} ${
+                      pass.rankClass === 'rankOcean' ? styles.roleBadgeOcean : ''
+                    }`}
+                  >
+                    {pass.roleTag}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className={styles.passFlipBtn}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setIsFlipped(false)
+                  }}
+                  aria-label={`Flip ${pass.title} pass back to front`}
+                  tabIndex={isFlipped ? 0 : -1}
+                >
+                  <span>Front</span>
+                  <FlipIcon />
+                </button>
+              </div>
+
+              <div className={styles.backStoryWrap}>
+                <div className={styles.hackRankRow}>
+                  <span className={styles.hackMedal}>{pass.medal}</span>
+                  <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+                </div>
+                <h3 className={styles.backPassTitle}>{pass.title}</h3>
+                <p className={styles.hackOrg}>{pass.org}</p>
+                <p className={styles.backPassDesc}>{pass.desc}</p>
+              </div>
+
+              <div className={styles.perforation}>
+                <span className={styles.notchLeft} aria-hidden="true" />
+                <span className={styles.perfLine} aria-hidden="true" />
+                <span className={styles.notchRight} aria-hidden="true" />
+              </div>
+
+              <div className={styles.backCtaWrap}>
+                <button
+                  type="button"
+                  className={styles.expandCertBtn}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onOpenExhibit(index)
+                  }}
+                  tabIndex={isFlipped ? 0 : -1}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  Inspect Certificate Drawer
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+/* ══════════════════════════════════════════
+   Collectible Pass Exhibition Drawer / Modal
+   (High-res cert left + full story & prev/next pass cycling right)
+   ══════════════════════════════════════════ */
+function PassExhibitDrawer({ activeIndex, onChangeIndex, onClose }) {
+  const isOpen = activeIndex !== null
+  const pass = isOpen ? ACHIEVEMENT_PASSES[activeIndex] : null
+
+  useEffect(() => {
+    if (!isOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') onChangeIndex((activeIndex + 1) % ACHIEVEMENT_PASSES.length)
+      else if (e.key === 'ArrowLeft')
+        onChangeIndex((activeIndex - 1 + ACHIEVEMENT_PASSES.length) % ACHIEVEMENT_PASSES.length)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [isOpen, activeIndex, onChangeIndex, onClose])
+
+  return (
+    <AnimatePresence>
+      {pass && (
+        <motion.div
+          className={styles.exhibitBackdrop}
+          onClick={onClose}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${pass.title} exhibition`}
+        >
+          <motion.div
+            key={pass.id}
+            className={styles.exhibitDrawer}
+            style={{ '--exhibit-hue': pass.hue }}
+            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 25 }}
+          >
+            <div className={styles.exhibitTopBar}>
               <div className={styles.passSerialGroup}>
                 <span className={styles.passId}>PASS #{pass.passNo}</span>
                 <span
@@ -278,136 +541,64 @@ function AchievementPassCard({
               </div>
               <button
                 type="button"
-                className={styles.passFlipBtn}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  setIsFlipped(true)
-                }}
-                aria-label={`Flip ${pass.title} pass to read details`}
-                tabIndex={isFlipped ? -1 : 0}
+                className={styles.exhibitCloseBtn}
+                onClick={onClose}
+                aria-label="Close exhibition drawer"
               >
-                <span>Flip</span>
-                <FlipIcon />
+                Close ×
               </button>
             </div>
 
-            <div className={styles.passPhotoWrap}>
-              <SafeImg
-                src={pass.image}
-                alt={pass.title}
-                width={pass.imageWidth}
-                height={pass.imageHeight}
-                className={styles.passImg}
-              />
-              <span className={styles.cornerTL} aria-hidden="true" />
-              <span className={styles.cornerTR} aria-hidden="true" />
-              <span className={styles.cornerBL} aria-hidden="true" />
-              <span className={styles.cornerBR} aria-hidden="true" />
-              <span className={styles.zoomHint}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                Cert
-              </span>
-            </div>
-
-            {/* Perforated ticket stub divider + semicircular die-cut notches */}
-            <div className={styles.perforation}>
-              <span className={styles.notchLeft} aria-hidden="true" />
-              <span className={styles.perfLine} aria-hidden="true" />
-              <span className={styles.notchRight} aria-hidden="true" />
-            </div>
-
-            <div className={styles.stubFooter}>
-              <div className={styles.hackRankRow}>
-                <span className={styles.hackMedal}>{pass.medal}</span>
-                <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+            <div className={styles.exhibitGrid}>
+              <div className={styles.exhibitImgFrame}>
+                <img
+                  src={pass.image}
+                  alt={pass.title}
+                  className={styles.exhibitImg}
+                />
               </div>
-              <h3 className={styles.hackTitle}>{pass.title}</h3>
-              <p className={styles.hackOrg}>{pass.org}</p>
 
-              <div className={styles.barcodeRow} aria-hidden="true">
-                <div className={styles.barcodeLines} />
-                <span className={styles.stubCode}>HM · 2026</span>
+              <div className={styles.exhibitBody}>
+                <div className={styles.hackRankRow}>
+                  <span className={styles.hackMedal}>{pass.medal}</span>
+                  <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+                </div>
+                <h3 className={styles.exhibitTitle}>{pass.title}</h3>
+                <p className={styles.exhibitOrg}>{pass.org}</p>
+                <p className={styles.exhibitDesc}>{pass.desc}</p>
+
+                <div className={styles.exhibitNavRow}>
+                  <button
+                    type="button"
+                    className={styles.exhibitNavBtn}
+                    onClick={() =>
+                      onChangeIndex((activeIndex - 1 + ACHIEVEMENT_PASSES.length) % ACHIEVEMENT_PASSES.length)
+                    }
+                  >
+                    ← Prev Pass
+                  </button>
+                  <span className={styles.exhibitCounter}>
+                    {activeIndex + 1} / {ACHIEVEMENT_PASSES.length}
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.exhibitNavBtn}
+                    onClick={() => onChangeIndex((activeIndex + 1) % ACHIEVEMENT_PASSES.length)}
+                  >
+                    Next Pass →
+                  </button>
+                </div>
               </div>
             </div>
-          </article>
-
-          {/* ─── BACK PASS FACE ─── */}
-          <div
-            className={`${styles.passFace} ${styles.passBack} ${!isFlipped ? styles.faceInactive : ''}`}
-            aria-hidden={!isFlipped}
-          >
-            <div className={styles.slotPunch} aria-hidden="true" />
-            <div className={styles.passGridTex} aria-hidden="true" />
-
-            <div className={styles.passHeader}>
-              <div className={styles.passSerialGroup}>
-                <span className={styles.passId}>LOG #{pass.passNo}</span>
-                <span
-                  className={`${styles.roleBadge} ${
-                    pass.rankClass === 'rankOcean' ? styles.roleBadgeOcean : ''
-                  }`}
-                >
-                  {pass.roleTag}
-                </span>
-              </div>
-              <button
-                type="button"
-                className={styles.passFlipBtn}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  setIsFlipped(false)
-                }}
-                aria-label={`Flip ${pass.title} pass back to front`}
-                tabIndex={isFlipped ? 0 : -1}
-              >
-                <span>Front</span>
-                <FlipIcon />
-              </button>
-            </div>
-
-            <div className={styles.backStoryWrap}>
-              <div className={styles.hackRankRow}>
-                <span className={styles.hackMedal}>{pass.medal}</span>
-                <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
-              </div>
-              <h3 className={styles.backPassTitle}>{pass.title}</h3>
-              <p className={styles.hackOrg}>{pass.org}</p>
-              <p className={styles.backPassDesc}>{pass.desc}</p>
-            </div>
-
-            <div className={styles.perforation}>
-              <span className={styles.notchLeft} aria-hidden="true" />
-              <span className={styles.perfLine} aria-hidden="true" />
-              <span className={styles.notchRight} aria-hidden="true" />
-            </div>
-
-            <div className={styles.backCtaWrap}>
-              <button
-                type="button"
-                className={styles.expandCertBtn}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  openCert()
-                }}
-                tabIndex={isFlipped ? 0 : -1}
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </svg>
-                Inspect Certificate
-              </button>
-            </div>
-          </div>
+          </motion.div>
         </motion.div>
-      </div>
-    </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 
 /* ══════════════════════════════════════════
-   Certification Card
+   Compact Horizontal Split Certification Card
    ══════════════════════════════════════════ */
 function CertCard({ cert, onOpen }) {
   const open = () => onOpen(cert.image, cert.title)
@@ -433,24 +624,30 @@ function CertCard({ cert, onOpen }) {
       </div>
 
       <div className={styles.certBody}>
-        <span className={styles.certBadge}>
-          <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
-            <circle cx="3" cy="3" r="3" />
-          </svg>
-          {cert.badge}
-        </span>
-        <h3 className={styles.certTitle}>{cert.title}</h3>
-        <p className={styles.certIssuer}>
-          <span
-            className={styles.certIssuerIcon}
-            style={{ background: cert.issuerColor + '33' }}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" opacity="0.8">
-              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14H7.5v-1.5h9V16zm0-3H7.5v-1.5h9V13zm0-3H7.5V8.5h9V10z" />
+        <div className={styles.certTopMeta}>
+          <span className={styles.certBadge}>
+            <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor">
+              <circle cx="3" cy="3" r="3" />
             </svg>
+            {cert.badge}
           </span>
-          {cert.issuer}
-        </p>
+          <span className={styles.certDateMeta}>{cert.meta}</span>
+        </div>
+        <h3 className={styles.certTitle}>{cert.title}</h3>
+        <div className={styles.certFooterRow}>
+          <p className={styles.certIssuer}>
+            <span
+              className={styles.certIssuerIcon}
+              style={{ background: cert.issuerColor + '33' }}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" opacity="0.8">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14H7.5v-1.5h9V16zm0-3H7.5v-1.5h9V13zm0-3H7.5V8.5h9V10z" />
+              </svg>
+            </span>
+            {cert.issuer}
+          </p>
+          <span className={styles.certInspectHint} aria-hidden="true">View ↗</span>
+        </div>
       </div>
     </motion.article>
   )
@@ -460,39 +657,73 @@ function CertCard({ cert, onOpen }) {
    Main Component
    ══════════════════════════════════════════ */
 export default function Achievements() {
-  const [lightbox, setLightbox] = useState(null)
-  const [isCompact, setIsCompact] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(max-width: 1024px)').matches : false
+  const [certLightbox, setCertLightbox] = useState(null)
+  const [exhibitIndex, setExhibitIndex] = useState(null)
+  const [manualGather, setManualGather] = useState(false)
+  const [handOffsets, setHandOffsets] = useState([])
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 640px)').matches : false
   )
 
   const sectionRef = useRef(null)
   const deckRef = useRef(null)
+  const slotRefs = useRef([])
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 1024px)')
-    const sync = () => setIsCompact(mq.matches)
+    const mq = window.matchMedia('(max-width: 640px)')
+    const sync = () => setIsMobile(mq.matches)
     sync()
     mq.addEventListener('change', sync)
     return () => mq.removeEventListener('change', sync)
   }, [])
 
-  // Observe the 5-card deck itself so users watch the fanned hand scatter open
-  // when entering the cards and re-gather smoothly when scrolling out of view
-  const isDesktopDeckInView = useInView(deckRef, { once: false, amount: 0.42 })
-  const isMobileDeckInView = useInView(deckRef, { once: false, amount: 0.06 })
-  const isScattered = isCompact ? isMobileDeckInView : isDesktopDeckInView
+  // Measure natural CSS slot positions (unaffected by Framer transforms) so ALL cards gather cleanly into one central hand
+  const measureOffsets = useCallback(() => {
+    const deck = deckRef.current
+    if (!deck) return
+    const centerX = deck.clientWidth / 2
+    const centerY = deck.clientHeight / 2
+    const next = ACHIEVEMENT_PASSES.map((_, i) => {
+      const el = slotRefs.current[i]
+      if (!el) return { dx: 0, dy: 0 }
+      return {
+        dx: centerX - (el.offsetLeft + el.offsetWidth / 2),
+        dy: centerY - (el.offsetTop + el.offsetHeight / 2),
+      }
+    })
+    setHandOffsets(next)
+  }, [])
 
-  const openLightbox = useCallback((src, alt) => setLightbox({ src, alt }), [])
-  const closeLightbox = useCallback(() => setLightbox(null), [])
+  useLayoutEffect(() => {
+    measureOffsets()
+    const deck = deckRef.current
+    if (!deck || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(measureOffsets)
+    ro.observe(deck)
+    return () => ro.disconnect()
+  }, [measureOffsets])
+
+  const isDesktopInView = useInView(deckRef, { once: false, amount: 0.16 })
+  const isMobileInView = useInView(deckRef, { once: false, amount: 0.05 })
+  const isInView = isMobile ? isMobileInView : isDesktopInView
+  const isScattered = isInView && !manualGather
+
+  const openCertLightbox = useCallback((src, alt) => setCertLightbox({ src, alt }), [])
+  const closeCertLightbox = useCallback(() => setCertLightbox(null), [])
 
   return (
     <section ref={sectionRef} className={styles.section} id="achievements">
-      <Lightbox item={lightbox} onClose={closeLightbox} />
+      <Lightbox item={certLightbox} onClose={closeCertLightbox} />
+      <PassExhibitDrawer
+        activeIndex={exhibitIndex}
+        onChangeIndex={setExhibitIndex}
+        onClose={() => setExhibitIndex(null)}
+      />
 
       {/* Header */}
       <motion.div
         className={styles.header}
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
@@ -501,38 +732,62 @@ export default function Achievements() {
           <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
             <circle cx="5" cy="5" r="5" />
           </svg>
-          Recognition
+          Recognition · {ACHIEVEMENT_PASSES.length} Passes · {CERTS.length} Credentials
         </div>
         <h2 className={styles.sectionTitle}>
-          Achievements &amp; <span className={styles.titleGrad}>Certifications</span>
+          Achievements &amp; <em className={styles.titleSerif}>Certifications</em>
         </h2>
         <p className={styles.sectionDesc}>
-          Hackathon wins, global Top 50 finish, and professional certifications that mark my journey as a developer.
+          Hackathon podiums, global Top 50 finish, and verified industry credentials collected along the journey.
         </p>
       </motion.div>
 
-      {/* ── Unified 5-Card Collectible Deck (Gathers in Hand / Scatters in View) ── */}
-      <SubLabel>Hackathon Wins &amp; Global Rankings</SubLabel>
+      {/* ── Large 3+2 Collector Deck Stage ── */}
+      <SubLabel
+        action={
+          !isMobile && (
+            <button
+              type="button"
+              className={styles.dealToggleBtn}
+              onClick={() => setManualGather((v) => !v)}
+              aria-pressed={manualGather}
+            >
+              {manualGather ? 'Deal Cards ↗' : 'Hold in Hand ↺'}
+            </button>
+          )
+        }
+      >
+        Hackathon Wins &amp; Global Rankings
+      </SubLabel>
       <p className={styles.deckHint}>
-        {isCompact
-          ? 'Tap a pass to view certificate · Flip for story'
-          : 'Click any pass to open certificate · Flip for full story'}
+        {isMobile
+          ? 'Tap any pass to open exhibition drawer · Flip for story'
+          : 'Click any pass to inspect exhibition drawer · Flip for story'}
       </p>
 
-      <div ref={deckRef} className={styles.hackDeck} data-scattered={isScattered ? 'true' : 'false'}>
+      <div
+        ref={deckRef}
+        className={styles.hackDeck}
+        data-scattered={isScattered ? 'true' : 'false'}
+      >
         {ACHIEVEMENT_PASSES.map((pass, i) => (
           <AchievementPassCard
             key={pass.id}
             pass={pass}
             index={i}
+            total={ACHIEVEMENT_PASSES.length}
+            handOffset={handOffsets[i]}
             isScattered={isScattered}
-            isCompact={isCompact}
-            onOpen={openLightbox}
+            isMobile={isMobile}
+            slotRef={(el) => {
+              slotRefs.current[i] = el
+            }}
+            onOpenExhibit={setExhibitIndex}
           />
         ))}
       </div>
 
-      {/* ── Certifications ── */}
+      {/* ── Compact Horizontal Split Certifications ── */}
       <SubLabel certStyle>Certifications</SubLabel>
       <motion.div
         className={styles.certsGrid}
@@ -542,7 +797,7 @@ export default function Achievements() {
         viewport={{ once: true, amount: 0.1 }}
       >
         {CERTS.map((c) => (
-          <CertCard key={c.id} cert={c} onOpen={openLightbox} />
+          <CertCard key={c.id} cert={c} onOpen={openCertLightbox} />
         ))}
       </motion.div>
     </section>

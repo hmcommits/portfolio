@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext'
 import Background from './components/Background'
@@ -12,8 +13,9 @@ import TechStack from './components/TechStack'
 import Achievements from './components/Achievements'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
-import AllProjectsPage from './components/AllProjectsPage'
 import Footer from './components/Footer'
+
+const AllProjectsPage = lazy(() => import('./components/AllProjectsPage'))
 
 function PortfolioShell() {
   const { route } = usePortfolio()
@@ -33,7 +35,9 @@ function PortfolioShell() {
       <ConfettiBurst />
 
       {route === 'projects' ? (
-        <AllProjectsPage />
+        <Suspense fallback={null}>
+          <AllProjectsPage />
+        </Suspense>
       ) : (
         <main id="main">
           <Hero />

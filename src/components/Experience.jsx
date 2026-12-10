@@ -63,21 +63,21 @@ export default function Experience() {
     <section className={styles.section} id="experience">
       <Lightbox item={lightbox} onClose={closeLightbox} />
 
-      {/* ── Header ── */}
+      {/* ── Left-Aligned Editorial Header (Index 02 + Hairline Rule) ── */}
       <motion.div
         className={styles.header}
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
       >
-        <div className={styles.sectionTag}>
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
-          Career
+        <div className={styles.headerTopRow}>
+          <span className={styles.headerIndex} aria-hidden="true">02</span>
+          <span className={styles.sectionTag}>Career // Industry</span>
+          <div className={styles.headerRule} aria-hidden="true" />
         </div>
         <h2 className={styles.sectionTitle}>
-          Professional{' '}
-          <span className={styles.titleGrad}>Experience</span>
+          Professional <em className={styles.titleSerif}>Experience</em>
         </h2>
       </motion.div>
 

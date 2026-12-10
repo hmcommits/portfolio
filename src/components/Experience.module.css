@@ -19,40 +19,62 @@
   pointer-events: none; z-index: 0;
 }
 
-/* ─── Header ─── */
+/* ─── Left-Aligned Editorial Header ─── */
 .header {
-  margin-bottom: 60px;
-  position: relative; z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  text-align: left;
+  position: relative;
+  z-index: 1;
 }
 
-.sectionTag {
-  display: inline-flex;
+.headerTopRow {
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(211, 47, 47, 0.1);
-  border: 1px solid rgba(211, 47, 47, 0.28);
-  border-radius: 100px;
-  padding: 5px 16px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent-secondary);
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  gap: 14px;
   margin-bottom: 16px;
 }
 
-.sectionTitle {
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1.1;
+.headerIndex {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  letter-spacing: 0.14em;
 }
 
-.titleGrad {
-  background: linear-gradient(135deg, #ffffff 0%, #ffcccc 50%, #ffd8c2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.sectionTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.headerRule {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sectionTitle {
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.08;
+  color: #f8f9fc;
+}
+
+.titleSerif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: 0;
+  color: var(--accent-secondary);
 }
 
 /* ─── Timeline / Experience Card ─── */

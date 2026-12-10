@@ -45,10 +45,13 @@ export default function Hero() {
           Available for opportunities
         </motion.div>
 
-        {/* Name */}
+        {/* Eyebrow + 2-line Display Name */}
         <motion.h1 className={styles.name} variants={fadeDown} transition={{ duration: 0.55 }}>
-          Hi, I am<br />
-          <span className={styles.nameHighlight}>Harsh Prakash<br />Mayekar</span>
+          <span className={styles.nameEyebrow}>Hi, I am</span>
+          <span className={styles.nameHighlight}>
+            Harsh Prakash<br />
+            Mayekar
+          </span>
         </motion.h1>
 
         {/* Typewriter — decorative for screen readers; static list provided instead */}
@@ -59,12 +62,15 @@ export default function Hero() {
           <span className={styles.typewriterCursor} aria-hidden="true">|</span>
         </motion.div>
 
-        {/* About */}
-        <motion.div className={`${styles.aboutCard} glass-card`} variants={fadeUp} transition={{ duration: 0.6 }}>
-          <div className={styles.aboutGlow} aria-hidden="true" />
+        {/* About (clean unboxed typography directly on obsidian canvas) */}
+        <motion.div className={styles.aboutBody} variants={fadeUp} transition={{ duration: 0.6 }}>
           <p className={styles.aboutText}>
-            I am a third-year Computer Engineering student at <strong>Datta Meghe College of Engineering</strong> specializing in scalable full-stack applications and AI-integrated systems.<br /><br />
-            I focus on bridging the gap between complex backend architecture and seamless, user-centered design to build impactful digital products. I specialize in deploying robust solutions under tight deadlines. Whether competing solo or as a team leader for cross-functional teams.<br /><br />
+            I am a third-year Computer Engineering student at <strong>Datta Meghe College of Engineering</strong> specializing in scalable full-stack applications and AI-integrated systems.
+          </p>
+          <p className={styles.aboutText}>
+            I focus on bridging complex backend architecture with seamless, user-centered design to build impactful digital products—shipping robust solutions under tight deadlines solo or leading cross-functional teams.
+          </p>
+          <p className={styles.aboutAvail}>
             Open to <em>internships</em> and <em>collaborations</em>.
           </p>
         </motion.div>
@@ -136,17 +142,17 @@ export default function Hero() {
             }}
           >
             {SOCIALS.map((s, idx) => {
-              const itemDelay = 0.45 + idx * 0.1
+              const itemDelay = 0.42 + idx * 0.08
               return (
                 <MagneticDockItem
                   key={s.id}
                   mouseAxis={dockMouseX}
                   mouseCross={dockMouseY}
                   axis="x"
-                  maxScale={1.28}
-                  radius={108}
-                  pullOut={-6}
-                  nudgeMax={3.5}
+                  maxScale={1.26}
+                  radius={104}
+                  pullOut={-5}
+                  nudgeMax={3}
                 >
                   <motion.a
                     href={s.href}
@@ -154,54 +160,18 @@ export default function Hero() {
                     rel="noopener noreferrer"
                     aria-label={s.label}
                     className={`${styles.socialIcon} ${styles[s.cls]}`}
-                    initial={{ opacity: 0, y: 20, scale: 0.5, rotate: -14 }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                      rotate: 0,
-                      ...(reducedMotion
-                        ? {}
-                        : {
-                            boxShadow: [
-                              '0 0 0 rgba(0,0,0,0)',
-                              `0 6px 22px ${s.brandGlow}`,
-                              `0 6px 22px ${s.brandGlow}`,
-                              '0 0 0 rgba(0,0,0,0)',
-                            ],
-                          }),
-                    }}
+                    initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.8 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{
                       opacity: { duration: 0.3, delay: itemDelay },
-                      y: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
-                      scale: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
-                      rotate: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
-                      boxShadow: { duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay },
+                      y: { type: 'spring', stiffness: 320, damping: 22, delay: itemDelay },
+                      scale: { type: 'spring', stiffness: 320, damping: 22, delay: itemDelay },
                     }}
                     whileTap={{ scale: 0.94 }}
                   >
-                    {!reducedMotion && (
-                      <motion.span
-                        className={styles.socialEntranceFill}
-                        aria-hidden="true"
-                        style={{ background: s.brandColor }}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: [0, 1, 1, 0] }}
-                        transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
-                      />
-                    )}
-                    <motion.span
-                      className={styles.socialGlyph}
-                      initial={reducedMotion ? false : { color: '#8892b0' }}
-                      animate={
-                        reducedMotion
-                          ? undefined
-                          : { color: ['#8892b0', '#ffffff', '#ffffff', '#8892b0'] }
-                      }
-                      transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
-                    >
+                    <span className={styles.socialGlyph}>
                       <BrandIcon name={s.id} />
-                    </motion.span>
+                    </span>
                   </motion.a>
                 </MagneticDockItem>
               )

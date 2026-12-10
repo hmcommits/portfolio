@@ -19,9 +19,10 @@
   --glass-bg:         rgba(255, 255, 255, 0.04);
   --glass-border:     rgba(255, 255, 255, 0.08);
   --glass-shadow:     rgba(0, 0, 0, 0.4);
-  --gradient-type:    linear-gradient(135deg, #d32f2f 0%, #ff6659 40%, #ff6b9d 80%, #ffd166 100%);
+  --gradient-type:    linear-gradient(135deg, #f8f9fc 0%, #ff8a80 48%, #ffd166 100%);
   --font-main:        'Outfit', sans-serif;
   --font-mono:        'JetBrains Mono', monospace;
+  --font-serif:       'Instrument Serif', Georgia, serif;
   --radius-sm:        10px;
   --radius-md:        18px;
   --radius-lg:        28px;

@@ -44,7 +44,7 @@ const TECH_CATEGORIES = [
 ]
 
 /* ════════════════════════════════════════════════════════
-   Tools I Use
+   Tools I Use (Edge-faded horizontal marquee, zero orphan)
    ════════════════════════════════════════════════════════ */
 const TOOLS = [
   {
@@ -52,7 +52,7 @@ const TOOLS = [
     name: 'Antigravity',
     desc: 'AI Coding Agent',
     bg: 'linear-gradient(135deg, #1a1a2e, #16213e)',
-    border: 'rgba(211,47,47,0.5)',
+    border: 'rgba(211,47,47,0.45)',
     color: '#ff6659',
     icon: (
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -125,37 +125,29 @@ const TOOLS = [
   },
 ]
 
-const morphSpring = { type: 'spring', stiffness: 280, damping: 28 }
-
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.03 } },
-}
-const itemVariants = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
-}
+const morphSpring = { type: 'spring', stiffness: 260, damping: 28, mass: 0.9 }
 
 function jumpToElement(id) {
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
-/* ── Interactive cross-highlighting tech pill (morph-ready via layout="position") ── */
-function TechPill({ techKey, selectedTech, onToggle, reducedMotion }) {
+/* ── Fixed-cell interactive pill (no per-pill layout prop -> zero row-reflow overlap) ── */
+function TechPill({ techKey, selectedTech, onToggle }) {
   const tech = TECH_ICONS[techKey]
   if (!tech) return null
   const isSelected = selectedTech === techKey
+  const isDimmed = Boolean(selectedTech) && !isSelected
   const matches = getProjectsForTech(techKey)
 
   return (
     <motion.button
       type="button"
-      layout={reducedMotion ? false : 'position'}
-      transition={morphSpring}
-      className={`${styles.techPill} ${isSelected ? styles.techPillActive : ''}`}
-      variants={itemVariants}
-      whileHover={{ y: -3, scale: 1.04 }}
+      className={`${styles.techPill} ${isSelected ? styles.techPillActive : ''} ${
+        isDimmed ? styles.techPillDimmed : ''
+      }`}
+      style={isSelected ? { '--pill-hue': tech.accent || '#ff6659' } : undefined}
+      whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
       onClick={() => onToggle(techKey)}
       aria-pressed={isSelected}
@@ -181,30 +173,34 @@ function TechPill({ techKey, selectedTech, onToggle, reducedMotion }) {
   )
 }
 
-/* ── Curved Right-Side Inspector Window showing matching projects ── */
+/* ── Signature Hue-Tinted Curved Inspector Window ── */
 function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpToProject }) {
   const tech = selectedTech ? TECH_ICONS[selectedTech] : null
   if (!tech) return null
 
   const matchedProjects = getProjectsForTech(selectedTech)
   const usageNote = TECH_USAGE[selectedTech]
+  const hue = tech.accent || '#ff6659'
 
   return (
     <motion.div
       key={selectedTech}
       className={styles.inspectorWindow}
+      style={{ '--inspector-hue': hue }}
       role="region"
       aria-label={`${tech.label} project inspector`}
-      initial={{ opacity: 0, x: 32, scale: 0.96 }}
+      initial={{ opacity: 0, x: 28, scale: 0.97 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
-      exit={{ opacity: 0, x: 24, scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+      exit={{ opacity: 0, x: 22, scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 27 }}
     >
+      <div className={styles.inspectorTopGlowLine} aria-hidden="true" />
+
       {/* Curved Window Chrome Header */}
       <div className={styles.windowChrome}>
         <div className={styles.windowDots} aria-hidden="true">
-          <span className={styles.dotCrimson} />
-          <span className={styles.dotGold} />
+          <span className={styles.dotHue} />
+          <span className={styles.dotMuted} />
           <span className={styles.dotMuted} />
         </div>
         <span className={styles.windowLabel}>INSPECT // {tech.label.toUpperCase()}</span>
@@ -349,17 +345,14 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
   )
 }
 
-/* ── Single tool card ── */
+/* ── Single tool card for ticker ── */
 function ToolCard({ tool }) {
   return (
-    <motion.div
+    <div
       className={styles.toolCard}
-      variants={itemVariants}
-      whileHover={{ y: -4, scale: 1.04 }}
       style={{
         background: tool.bg,
         borderColor: tool.border,
-        boxShadow: `0 0 0 1px ${tool.border}`,
       }}
     >
       <div className={styles.toolIcon} style={{ color: tool.color }}>{tool.icon}</div>
@@ -367,7 +360,7 @@ function ToolCard({ tool }) {
         <span className={styles.toolName}>{tool.name}</span>
         <span className={styles.toolDesc}>{tool.desc}</span>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -405,7 +398,7 @@ export default function TechStack() {
         {/* ── Section header ── */}
         <motion.div
           className={styles.sectionHeader}
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
@@ -417,7 +410,7 @@ export default function TechStack() {
             Arsenal
           </div>
           <h2 className={styles.sectionTitle}>
-            My <span className={styles.sectionTitleGrad}>Tech Stack</span>
+            My <em className={styles.sectionTitleSerif}>Tech Stack</em>
           </h2>
           <p className={styles.sectionDesc}>
             Technologies powering my production builds, hackathon wins, and AI systems.
@@ -425,7 +418,7 @@ export default function TechStack() {
           </p>
         </motion.div>
 
-        {/* ── Morphing Workbench: shifts left on click, curved inspector opens on right ── */}
+        {/* ── Unified Morphing Container (strict grid columns -> zero pill crossing jitter) ── */}
         <LayoutGroup id="techstack-workbench">
           <div className={`${styles.workbench} ${isSplitDesktop ? styles.workbenchSplit : ''}`}>
             <motion.div
@@ -434,35 +427,21 @@ export default function TechStack() {
               className={`${styles.stackColumn} ${isSplitDesktop ? styles.stackColumnLeft : ''}`}
             >
               {TECH_CATEGORIES.map((cat) => (
-                <motion.div
-                  key={cat.label}
-                  layout={reducedMotion ? false : 'position'}
-                  transition={morphSpring}
-                  className={styles.categoryGroup}
-                >
+                <div key={cat.label} className={styles.categoryGroup}>
                   <p className={`${styles.categoryTitle} ${isSplitDesktop ? styles.categoryTitleLeft : ''}`}>
                     {cat.label}
                   </p>
-                  <motion.div
-                    layout={reducedMotion ? false : 'position'}
-                    transition={morphSpring}
-                    className={`${styles.pillGrid} ${isSplitDesktop ? styles.pillGridLeft : ''}`}
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true }}
-                  >
+                  <div className={styles.pillGrid}>
                     {cat.keys.map((k) => (
                       <TechPill
                         key={k}
                         techKey={k}
                         selectedTech={selectedTech}
                         onToggle={toggleTech}
-                        reducedMotion={reducedMotion}
                       />
                     ))}
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               ))}
             </motion.div>
 
@@ -484,7 +463,7 @@ export default function TechStack() {
           </div>
         </LayoutGroup>
 
-        {/* Mobile / Tablet Curved Floating Inspector Sheet (Portal avoids section z-index trap) */}
+        {/* Mobile / Tablet Curved Floating Inspector Sheet */}
         {isNarrow &&
           typeof document !== 'undefined' &&
           createPortal(
@@ -521,31 +500,24 @@ export default function TechStack() {
         {/* ── Divider ── */}
         <div className={styles.divider} />
 
-        {/* ── Tools subsection ── */}
-        <motion.div
-          className={styles.toolsHeader}
-          initial={{ opacity: 0, y: -16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
+        {/* ── Tools subsection: Edge-faded continuous horizontal ticker (eliminates orphan pill) ── */}
+        <div className={styles.toolsHeader}>
           <h3 className={styles.toolsTitle}>
-            Tools I <span className={styles.toolsTitleGrad}>Use</span>
+            Tools I <em className={styles.toolsTitleSerif}>Use</em>
           </h3>
           <p className={styles.toolsDesc}>My daily-driver dev environment and productivity tools.</p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className={styles.toolsGrid}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-        >
-          {TOOLS.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </motion.div>
+        <div className={styles.toolsTickerWrap}>
+          <div className={styles.toolsTrack}>
+            {TOOLS.map((tool) => (
+              <ToolCard key={`t1-${tool.id}`} tool={tool} />
+            ))}
+            {TOOLS.map((tool) => (
+              <ToolCard key={`t2-${tool.id}`} tool={tool} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

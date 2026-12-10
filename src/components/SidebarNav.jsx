@@ -64,10 +64,10 @@ export default function SidebarNav() {
                 mouseAxis={mouseY}
                 mouseCross={mouseX}
                 axis="y"
-                maxScale={1.36}
-                radius={118}
-                pullOut={7}
-                nudgeMax={4}
+                maxScale={1.26}
+                radius={96}
+                pullOut={5}
+                nudgeMax={3}
               >
                 <a
                   href={`#${section.id}`}
@@ -75,6 +75,7 @@ export default function SidebarNav() {
                   aria-label={section.label}
                   aria-current={isActive ? 'true' : undefined}
                 >
+                  {isActive && <span className={styles.activeIndicator} aria-hidden="true" />}
                   <span className={styles.icon}>{ICONS[section.id]}</span>
                 </a>
               </MagneticDockItem>
