@@ -1,4 +1,6 @@
+import { useMotionValue } from 'framer-motion'
 import useActiveSection, { SECTIONS } from '../hooks/useActiveSection'
+import { MagneticDockItem } from './MagneticDockItem'
 import styles from './SidebarNav.module.css'
 
 const ICONS = {
@@ -35,25 +37,51 @@ const ICONS = {
   ),
 }
 
-/* Desktop vertical icon navigation — fixed to the left edge (hidden ≤1024px, see MobileNav) */
+/* Desktop vertical magnetic dock navigation — fixed to the left edge (hidden <=1024px, see MobileNav) */
 export default function SidebarNav() {
   const activeSection = useActiveSection()
+  const mouseY = useMotionValue(Infinity)
+  const mouseX = useMotionValue(Infinity)
 
   return (
     <nav className={styles.sidebar} aria-label="Section navigation">
-      <div className={styles.navPill}>
-        {SECTIONS.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className={`${styles.item} ${activeSection === section.id ? styles.active : ''}`}
-            aria-label={section.label}
-            aria-current={activeSection === section.id ? 'true' : undefined}
-          >
-            <span className={styles.icon}>{ICONS[section.id]}</span>
-            <span className={styles.tooltip}>{section.label}</span>
-          </a>
-        ))}
+      <div
+        className={styles.navPill}
+        onMouseMove={(e) => {
+          mouseY.set(e.clientY)
+          mouseX.set(e.clientX)
+        }}
+        onMouseLeave={() => {
+          mouseY.set(Infinity)
+          mouseX.set(Infinity)
+        }}
+      >
+        {SECTIONS.map((section) => {
+          const isActive = activeSection === section.id
+          return (
+            <div key={section.id} className={styles.itemRow}>
+              <MagneticDockItem
+                mouseAxis={mouseY}
+                mouseCross={mouseX}
+                axis="y"
+                maxScale={1.36}
+                radius={118}
+                pullOut={7}
+                nudgeMax={4}
+              >
+                <a
+                  href={`#${section.id}`}
+                  className={`${styles.item} ${isActive ? styles.active : ''}`}
+                  aria-label={section.label}
+                  aria-current={isActive ? 'true' : undefined}
+                >
+                  <span className={styles.icon}>{ICONS[section.id]}</span>
+                </a>
+              </MagneticDockItem>
+              <span className={styles.tooltip} aria-hidden="true">{section.label}</span>
+            </div>
+          )
+        })}
       </div>
     </nav>
   )

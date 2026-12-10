@@ -72,7 +72,8 @@
 }
 
 /* ════════════════════════════════════
-   HACKATHON WINS
+   HACKATHON & TOP-50 COLLECTIBLE PASS DECK
+   5 separate cards when scattered, fanned hand when out of view
    ════════════════════════════════════ */
 .subLabel {
   text-align: center;
@@ -82,7 +83,7 @@
   text-transform: uppercase;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  margin-bottom: 24px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,95 +97,432 @@
 .subLabel::before { background: linear-gradient(to left, rgba(255,209,102,0.25), transparent); }
 .subLabel::after  { background: linear-gradient(to right, rgba(255,209,102,0.25), transparent); }
 
-.hackRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 56px;
-  position: relative; z-index: 1;
-}
-
-.hackCard {
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(255,209,102,0.18);
-  background: rgba(255,255,255,0.03);
-  transition: all 0.3s ease;
-  cursor: default;
+.deckHint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
   position: relative;
+  z-index: 1;
 }
-.hackCard:hover {
-  border-color: rgba(255,209,102,0.4);
-  box-shadow: 0 20px 60px rgba(255,209,102,0.1);
-  transform: translateY(-5px);
-}
-/* Top shimmer line */
-.hackCard::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, #ffd166 40%, #ff6b9d 60%, transparent);
-  opacity: 0; transition: opacity 0.3s;
-}
-.hackCard:hover::after { opacity: 1; }
 
-/* Image area — tall and visible */
-.hackImg {
+/* Desktop 5-card grid (scatters from center hand to 5 separate slots) */
+.hackDeck {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1260px;
+  margin: 0 auto 54px;
+  padding: 20px 8px 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.passSlot {
+  position: relative;
   width: 100%;
-  height: 240px;
+  min-width: 0;
+  transform-origin: center bottom;
+}
+
+.passPerspective {
+  width: 100%;
+  height: 382px;
+  perspective: 1200px;
+}
+
+.passFlipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Smoked crimson-obsidian metallic pass stub matching Hero ID card */
+.passFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 25px 13px 12px;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(211, 47, 47, 0.2), transparent 50%),
+    radial-gradient(circle at 86% 100%, rgba(255, 209, 102, 0.1), transparent 48%),
+    linear-gradient(158deg, #221518 0%, #120b0c 54%, #1a0e10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 118, 108, 0.16);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.passActive {
+  border-color: rgba(255, 209, 102, 0.52);
+  box-shadow:
+    0 32px 68px rgba(0, 0, 0, 0.8),
+    0 0 28px rgba(211, 47, 47, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.passFace:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.passBack {
+  transform: rotateY(180deg);
+  cursor: default;
+}
+
+.faceInactive {
+  pointer-events: none;
+}
+
+/* Metallic brushed-gunmetal pill slot grommet */
+.slotPunch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #9ca3af 0%, #4b5563 55%, #d1d5db 100%);
+  padding: 2px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+  z-index: 4;
+}
+.slotPunch::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #090405;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* Faint square grid matrix matching Hero ID card */
+.passGridTex {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.passHeader {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.passSerialGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.passId {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: rgba(240, 244, 255, 0.85);
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.roleBadge {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(211, 47, 47, 0.24);
+  border: 1px solid rgba(255, 102, 89, 0.35);
+  color: #ffb8b0;
+  white-space: nowrap;
+}
+.roleBadgeOcean {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.passFlipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.passFlipBtn:hover {
+  background: rgba(211, 47, 47, 0.28);
+  border-color: rgba(255, 102, 89, 0.55);
+}
+.passFlipBtn svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Certificate preview inside HUD brackets */
+.passPhotoWrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 118, 108, 0.32);
+  background: #14090b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.passImg {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.45s ease;
 }
-.hackCard:hover .hackImg { transform: scale(1.04); }
+.passFace:hover .passImg {
+  transform: scale(1.04);
+}
 
-/* Text area — solid dark bg, no overlay obscuring image */
-.hackBody {
-  padding: 22px 24px 26px;
-  background: rgba(5, 10, 21, 0.6);
-  border-top: 1px solid rgba(255,255,255,0.06);
+.cornerTL, .cornerTR, .cornerBL, .cornerBR {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.55);
+  border-style: solid;
+  border-width: 0;
+}
+.cornerTL { top: 6px; left: 6px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.cornerTR { top: 6px; right: 6px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.cornerBL { bottom: 6px; left: 6px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.cornerBR { bottom: 6px; right: 6px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.zoomHint {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  background: rgba(10, 4, 5, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: #f0f4ff;
+  text-transform: uppercase;
+}
+.zoomHint svg {
+  width: 9px;
+  height: 9px;
+}
+
+/* Ticket stub perforated tear seam + die-cut side notches */
+.perforation {
+  position: relative;
+  z-index: 4;
+  height: 18px;
+  margin: 8px -16px 4px;
+  display: flex;
+  align-items: center;
+}
+
+.perfLine {
+  width: 100%;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.2);
+  margin: 0 12px;
+}
+
+.notchLeft,
+.notchRight {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transform: translateY(-50%);
+}
+.notchLeft { left: -9px; }
+.notchRight { right: -9px; }
+
+/* Lower ticket stub */
+.stubFooter {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .hackRankRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.hackMedal {
-  font-size: 1.3rem;
-  line-height: 1;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
-}
-.hackRank {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  font-family: var(--font-mono);
-  padding: 3px 10px;
-  border-radius: 100px;
-}
-.rankGold   { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
-.rankSilver { background: rgba(209,213,219,0.12); color: #d1d5db; border: 1px solid rgba(209,213,219,0.25); }
-
-.hackTitle {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #f0f4ff;
-  line-height: 1.3;
+  gap: 7px;
   margin-bottom: 6px;
 }
+.hackMedal {
+  font-size: 1.15rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+.hackRank {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  padding: 2.5px 7px;
+  border-radius: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rankGold   { background: rgba(251,191,36,0.16); color: #ffd166; border: 1px solid rgba(251,191,36,0.34); }
+.rankSilver { background: rgba(209,213,219,0.14); color: #e2e8f0; border: 1px solid rgba(209,213,219,0.28); }
+.rankOcean  { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38); }
+
+.hackTitle {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #f0f4ff;
+  line-height: 1.24;
+  margin-bottom: 4px;
+}
 .hackOrg {
-  font-size: 0.82rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.barcodeRow {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.barcodeLines {
+  flex: 1;
+  height: 14px;
+  opacity: 0.45;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.75) 0px,
+    rgba(255,255,255,0.75) 2px,
+    transparent 2px,
+    transparent 4px,
+    rgba(255,255,255,0.45) 4px,
+    rgba(255,255,255,0.45) 5px,
+    transparent 5px,
+    transparent 8px,
+    rgba(255,255,255,0.85) 8px,
+    rgba(255,255,255,0.85) 11px,
+    transparent 11px,
+    transparent 14px
+  );
+}
+
+.stubCode {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 1px;
   color: var(--text-muted);
 }
-.hackDesc {
+
+/* Back face story & button */
+.backStoryWrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.backPassTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.backPassDesc {
   margin-top: 10px;
-  font-size: 0.82rem;
+  font-size: 0.79rem;
+  line-height: 1.62;
   color: var(--text-secondary);
-  line-height: 1.65;
+}
+
+.backCtaWrap {
+  position: relative;
+  z-index: 3;
+  padding-top: 6px;
+}
+
+.expandCertBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 118, 108, 0.38);
+  background: linear-gradient(135deg, rgba(211, 47, 47, 0.34), rgba(255, 102, 89, 0.16));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.expandCertBtn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 209, 102, 0.55);
+  background: linear-gradient(135deg, rgba(211, 47, 47, 0.5), rgba(255, 102, 89, 0.26));
+}
+.expandCertBtn svg {
+  width: 13px;
+  height: 13px;
 }
 
 /* ════════════════════════════════════
@@ -348,13 +686,29 @@
 .certIssuerIcon svg { width: 11px; height: 11px; }
 
 /* ── Responsive ── */
+@media (max-width: 1240px) and (min-width: 1025px) {
+  .section { padding: 72px 48px 90px 92px; }
+  .hackDeck { gap: 12px; }
+  .passPerspective { height: 368px; }
+}
+
 @media (max-width: 1024px) {
   .section { padding: 64px 40px; }
-  .hackRow, .certsGrid { grid-template-columns: 1fr; }
-  .achieveRow { grid-template-columns: 1fr; }
+  .hackDeck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 8px 0 36px;
+  }
+  .passPerspective { height: 392px; }
+  .certsGrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .section { padding: 48px 20px; }
-  .hackImg { height: 190px; }
+  .hackDeck {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
   .certImgWrapper { height: 180px; }
 }

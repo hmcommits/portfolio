@@ -114,6 +114,28 @@ section[id], main[id] {
   }
 }
 
+/* ─── Wireframe Blueprint Easter Egg Mode (Cmd+K) ─── */
+html[data-wireframe="true"] body {
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html[data-wireframe="true"] section,
+html[data-wireframe="true"] article,
+html[data-wireframe="true"] aside,
+html[data-wireframe="true"] footer {
+  outline: 1px dashed rgba(96, 165, 250, 0.36) !important;
+  outline-offset: -2px;
+}
+
+html[data-wireframe="true"] .glass-card,
+html[data-wireframe="true"] button,
+html[data-wireframe="true"] a {
+  outline: 1px dotted rgba(255, 102, 89, 0.34);
+}
+
 /* ─── Reduced motion: kill CSS animation & smooth scroll ─── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

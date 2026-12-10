@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion } from 'framer-motion'
 import useTypewriter, { WORDS } from '../hooks/useTypewriter'
 import { BrandIcon } from '../data/icons'
 import HangingIdCard from './HangingIdCard'
+import { MagneticDockItem } from './MagneticDockItem'
 import styles from './Hero.module.css'
 
 /* ── animation variants ── */
@@ -26,6 +27,8 @@ const SOCIALS = [
 export default function Hero() {
   const typedWord = useTypewriter()
   const reducedMotion = useReducedMotion()
+  const dockMouseX = useMotionValue(Infinity)
+  const dockMouseY = useMotionValue(Infinity)
 
   return (
     <section className={styles.hero} id="hero">
@@ -113,7 +116,7 @@ export default function Hero() {
         {/* Interactive hanging lanyard ID card */}
         <HangingIdCard className={styles.idCardSlot} />
 
-        {/* Social bar */}
+        {/* Social bar (magnetic proximity dock) */}
         <motion.div
           className={`${styles.socialBar} glass-card`}
           initial={{ opacity: 0, y: 22 }}
@@ -121,67 +124,86 @@ export default function Hero() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.28 }}
         >
           <span className={styles.socialLabel}>Connect</span>
-          <div className={styles.socialIcons}>
+          <div
+            className={styles.socialIcons}
+            onMouseMove={(e) => {
+              dockMouseX.set(e.clientX)
+              dockMouseY.set(e.clientY)
+            }}
+            onMouseLeave={() => {
+              dockMouseX.set(Infinity)
+              dockMouseY.set(Infinity)
+            }}
+          >
             {SOCIALS.map((s, idx) => {
               const itemDelay = 0.45 + idx * 0.1
               return (
-                <motion.a
+                <MagneticDockItem
                   key={s.id}
-                  href={s.href}
-                  target={s.href.startsWith('mailto') ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className={`${styles.socialIcon} ${styles[s.cls]}`}
-                  initial={{ opacity: 0, y: 20, scale: 0.5, rotate: -14 }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    rotate: 0,
-                    ...(reducedMotion
-                      ? {}
-                      : {
-                          boxShadow: [
-                            '0 0 0 rgba(0,0,0,0)',
-                            `0 6px 22px ${s.brandGlow}`,
-                            `0 6px 22px ${s.brandGlow}`,
-                            '0 0 0 rgba(0,0,0,0)',
-                          ],
-                        }),
-                  }}
-                  transition={{
-                    opacity: { duration: 0.3, delay: itemDelay },
-                    y: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
-                    scale: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
-                    rotate: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
-                    boxShadow: { duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay },
-                  }}
-                  whileHover={{ y: -5, scale: 1.14 }}
-                  whileTap={{ scale: 0.95 }}
+                  mouseAxis={dockMouseX}
+                  mouseCross={dockMouseY}
+                  axis="x"
+                  maxScale={1.28}
+                  radius={108}
+                  pullOut={-6}
+                  nudgeMax={3.5}
                 >
-                  {!reducedMotion && (
-                    <motion.span
-                      className={styles.socialEntranceFill}
-                      aria-hidden="true"
-                      style={{ background: s.brandColor }}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: [0, 1, 1, 0] }}
-                      transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
-                    />
-                  )}
-                  <motion.span
-                    className={styles.socialGlyph}
-                    initial={reducedMotion ? false : { color: '#8892b0' }}
-                    animate={
-                      reducedMotion
-                        ? undefined
-                        : { color: ['#8892b0', '#ffffff', '#ffffff', '#8892b0'] }
-                    }
-                    transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
+                  <motion.a
+                    href={s.href}
+                    target={s.href.startsWith('mailto') ? undefined : '_blank'}
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className={`${styles.socialIcon} ${styles[s.cls]}`}
+                    initial={{ opacity: 0, y: 20, scale: 0.5, rotate: -14 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      rotate: 0,
+                      ...(reducedMotion
+                        ? {}
+                        : {
+                            boxShadow: [
+                              '0 0 0 rgba(0,0,0,0)',
+                              `0 6px 22px ${s.brandGlow}`,
+                              `0 6px 22px ${s.brandGlow}`,
+                              '0 0 0 rgba(0,0,0,0)',
+                            ],
+                          }),
+                    }}
+                    transition={{
+                      opacity: { duration: 0.3, delay: itemDelay },
+                      y: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
+                      scale: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
+                      rotate: { type: 'spring', stiffness: 320, damping: 17, delay: itemDelay },
+                      boxShadow: { duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay },
+                    }}
+                    whileTap={{ scale: 0.94 }}
                   >
-                    <BrandIcon name={s.id} />
-                  </motion.span>
-                </motion.a>
+                    {!reducedMotion && (
+                      <motion.span
+                        className={styles.socialEntranceFill}
+                        aria-hidden="true"
+                        style={{ background: s.brandColor }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: [0, 1, 1, 0] }}
+                        transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
+                      />
+                    )}
+                    <motion.span
+                      className={styles.socialGlyph}
+                      initial={reducedMotion ? false : { color: '#8892b0' }}
+                      animate={
+                        reducedMotion
+                          ? undefined
+                          : { color: ['#8892b0', '#ffffff', '#ffffff', '#8892b0'] }
+                      }
+                      transition={{ duration: 1.45, times: [0, 0.14, 0.72, 1], delay: itemDelay }}
+                    >
+                      <BrandIcon name={s.id} />
+                    </motion.span>
+                  </motion.a>
+                </MagneticDockItem>
               )
             })}
           </div>

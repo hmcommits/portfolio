@@ -10,6 +10,7 @@ import {
 import { BrandIcon } from '../data/icons'
 import { IMAGES } from '../data/images'
 import { QR_CONNECT } from '../data/qrCode'
+import { usePortfolio } from '../context/PortfolioContext'
 import styles from './HangingIdCard.module.css'
 
 const CARD_STATS = [
@@ -240,8 +241,13 @@ function QrBadge({ qr, label }) {
 
 export default function HangingIdCard({ className = '' }) {
   const reducedMotion = useReducedMotion()
+  const { flipSignal } = usePortfolio()
   const [isFlipped, setIsFlipped] = useState(false)
   const [imgError, setImgError] = useState(false)
+
+  useEffect(() => {
+    if (flipSignal > 0) setIsFlipped((f) => !f)
+  }, [flipSignal])
   const [isCompact, setIsCompact] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 1024px)').matches : false
   )

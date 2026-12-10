@@ -289,7 +289,6 @@
 }
 
 .socialIcon:hover {
-  transform: translateY(-5px) scale(1.14);
   border-color: var(--brand-border);
   box-shadow: 0 6px 20px var(--brand-glow) !important;
 }

@@ -46,8 +46,12 @@ export const TECH_ICONS = {
   railway:      { label: 'Railway',        bg: '#0b0d0e', color: '#ffffff', svg: <Glyph d={p('railway')} /> },
   opencv:       { label: 'OpenCV',         bg: '#2a2440', color: '#a89bff', svg: <Glyph d={p('opencv')} /> },
   react:        { label: 'React',          bg: '#23272f', color: '#61dafb', svg: <Glyph d={p('react')} /> },
+  reactnative:  { label: 'React Native',   bg: '#0c1b33', color: '#61dafb', svg: <Glyph d={p('react')} /> },
   javascript:   { label: 'JavaScript',     bg: '#f7df1e', color: '#000000', svg: <Glyph d={p('javascript')} /> },
   figma:        { label: 'Figma',          bg: '#2c2c2c', color: '#ffffff', svg: <Glyph d={p('figma')} /> },
+  vercel:       { label: 'Vercel',         bg: '#000000', color: '#ffffff', svg: <Glyph d={p('vercel')} /> },
+  cloudflare:   { label: 'Cloudflare',     bg: '#1c1208', color: '#f38020', svg: <Glyph d={p('cloudflare')} /> },
+  ollama:       { label: 'Ollama',         bg: '#141414', color: '#ffffff', svg: <Glyph d={p('ollama')} /> },
   pydirectinput: {
     label: 'PyDirectInput', bg: '#2d3748', color: '#e2e8f0',
     svg: (
