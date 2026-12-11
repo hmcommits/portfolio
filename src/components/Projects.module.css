@@ -653,10 +653,21 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding: 72px 20px; }
-  .projectStack { gap: 84px; }
+  .section { padding: 56px 18px 64px; }
+  .sectionHeader { margin-bottom: 42px; }
+  .projectStack { gap: 58px; }
+  .projectBlock, .reversed { gap: 24px; }
   .mockupContainer { padding: 10px 10px 12px; border-radius: 18px; }
-  .projectTitle { font-size: 1.9rem; }
-  .projectDesc { font-size: 0.98rem; }
+  .metaRow { margin-bottom: 12px; }
+  .projectTitle { font-size: 1.75rem; margin-bottom: 12px; }
+  .projectDesc { font-size: 0.94rem; line-height: 1.64; margin-bottom: 20px; }
+  .pillContainer { gap: 7px; margin-bottom: 22px; }
+  .pill { padding: 5px 11px; font-size: 0.78rem; }
+  .actionLinks { padding-top: 20px; gap: 12px; }
+  .actionLink { min-height: 36px; }
+  .viewAllWrap { margin-top: 64px; }
+  .bentoBanner { padding: 26px 20px; border-radius: 22px; }
+  .viewAllHeading { font-size: 1.55rem; }
+  .viewAllBtn { width: 100%; justify-content: center; min-height: 48px; }
   .bentoPreviewStage { display: none; }
 }

@@ -279,9 +279,19 @@
 }
 
 @media (max-width: 640px) {
-  .section { padding: 48px 24px; }
-  .cardHeader { flex-direction: column; }
-  .roleTitle { font-size: 1.4rem; }
+  .section { padding: 52px 18px; }
+  .cardHeader { flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .roleTitle { font-size: 1.28rem; }
+  .dateRange { font-size: 0.78rem; padding: 5px 12px; }
+  .description { font-size: 0.9rem; line-height: 1.65; margin-bottom: 18px; }
+  .skillsList { gap: 8px; margin-bottom: 24px; }
+  .docsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .docImgWrapper { height: 128px; }
+  .docInfo { padding: 11px 12px; }
+  .docName { font-size: 0.78rem; }
+  .expCard { padding: 22px 18px; border-radius: 20px; }
+}
+
+@media (max-width: 400px) {
   .docsGrid { grid-template-columns: 1fr; }
-  .expCard { padding: 24px; }
 }

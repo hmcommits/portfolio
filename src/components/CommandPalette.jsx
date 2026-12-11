@@ -157,7 +157,7 @@ export default function CommandPalette() {
       {
         id: 'nav-all-projects',
         group: 'Navigation',
-        label: `View All ${ALL_PROJECTS.length} Projects Page`,
+        label: 'View All Projects Page',
         hint: '/projects',
         icon: '⊞',
         keywords: 'all projects archive finsheild poweraudit sahayak yatrasarthi mulenet lifeos varna peakform fitme medicare',

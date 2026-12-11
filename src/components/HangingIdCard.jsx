@@ -260,7 +260,7 @@ export default function HangingIdCard({ className = '' }) {
   const pointerStartRef = useRef(null)
   const didDragRef = useRef(false)
 
-  const strapLen = isCompact ? 56 : 740
+  const strapLen = isCompact ? 26 : 740
   const strapLenMv = useMotionValue(strapLen)
   const enableDrag = canDrag && !isCompact && !reducedMotion
 
@@ -276,7 +276,7 @@ export default function HangingIdCard({ className = '' }) {
       const compact = compactMq.matches
       setIsCompact(compact)
       setCanDrag(hoverMq.matches)
-      strapLenMv.set(compact ? 56 : 740)
+      strapLenMv.set(compact ? 26 : 740)
     }
 
     sync()
@@ -621,9 +621,9 @@ export default function HangingIdCard({ className = '' }) {
         <span className={styles.hintDot} aria-hidden="true" />
         {enableDrag
           ? 'Drag to swing · Click to flip'
-          : canDrag
-            ? 'Click badge to flip'
-            : 'Tap badge to flip'}
+          : isCompact || !canDrag
+            ? 'Tap badge to flip'
+            : 'Click badge to flip'}
       </span>
     </div>
   )

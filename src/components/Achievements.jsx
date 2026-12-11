@@ -203,6 +203,7 @@ function AchievementPassCard({
   index,
   total,
   handOffset,
+  mobileGatherDy,
   isScattered,
   isMobile,
   slotRef,
@@ -242,9 +243,9 @@ function AchievementPassCard({
   const gatheredTarget = isMobile
     ? {
         x: 0,
-        y: -centerOffset * 24,
-        rotate: (index % 2 === 0 ? -1 : 1) * 2.5,
-        scale: 0.94,
+        y: mobileGatherDy || 0,
+        rotate: 0,
+        scale: 0.92 + index * 0.02,
       }
     : {
         x: (handOffset?.dx || 0) + centerOffset * 42,
@@ -277,13 +278,21 @@ function AchievementPassCard({
           ? { duration: 0.01 }
           : isHovered
             ? { type: 'spring', stiffness: 190, damping: 24, mass: 0.8 }
-            : {
-                type: 'spring',
-                stiffness: 112,
-                damping: 22,
-                mass: 1.05,
-                delay: isScattered ? index * 0.065 : (total - 1 - index) * 0.035,
-              }
+            : isMobile
+              ? {
+                  type: 'spring',
+                  stiffness: 92,
+                  damping: 19,
+                  mass: 1.05,
+                  delay: isScattered ? index * 0.075 : (total - 1 - index) * 0.04,
+                }
+              : {
+                  type: 'spring',
+                  stiffness: 112,
+                  damping: 22,
+                  mass: 1.05,
+                  delay: isScattered ? index * 0.065 : (total - 1 - index) * 0.035,
+                }
       }
       onMouseEnter={() => {
         if (!isMobile) setIsHovered(true)
@@ -661,6 +670,9 @@ export default function Achievements() {
   const [exhibitIndex, setExhibitIndex] = useState(null)
   const [manualGather, setManualGather] = useState(false)
   const [handOffsets, setHandOffsets] = useState([])
+  const [slotCentersY, setSlotCentersY] = useState([])
+  const [mobileAnchorIdx, setMobileAnchorIdx] = useState(0)
+  const [mobileInView, setMobileInView] = useState(false)
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 640px)').matches : false
   )
@@ -677,20 +689,27 @@ export default function Achievements() {
     return () => mq.removeEventListener('change', sync)
   }, [])
 
-  // Measure natural CSS slot positions (unaffected by Framer transforms) so ALL cards gather cleanly into one central hand
+  // Measure natural CSS slot positions (unaffected by Framer transforms) so ALL cards gather cleanly into one hand
   const measureOffsets = useCallback(() => {
     const deck = deckRef.current
     if (!deck) return
     const centerX = deck.clientWidth / 2
     const centerY = deck.clientHeight / 2
+    const cys = []
     const next = ACHIEVEMENT_PASSES.map((_, i) => {
       const el = slotRefs.current[i]
-      if (!el) return { dx: 0, dy: 0 }
+      if (!el) {
+        cys.push(0)
+        return { dx: 0, dy: 0 }
+      }
+      const cy = el.offsetTop + el.offsetHeight / 2
+      cys.push(cy)
       return {
         dx: centerX - (el.offsetLeft + el.offsetWidth / 2),
-        dy: centerY - (el.offsetTop + el.offsetHeight / 2),
+        dy: centerY - cy,
       }
     })
+    setSlotCentersY(cys)
     setHandOffsets(next)
   }, [])
 
@@ -704,9 +723,68 @@ export default function Achievements() {
   }, [measureOffsets])
 
   const isDesktopInView = useInView(deckRef, { once: false, amount: 0.16 })
-  const isMobileInView = useInView(deckRef, { once: false, amount: 0.05 })
-  const isInView = isMobile ? isMobileInView : isDesktopInView
+
+  // Mobile scroll check: keep all 5 cards gathered in a visible top hand until deck crosses 45% viewport height,
+  // stay scattered across all 5 passes, and gather back cleanly when leaving top or bottom.
+  useEffect(() => {
+    if (!isMobile) return
+    let raf = 0
+    const evaluate = () => {
+      raf = 0
+      const deck = deckRef.current
+      if (!deck) return
+      const rect = deck.getBoundingClientRect()
+      const triggerY = window.innerHeight * 0.45
+      if (rect.top >= triggerY) {
+        setMobileAnchorIdx(0)
+        setMobileInView(false)
+      } else if (rect.bottom <= 150) {
+        setMobileAnchorIdx(ACHIEVEMENT_PASSES.length - 1)
+        setMobileInView(false)
+      } else {
+        setMobileInView(true)
+      }
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(evaluate)
+    }
+    evaluate()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [isMobile])
+
+  const isInView = isMobile ? mobileInView : isDesktopInView
   const isScattered = isInView && !manualGather
+
+  const handleToggleGather = () => {
+    setManualGather((prev) => {
+      const nextGather = !prev
+      if (nextGather && isMobile && deckRef.current && slotCentersY.length) {
+        const rect = deckRef.current.getBoundingClientRect()
+        const viewMidInDeck = window.innerHeight * 0.46 - rect.top
+        let bestIdx = 0
+        let bestDist = Infinity
+        slotCentersY.forEach((cy, idx) => {
+          const d = Math.abs(cy - viewMidInDeck)
+          if (d < bestDist) {
+            bestDist = d
+            bestIdx = idx
+          }
+        })
+        setMobileAnchorIdx(bestIdx)
+      }
+      return nextGather
+    })
+  }
+
+  // Cascade cards vertically so each card's top 52px header strip stays visible stacked upon the next
+  const anchorCy = slotCentersY[mobileAnchorIdx] ?? slotCentersY[0] ?? 0
+  const mobileGatherDys = slotCentersY.map((cy, i) => anchorCy + (i - mobileAnchorIdx) * 52 - cy)
 
   const openCertLightbox = useCallback((src, alt) => setCertLightbox({ src, alt }), [])
   const closeCertLightbox = useCallback(() => setCertLightbox(null), [])
@@ -745,16 +823,14 @@ export default function Achievements() {
       {/* ── Large 3+2 Collector Deck Stage ── */}
       <SubLabel
         action={
-          !isMobile && (
-            <button
-              type="button"
-              className={styles.dealToggleBtn}
-              onClick={() => setManualGather((v) => !v)}
-              aria-pressed={manualGather}
-            >
-              {manualGather ? 'Deal Cards ↗' : 'Hold in Hand ↺'}
-            </button>
-          )
+          <button
+            type="button"
+            className={styles.dealToggleBtn}
+            onClick={handleToggleGather}
+            aria-pressed={manualGather}
+          >
+            {manualGather ? 'Deal Cards ↗' : 'Hold in Hand ↺'}
+          </button>
         }
       >
         Hackathon Wins &amp; Global Rankings
@@ -777,6 +853,7 @@ export default function Achievements() {
             index={i}
             total={ACHIEVEMENT_PASSES.length}
             handOffset={handOffsets[i]}
+            mobileGatherDy={mobileGatherDys[i]}
             isScattered={isScattered}
             isMobile={isMobile}
             slotRef={(el) => {

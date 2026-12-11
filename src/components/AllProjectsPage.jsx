@@ -6,29 +6,25 @@ import { usePortfolio } from '../context/PortfolioContext'
 import styles from './AllProjectsPage.module.css'
 
 const FILTER_TABS = [
-  { key: 'all', label: 'All Projects', count: ALL_PROJECTS.length, meta: null },
+  { key: 'all', label: 'All Projects', meta: null },
   {
     key: 'winning',
     label: CATEGORY_META.winning.label,
-    count: ALL_PROJECTS.filter((p) => p.categoryKey === 'winning').length,
     meta: CATEGORY_META.winning,
   },
   {
     key: 'finalist',
     label: CATEGORY_META.finalist.label,
-    count: ALL_PROJECTS.filter((p) => p.categoryKey === 'finalist').length,
     meta: CATEGORY_META.finalist,
   },
   {
     key: 'freelance',
     label: CATEGORY_META.freelance.label,
-    count: ALL_PROJECTS.filter((p) => p.categoryKey === 'freelance').length,
     meta: CATEGORY_META.freelance,
   },
   {
     key: 'other',
     label: 'Other Projects',
-    count: ALL_PROJECTS.filter((p) => p.categoryKey === 'other').length,
     meta: CATEGORY_META.other,
   },
 ]
@@ -87,7 +83,7 @@ export default function AllProjectsPage() {
             <span>Back to Portfolio</span>
           </a>
 
-          <span className={styles.archiveSlug}>ALL PROJECTS // {ALL_PROJECTS.length} SHIPPED BUILDS</span>
+          <span className={styles.archiveSlug}>ALL PROJECTS // SHIPPED BUILDS</span>
         </header>
 
         {/* Hero Title */}
@@ -188,17 +184,18 @@ export default function AllProjectsPage() {
                     />
                   )}
                   <span>{tab.label}</span>
-                  <span className={styles.tabCount}>{tab.count}</span>
                 </button>
               )
             })}
           </div>
         </motion.section>
 
-        {/* Results Count */}
+        {/* Active Filter Status */}
         <div className={styles.resultsBar}>
           <span>
-            Showing <strong>{filtered.length}</strong> of {ALL_PROJECTS.length} projects
+            {projectCategory !== 'all' || selectedTech || search
+              ? 'Filtered archive view'
+              : 'Complete project index'}
           </span>
           {(projectCategory !== 'all' || selectedTech || search) && (
             <button
@@ -229,7 +226,7 @@ export default function AllProjectsPage() {
                 setSearch('')
               }}
             >
-              Show all {ALL_PROJECTS.length} projects
+              Show all projects
             </button>
           </div>
         ) : (

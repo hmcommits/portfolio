@@ -728,9 +728,61 @@
 
 @media (max-width: 640px) {
   .section {
-    padding: 48px 20px;
+    padding: 56px 16px;
+  }
+  .sectionHeader {
+    margin-bottom: 32px;
+  }
+  .sectionDesc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .interactivePromptPill {
+    margin-top: 14px;
+    padding: 8px 14px;
+    font-size: 0.68rem;
+    gap: 8px;
+    max-width: 100%;
+    text-align: left;
+  }
+  .categoryGroup {
+    margin-bottom: 26px;
   }
   .pillGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .techPill {
+    min-height: 46px;
+    padding: 7px 9px 7px 7px;
+    gap: 7px;
+  }
+  .techPillName {
+    font-size: 0.76rem;
+  }
+  .divider {
+    margin: 40px 0;
+  }
+  .toolCard {
+    min-width: 158px;
+    padding: 10px 14px 10px 10px;
+    border-radius: 14px;
+  }
+  .mobileSheetBackdrop {
+    padding: 12px 10px calc(86px + env(safe-area-inset-bottom));
+  }
+  .mobileSheetWrap .inspectorWindow {
+    max-height: calc(100dvh - 118px);
+    border-radius: 22px;
+  }
+  .inspectorHeader {
+    padding: 14px 16px 10px;
+  }
+  .spotlightDesc {
+    padding: 0 16px 12px;
+    font-size: 0.82rem;
+  }
+  .inspectorProjectsWrap {
+    padding: 12px;
   }
 }

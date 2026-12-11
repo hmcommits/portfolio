@@ -329,8 +329,8 @@
   .hero {
     display: flex;
     flex-direction: column;
-    padding: 32px 32px 48px;
-    gap: 20px;
+    padding: 24px 32px 48px;
+    gap: 18px;
     min-height: auto;
     /* allow absolutely-positioned stat cards to overflow the flex container */
     overflow: visible;
@@ -339,7 +339,11 @@
     display: contents;
   }
 
-  .badge { order: 1; align-self: flex-start; }
+  .badge {
+    order: 1;
+    align-self: flex-start;
+    max-width: calc(100% - 56px);
+  }
   .name { order: 2; }
   .typewriterRow { order: 3; }
 
@@ -347,27 +351,86 @@
   .idCardSlot {
     order: 4;
     align-self: center;
-    margin: 92px auto 8px;
+    margin: 90px auto 8px;
   }
 
   .ctaRow { order: 5; justify-content: center; padding-top: 4px; }
 
-  .aboutBody { order: 6; margin-top: 8px; }
+  .aboutBody { order: 6; margin-top: 6px; }
 
   .socialBar { order: 7; align-self: center; width: 100%; max-width: 440px; }
 }
 @media (max-width: 640px) {
-  .hero { padding: 14px 20px 44px; gap: 12px; }
-  .nameHighlight { font-size: 2.15rem; }
-  .idCardSlot { margin: 68px auto 4px; }
+  .hero { padding: 16px 18px 44px; gap: 10px; }
+  .badge { font-size: 0.74rem; padding: 5px 14px; }
+  .name { gap: 4px; }
+  .nameHighlight {
+    font-size: clamp(1.95rem, 8.2vw, 2.35rem);
+    letter-spacing: -0.8px;
+  }
+  .typewriterRow {
+    font-size: clamp(1.16rem, 5vw, 1.42rem);
+    min-height: 2rem;
+  }
+  .idCardSlot { margin: 82px auto 2px; }
 
-  .ctaRow { width: 100%; flex-direction: column; }
-  .btnPrimary, .btnSecondary, .btnGithub {
+  .ctaRow {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 6px;
+  }
+  .btnPrimary {
+    grid-column: 1 / -1;
     width: 100%;
     justify-content: center;
     min-height: 48px;
+    padding: 12px 20px;
   }
-  .socialIcon { width: 46px; height: 46px; }
-  .socialIcon svg { width: 20px; height: 20px; }
+  .btnSecondary, .btnGithub {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+    padding: 11px 12px;
+    font-size: 0.84rem;
+    gap: 7px;
+  }
+  .aboutBody { margin-top: 4px; gap: 10px; }
+  .aboutText { font-size: 0.92rem; line-height: 1.66; }
+  .socialBar {
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 14px;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .socialLabel {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.62rem;
+    letter-spacing: 2.2px;
+  }
+  .socialLabel::before,
+  .socialLabel::after {
+    content: '';
+    flex: 1;
+    max-width: 64px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .socialIcons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 310px;
+  }
+  .socialIcon { width: 44px; height: 44px; }
+  .socialGlyph { width: 18px; height: 18px; }
 }
 

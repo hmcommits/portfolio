@@ -237,16 +237,12 @@ export default function Projects() {
                   )}
                   {hasMatches ? (
                     <>
-                      Highlighting <strong>{featuredMatches.length}</strong> featured
-                      {allMatches.length > featuredMatches.length && (
-                        <> ({allMatches.length} total across portfolio)</>
-                      )}{' '}
-                      using <strong>{activeTechInfo?.label || selectedTech}</strong>
+                      Highlighting featured work using{' '}
+                      <strong>{activeTechInfo?.label || selectedTech}</strong>
                     </>
                   ) : (
                     <>
-                      <strong>{allMatches.length}</strong>{' '}
-                      {allMatches.length === 1 ? 'project' : 'projects'} in archive using{' '}
+                      Filtered archive matches using{' '}
                       <strong>{activeTechInfo?.label || selectedTech}</strong>
                     </>
                   )}
@@ -257,7 +253,7 @@ export default function Projects() {
                     className={styles.filterArchiveBtn}
                     onClick={() => navigateToProjects({ tech: selectedTech })}
                   >
-                    Open {allMatches.length} in /projects →
+                    Open in /projects →
                   </button>
                   <button
                     type="button"
@@ -305,12 +301,12 @@ export default function Projects() {
         >
           <div className={styles.bentoBanner}>
             <div className={styles.bentoLeft}>
-              <span className={styles.viewAllEyebrow}>FULL ARCHIVE · {ALL_PROJECTS.length} SHIPPED BUILDS</span>
+              <span className={styles.viewAllEyebrow}>FULL ARCHIVE · SHIPPED BUILDS</span>
               <h3 className={styles.viewAllHeading}>
                 Explore the Complete <em className={styles.headingSerif}>Project Index</em>
               </h3>
               <p className={styles.viewAllSub}>
-                12 additional hackathon wins, finalists, freelance launches, and AI systems waiting inside—filterable by tier and tech stack.
+                More hackathon wins, finalists, freelance launches, and AI systems waiting inside—filterable by tier and tech stack.
               </p>
               <a
                 href="/projects"
@@ -320,7 +316,7 @@ export default function Projects() {
                   navigateToProjects({ category: 'all', tech: null })
                 }}
               >
-                <span>View All {ALL_PROJECTS.length} Projects</span>
+                <span>View All Projects</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>

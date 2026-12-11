@@ -153,7 +153,7 @@ function TechPill({ techKey, selectedTech, onToggle }) {
       aria-pressed={isSelected}
       title={
         matches.length
-          ? `${tech.label} — used in ${matches.length} ${matches.length === 1 ? 'project' : 'projects'}`
+          ? `Inspect ${tech.label} projects`
           : `Inspect ${tech.label}`
       }
     >
@@ -164,11 +164,6 @@ function TechPill({ techKey, selectedTech, onToggle }) {
         {tech.svg}
       </span>
       <span className={styles.techPillName}>{tech.label}</span>
-      {matches.length > 0 && (
-        <span className={styles.techCount} aria-label={`Used in ${matches.length} projects`}>
-          {matches.length}
-        </span>
-      )}
     </motion.button>
   )
 }
@@ -227,7 +222,7 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
             <h3 className={styles.spotlightTitle}>{tech.label}</h3>
             <p className={styles.spotlightMeta}>
               {matchedProjects.length > 0
-                ? `${matchedProjects.length} ${matchedProjects.length === 1 ? 'project' : 'projects'} powered`
+                ? `Used across portfolio builds`
                 : 'Portfolio & Engineering Workflow'}
             </p>
           </div>
@@ -239,7 +234,7 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
             className={styles.viewMatchesBtn}
             onClick={() => onOpenAllWithTech(selectedTech)}
           >
-            All {matchedProjects.length} in /projects ↗
+            View in /projects ↗
           </button>
         )}
       </div>
@@ -335,7 +330,7 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
               className={styles.jumpChip}
               onClick={() => onOpenAllWithTech(null)}
             >
-              <span>Browse All 16 Projects</span>
+              <span>Browse All Projects</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>

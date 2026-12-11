@@ -899,13 +899,62 @@
 }
 
 @media (max-width: 640px) {
-  .section { padding: 52px 18px; }
-  .passSlot { width: 100%; max-width: 352px; }
-  .passPerspective { height: 432px; }
-  .certCard { grid-template-columns: 1fr; }
+  .section { padding: 52px 16px; }
+  .header { margin-bottom: 34px; }
+  .sectionDesc { font-size: 0.9rem; line-height: 1.62; }
+  .subLabelRow {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .subLabel { font-size: 0.64rem; letter-spacing: 1.5px; }
+  .dealToggleBtn {
+    padding: 6px 13px;
+    font-size: 0.64rem;
+    min-height: 32px;
+  }
+  .deckHint { font-size: 0.61rem; margin-bottom: 22px; }
+  .hackDeck {
+    gap: 16px;
+    margin-bottom: 48px;
+    padding: 14px 2px 24px;
+  }
+  .passSlot { width: min(322px, 100%); }
+  .passPerspective { height: 374px; }
+  .passFace { padding: 25px 15px 13px; border-radius: 20px; }
+  .perforation { margin: 8px -15px 5px; }
+  .hackTitle { font-size: 1rem; }
+  .hackOrg { font-size: 0.75rem; }
+
+  /* Mobile Bottom Exhibition Drawer */
+  .exhibitBackdrop {
+    padding: 12px 10px calc(84px + env(safe-area-inset-bottom));
+    align-items: flex-end;
+  }
+  .exhibitDrawer {
+    max-height: calc(100dvh - 112px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+  }
+  .exhibitTopBar { padding: 12px 16px; }
+  .exhibitGrid {
+    padding: 14px 16px 18px;
+    gap: 14px;
+    overflow-y: auto;
+  }
+  .exhibitImg { max-height: 220px; }
+  .exhibitTitle { font-size: 1.2rem; }
+  .exhibitDesc { font-size: 0.86rem; line-height: 1.58; margin: 2px 0 8px; }
+  .exhibitNavBtn { min-height: 40px; padding: 8px 13px; }
+
+  /* Certifications */
+  .certCard { grid-template-columns: 1fr; border-radius: 18px; }
   .certImgWrapper {
     min-height: 132px;
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
+  .certBody { padding: 14px 16px; }
+  .certTitle { font-size: 0.96rem; }
 }

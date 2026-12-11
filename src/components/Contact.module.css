@@ -513,15 +513,36 @@
 
 @media (max-width: 640px) {
   .section {
-    padding: 60px 20px 84px;
+    padding: 52px 18px 68px;
+  }
+  .header {
+    margin-bottom: 34px;
   }
   .formRow {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .infoCard {
+    border-radius: 16px;
+  }
+  .infoCard:not(.emailCard),
+  .copyCardBtn {
+    padding: 15px 16px;
+    gap: 14px;
   }
   .dispatchCard {
-    padding: 22px 20px 26px;
+    padding: 20px 18px 24px;
+    border-radius: 20px;
   }
   .dispatchPerforation {
-    margin: 14px -20px 16px;
+    margin: 14px -18px 16px;
+  }
+  .inputField,
+  .textArea {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+  .submitBtn {
+    min-height: 48px;
   }
 }

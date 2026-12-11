@@ -762,80 +762,99 @@
 /* ─── Mobile / Tablet adjustments ─── */
 @media (max-width: 1024px) {
   .pendulumRig {
-    transform-origin: 50% -105px;
+    transform-origin: 50% -75px;
   }
 
   .lanyardStrap {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 10%, #000 72%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 10%, #000 72%);
   }
 }
 
 @media (max-width: 640px) {
   .stage {
-    width: 288px;
+    width: min(302px, calc(100vw - 40px));
   }
 
   .pendulumRig,
   .dragAnchor {
-    width: 288px;
-    height: 504px;
+    width: min(302px, calc(100vw - 40px));
+    height: 436px;
   }
 
   .cardFace {
-    padding: 30px 16px 13px;
+    padding: 24px 14px 11px;
+  }
+
+  .cardHeader {
+    margin-bottom: 8px;
   }
 
   .photoBox {
-    width: 194px;
+    width: 158px;
+  }
+
+  .identityRow {
+    margin-top: 7px;
+  }
+
+  .statsDivider {
+    margin: 6px -14px;
   }
 
   .cardName {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
   }
 
   .cardRole {
-    font-size: 0.65rem;
-  }
-
-  .statTile {
-    min-height: 78px;
-    padding: 10px 3px 9px;
-    gap: 5px;
-  }
-
-  .statEmoji {
-    font-size: 1.14rem;
-  }
-
-  .statValue {
-    font-size: 1.38rem;
-  }
-
-  .statLabel {
     font-size: 0.64rem;
   }
 
+  .statTile {
+    min-height: 70px;
+    padding: 8px 3px 7px;
+    gap: 4px;
+  }
+
+  .statEmoji {
+    font-size: 1.08rem;
+  }
+
+  .statValue {
+    font-size: 1.32rem;
+  }
+
+  .statLabel {
+    font-size: 0.62rem;
+  }
+
+  .hint {
+    margin-top: 10px;
+    font-size: 0.62rem;
+    padding: 5px 12px;
+  }
+
   .backIntro {
-    padding: 8px 10px;
+    padding: 7px 10px;
   }
 
   .backLinks {
     gap: 5px;
-    margin-top: 9px;
+    margin-top: 7px;
   }
 
   .backLink {
     padding: 7px 9px;
     font-size: 0.7rem;
+    min-height: 36px;
   }
 
   .backFooter {
-    padding-top: 9px;
+    padding-top: 8px;
   }
 
   .qrTile {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
   }
 }
