@@ -93,7 +93,6 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
   const isReversed = index % 2 !== 0
   const isMatch = !hasMatches || project.techKeys.includes(selectedTech)
   const isDimmed = hasMatches && !isMatch
-  const cat = CATEGORY_META[project.categoryKey] || CATEGORY_META.other
 
   const blockRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: blockRef, offset: ['start end', 'end start'] })
@@ -153,16 +152,7 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
         <div className={styles.metaRow}>
           <span className={styles.projectNumber}>{(index + 1).toString().padStart(2, '0')}</span>
           <div className={styles.divider} />
-          <span
-            className={styles.projectCategoryBadge}
-            style={{
-              color: cat.color,
-              background: cat.bg,
-              borderColor: cat.border,
-            }}
-          >
-            {cat.label}
-          </span>
+          <span className={styles.projectCategory}>Featured Project</span>
           {hasMatches && isMatch && (
             <span className={styles.matchTag}>
               Uses {TECH_ICONS[selectedTech]?.label || selectedTech}

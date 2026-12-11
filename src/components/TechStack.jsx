@@ -414,8 +414,12 @@ export default function TechStack() {
           </h2>
           <p className={styles.sectionDesc}>
             Technologies powering my production builds, hackathon wins, and AI systems.
-            {' '}<span className={styles.interactiveHint}>Select any tech to morph &amp; inspect its projects.</span>
           </p>
+          <div className={styles.interactivePromptPill}>
+            <span className={styles.promptDot} aria-hidden="true" />
+            <span>Select any tech below to morph &amp; inspect its projects</span>
+            <span className={styles.promptArrow} aria-hidden="true">↓</span>
+          </div>
         </motion.div>
 
         {/* ── Unified Morphing Container (strict grid columns -> zero pill crossing jitter) ── */}

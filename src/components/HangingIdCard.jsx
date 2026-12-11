@@ -14,9 +14,9 @@ import { usePortfolio } from '../context/PortfolioContext'
 import styles from './HangingIdCard.module.css'
 
 const CARD_STATS = [
-  { emoji: '🏆', value: '3×', label: 'Hackathon Winner' },
-  { emoji: '💡', value: '1×', label: 'Ideathon Winner' },
-  { emoji: '⭐', value: '8+', label: 'Achievements' },
+  { emoji: '🏆', value: '3×', label: 'Hackathon Wins', tone: 'gold' },
+  { emoji: '💡', value: '1×', label: 'Ideathon Win', tone: 'coral' },
+  { emoji: '⭐', value: '8+', label: 'Achievements', tone: 'ivory' },
 ]
 
 const PASS_LINKS = [
@@ -506,17 +506,21 @@ export default function HangingIdCard({ className = '' }) {
                       <span className={styles.cardName}>Harsh Mayekar</span>
                       <span className={styles.cardRole}>Full-Stack &amp; AI Engineer · DMCE</span>
                     </div>
-                    <span className={styles.statusPill}>
-                      <span className={styles.statusDot} aria-hidden="true" />
-                      Open
-                    </span>
+                  </div>
+
+                  <div className={styles.statsDivider} aria-hidden="true">
+                    <span className={styles.statNotchL} />
+                    <span className={styles.statPerfLine} />
+                    <span className={styles.statNotchR} />
                   </div>
 
                   <div className={styles.statsGrid}>
                     {CARD_STATS.map((stat) => (
-                      <div key={stat.label} className={styles.statTile}>
-                        <span className={styles.statEmoji} aria-hidden="true">{stat.emoji}</span>
-                        <span className={styles.statValue}>{stat.value}</span>
+                      <div key={stat.label} className={`${styles.statTile} ${styles[`stat_${stat.tone}`]}`}>
+                        <div className={styles.statTopRow}>
+                          <span className={styles.statEmoji} aria-hidden="true">{stat.emoji}</span>
+                          <span className={styles.statValue}>{stat.value}</span>
+                        </div>
                         <span className={styles.statLabel}>{stat.label}</span>
                       </div>
                     ))}
@@ -614,6 +618,7 @@ export default function HangingIdCard({ className = '' }) {
       </motion.div>
 
       <span className={styles.hint}>
+        <span className={styles.hintDot} aria-hidden="true" />
         {enableDrag
           ? 'Drag to swing · Click to flip'
           : canDrag

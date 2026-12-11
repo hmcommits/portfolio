@@ -242,16 +242,13 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
-.projectCategoryBadge {
+.projectCategory {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1.1px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid;
-  white-space: nowrap;
+  letter-spacing: 1.8px;
+  color: var(--text-secondary);
 }
 
 .projectTitle {
