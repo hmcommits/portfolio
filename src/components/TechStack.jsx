@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from 'framer-motion'
 import { TECH_ICONS, BrandIcon } from '../data/icons'
 import { CATEGORY_META } from '../data/projects'
 import { TECH_USAGE, getProjectsForTech } from '../data/techUsage'
@@ -133,7 +133,7 @@ function jumpToElement(id) {
 }
 
 /* ── Fixed-cell interactive pill (no per-pill layout prop -> zero row-reflow overlap) ── */
-function TechPill({ techKey, selectedTech, onToggle }) {
+function TechPill({ techKey, selectedTech, onToggle, hintGlow, pillIndex }) {
   const tech = TECH_ICONS[techKey]
   if (!tech) return null
   const isSelected = selectedTech === techKey
@@ -143,10 +143,14 @@ function TechPill({ techKey, selectedTech, onToggle }) {
   return (
     <motion.button
       type="button"
+      data-tech-pill="true"
       className={`${styles.techPill} ${isSelected ? styles.techPillActive : ''} ${
         isDimmed ? styles.techPillDimmed : ''
-      }`}
-      style={isSelected ? { '--pill-hue': tech.accent || '#ff6659' } : undefined}
+      } ${hintGlow && !selectedTech ? styles.techPillPromptGlow : ''}`}
+      style={{
+        '--pill-hue': tech.accent || '#ff6659',
+        '--hint-delay': `${pillIndex * 34}ms`,
+      }}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
       onClick={() => onToggle(techKey)}
@@ -180,6 +184,7 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
   return (
     <motion.div
       key={selectedTech}
+      data-tech-inspector="true"
       className={styles.inspectorWindow}
       style={{ '--inspector-hue': hue }}
       role="region"
@@ -204,8 +209,11 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
           className={styles.clearBtn}
           onClick={onClear}
           aria-label="Close tech inspector"
+          title="Close"
         >
-          Close ×
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true">
+            <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+          </svg>
         </button>
       </div>
 
@@ -365,6 +373,9 @@ function ToolCard({ tool }) {
 export default function TechStack() {
   const { selectedTech, toggleTech, setSelectedTech, navigateToProjects } = usePortfolio()
   const reducedMotion = useReducedMotion()
+  const stackGridRef = useRef(null)
+  const isStackInView = useInView(stackGridRef, { once: false, amount: 0.16 })
+  const [hintGlow, setHintGlow] = useState(false)
   const [isNarrow, setIsNarrow] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 1024px)').matches : false
   )
@@ -376,6 +387,30 @@ export default function TechStack() {
     mq.addEventListener('change', sync)
     return () => mq.removeEventListener('change', sync)
   }, [])
+
+  // Glow tech stack button borders briefly when user enters section to encourage clicking
+  useEffect(() => {
+    if (reducedMotion || !isStackInView || selectedTech) {
+      setHintGlow(false)
+      return
+    }
+    setHintGlow(true)
+    const timer = window.setTimeout(() => setHintGlow(false), 2400)
+    return () => window.clearTimeout(timer)
+  }, [isStackInView, reducedMotion, selectedTech])
+
+  // Close explainer window when clicking/tapping anywhere on background (excluding tech pills & inspector)
+  useEffect(() => {
+    if (!selectedTech) return
+    const onDocClick = (e) => {
+      const target = e.target
+      if (!(target instanceof Element)) return
+      if (target.closest('[data-tech-inspector], [data-tech-pill], [data-tech-filter-keep]')) return
+      setSelectedTech(null)
+    }
+    document.addEventListener('click', onDocClick)
+    return () => document.removeEventListener('click', onDocClick)
+  }, [selectedTech, setSelectedTech])
 
   const isSplitDesktop = Boolean(selectedTech) && !isNarrow
 
@@ -419,29 +454,37 @@ export default function TechStack() {
 
         {/* ── Unified Morphing Container (strict grid columns -> zero pill crossing jitter) ── */}
         <LayoutGroup id="techstack-workbench">
-          <div className={`${styles.workbench} ${isSplitDesktop ? styles.workbenchSplit : ''}`}>
+          <div
+            ref={stackGridRef}
+            className={`${styles.workbench} ${isSplitDesktop ? styles.workbenchSplit : ''}`}
+          >
             <motion.div
               layout={reducedMotion ? false : 'position'}
               transition={morphSpring}
               className={`${styles.stackColumn} ${isSplitDesktop ? styles.stackColumnLeft : ''}`}
             >
-              {TECH_CATEGORIES.map((cat) => (
-                <div key={cat.label} className={styles.categoryGroup}>
-                  <p className={`${styles.categoryTitle} ${isSplitDesktop ? styles.categoryTitleLeft : ''}`}>
-                    {cat.label}
-                  </p>
-                  <div className={styles.pillGrid}>
-                    {cat.keys.map((k) => (
-                      <TechPill
-                        key={k}
-                        techKey={k}
-                        selectedTech={selectedTech}
-                        onToggle={toggleTech}
-                      />
-                    ))}
+              {(() => {
+                let runningIdx = 0
+                return TECH_CATEGORIES.map((cat) => (
+                  <div key={cat.label} className={styles.categoryGroup}>
+                    <p className={`${styles.categoryTitle} ${isSplitDesktop ? styles.categoryTitleLeft : ''}`}>
+                      {cat.label}
+                    </p>
+                    <div className={styles.pillGrid}>
+                      {cat.keys.map((k) => (
+                        <TechPill
+                          key={k}
+                          techKey={k}
+                          selectedTech={selectedTech}
+                          onToggle={toggleTech}
+                          hintGlow={hintGlow}
+                          pillIndex={runningIdx++}
+                        />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              })()}
             </motion.div>
 
             {/* Right Sticky Curved Inspector Window (Desktop) */}

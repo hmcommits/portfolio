@@ -14,7 +14,7 @@ import { usePortfolio } from '../context/PortfolioContext'
 import styles from './HangingIdCard.module.css'
 
 const CARD_STATS = [
-  { emoji: '🏆', value: '3×', label: 'Hackathon Wins', tone: 'gold' },
+  { emoji: '🏆', value: '4×', label: 'Hackathon Wins', tone: 'gold' },
   { emoji: '💡', value: '1×', label: 'Ideathon Win', tone: 'coral' },
   { emoji: '⭐', value: '8+', label: 'Achievements', tone: 'ivory' },
 ]
@@ -260,7 +260,7 @@ export default function HangingIdCard({ className = '' }) {
   const pointerStartRef = useRef(null)
   const didDragRef = useRef(false)
 
-  const strapLen = isCompact ? 26 : 740
+  const strapLen = isCompact ? 22 : 740
   const strapLenMv = useMotionValue(strapLen)
   const enableDrag = canDrag && !isCompact && !reducedMotion
 
@@ -276,7 +276,7 @@ export default function HangingIdCard({ className = '' }) {
       const compact = compactMq.matches
       setIsCompact(compact)
       setCanDrag(hoverMq.matches)
-      strapLenMv.set(compact ? 26 : 740)
+      strapLenMv.set(compact ? 22 : 740)
     }
 
     sync()

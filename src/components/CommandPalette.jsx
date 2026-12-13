@@ -383,7 +383,10 @@ export default function CommandPalette() {
   return (
     <>
       {/* Top-right subtle Cmd+K pill & optional wireframe indicator */}
-      <div className={`${styles.cornerDock} ${route === 'projects' ? styles.cornerDockTopBar : ''}`}>
+      <div
+        data-tech-filter-keep="true"
+        className={`${styles.cornerDock} ${route === 'projects' ? styles.cornerDockTopBar : ''}`}
+      >
         {wireframeMode && (
           <button
             type="button"
@@ -423,6 +426,7 @@ export default function CommandPalette() {
             transition={{ duration: 0.16 }}
           >
             <motion.div
+              data-tech-filter-keep="true"
               className={styles.palette}
               role="dialog"
               aria-modal="true"

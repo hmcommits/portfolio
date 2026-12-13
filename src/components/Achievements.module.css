@@ -588,6 +588,54 @@
   color: var(--text-secondary);
 }
 
+/* Back-face Trophy Showcase (e.g. Supernova 26 QuantumHack) */
+.backTrophyStage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+
+.backTrophyHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.backTrophyHeader .hackRankRow {
+  margin-bottom: 2px;
+}
+
+.backTrophyTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.22;
+}
+
+.backTrophyWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  background: radial-gradient(circle at 50% 42%, rgba(255, 209, 102, 0.14), #0e0608 76%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.backTrophyImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
 .backCtaWrap {
   position: relative;
   z-index: 3;
@@ -688,6 +736,72 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #0d0507;
+}
+
+.exhibitMediaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exhibitMediaSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.exhibitMediaBtn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.exhibitMediaBtn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.exhibitMediaActive {
+  background: rgba(255, 209, 102, 0.16);
+  border-color: rgba(255, 209, 102, 0.5);
+  color: #ffd166;
+}
+
+.exhibitProjectBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: #f8f9fc;
+  color: #0e0507;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.exhibitProjectBtn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+.exhibitProjectBtn svg {
+  width: 14px;
+  height: 14px;
 }
 
 .exhibitImg {
@@ -925,6 +1039,9 @@
   .perforation { margin: 8px -15px 5px; }
   .hackTitle { font-size: 1rem; }
   .hackOrg { font-size: 0.75rem; }
+  .backTrophyStage { gap: 6px; }
+  .backTrophyTitle { font-size: 0.92rem; }
+  .exhibitProjectBtn { width: 100%; }
 
   /* Mobile Bottom Exhibition Drawer */
   .exhibitBackdrop {

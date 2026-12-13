@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import useActiveSection, { SECTIONS } from '../hooks/useActiveSection'
 import styles from './MobileNav.module.css'
 
@@ -35,12 +36,36 @@ const ICONS = {
   ),
 }
 
-/* Floating bottom pill navigation — mobile / tablet only (≤1024px) */
+/* Floating bottom pill navigation — mobile / tablet only (≤1024px), hidden at opening until scrolled */
 export default function MobileNav() {
   const activeSection = useActiveSection()
+  const [visible, setVisible] = useState(() =>
+    typeof window !== 'undefined' ? window.scrollY >= 56 : false
+  )
+
+  useEffect(() => {
+    let raf = 0
+    const checkScroll = () => {
+      raf = 0
+      setVisible(window.scrollY >= 56)
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(checkScroll)
+    }
+    checkScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   return (
-    <nav className={styles.nav} aria-label="Section navigation">
+    <nav
+      className={`${styles.nav} ${visible ? styles.navVisible : styles.navHidden}`}
+      aria-label="Section navigation"
+      aria-hidden={!visible}
+    >
       {SECTIONS.map(({ id, label }) => (
         <a
           key={id}
@@ -48,6 +73,7 @@ export default function MobileNav() {
           className={`${styles.item} ${activeSection === id ? styles.active : ''}`}
           aria-label={label}
           aria-current={activeSection === id ? 'true' : undefined}
+          tabIndex={visible ? 0 : -1}
         >
           <span className={styles.icon}>{ICONS[id]}</span>
           <span className={styles.label}>{label}</span>

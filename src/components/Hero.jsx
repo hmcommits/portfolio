@@ -1,4 +1,5 @@
-import { motion, useMotionValue, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useInView, useMotionValue, useReducedMotion } from 'framer-motion'
 import useTypewriter, { WORDS } from '../hooks/useTypewriter'
 import { BrandIcon } from '../data/icons'
 import HangingIdCard from './HangingIdCard'
@@ -29,6 +30,29 @@ export default function Hero() {
   const reducedMotion = useReducedMotion()
   const dockMouseX = useMotionValue(Infinity)
   const dockMouseY = useMotionValue(Infinity)
+  const socialBarRef = useRef(null)
+  const isConnectInView = useInView(socialBarRef, { once: false, amount: 0.45 })
+  const [connectWave, setConnectWave] = useState(false)
+
+  useEffect(() => {
+    if (reducedMotion || !isConnectInView) {
+      setConnectWave(false)
+      return
+    }
+    // On desktop landing (above the fold), let the card entrance & socialBar fade settle first
+    // so the visitor sees the full original-brand-color wave ripple across all 5 logos clearly.
+    const atDesktopLanding = typeof window !== 'undefined' && window.scrollY < 40 && window.innerWidth > 1024
+    const startDelay = atDesktopLanding ? 520 : 0
+    let offTimer = 0
+    const startTimer = window.setTimeout(() => {
+      setConnectWave(true)
+      offTimer = window.setTimeout(() => setConnectWave(false), 2050)
+    }, startDelay)
+    return () => {
+      window.clearTimeout(startTimer)
+      window.clearTimeout(offTimer)
+    }
+  }, [isConnectInView, reducedMotion])
 
   return (
     <section className={styles.hero} id="hero">
@@ -122,8 +146,9 @@ export default function Hero() {
         {/* Interactive hanging lanyard ID card */}
         <HangingIdCard className={styles.idCardSlot} />
 
-        {/* Social bar (magnetic proximity dock) */}
+        {/* Social bar (magnetic proximity dock + scroll-in brand wave) */}
         <motion.div
+          ref={socialBarRef}
           className={`${styles.socialBar} glass-card`}
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
@@ -142,7 +167,7 @@ export default function Hero() {
             }}
           >
             {SOCIALS.map((s, idx) => {
-              const itemDelay = 0.42 + idx * 0.08
+              const itemDelay = 0.28 + idx * 0.06
               return (
                 <MagneticDockItem
                   key={s.id}
@@ -159,11 +184,13 @@ export default function Hero() {
                     target={s.href.startsWith('mailto') ? undefined : '_blank'}
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className={`${styles.socialIcon} ${styles[s.cls]}`}
-                    initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.8 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    className={`${styles.socialIcon} ${styles[s.cls]} ${connectWave ? styles.socialIconWave : ''}`}
+                    style={{ '--wave-delay': `${idx * 100}ms` }}
+                    initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.85 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
                     transition={{
-                      opacity: { duration: 0.3, delay: itemDelay },
+                      opacity: { duration: 0.28, delay: itemDelay },
                       y: { type: 'spring', stiffness: 320, damping: 22, delay: itemDelay },
                       scale: { type: 'spring', stiffness: 320, damping: 22, delay: itemDelay },
                     }}

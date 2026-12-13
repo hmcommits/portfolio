@@ -231,6 +231,8 @@
 }
 
 .socialBtn {
+  position: relative;
+  overflow: hidden;
   width: 42px;
   height: 42px;
   border-radius: 11px;
@@ -241,20 +243,92 @@
   justify-content: center;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.socialBtn svg {
+.socialBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brand-bg, #d32f2f);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 1;
+}
+
+.socialGlyph {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 18px;
   height: 18px;
 }
 
+.socialGlyph svg {
+  width: 100%;
+  height: 100%;
+}
+
 .socialBtn:hover {
-  background: rgba(211, 47, 47, 0.22);
-  color: #fff;
-  border-color: rgba(255, 118, 108, 0.45);
+  border-color: var(--brand-border, rgba(255, 118, 108, 0.45));
+  box-shadow: 0 8px 22px var(--brand-glow, rgba(211, 47, 47, 0.25));
   transform: translateY(-3px);
 }
+.socialBtn:hover::before {
+  opacity: 1;
+}
+.socialBtn:hover .socialGlyph {
+  color: #fff;
+}
+
+.socialBtnWave {
+  animation: contactTileWave 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--wave-delay, 0ms) 1 both;
+}
+.socialBtnWave::before {
+  animation: contactFillWave 1.3s ease var(--wave-delay, 0ms) 1 both;
+}
+.socialBtnWave .socialGlyph {
+  animation: contactGlyphWave 1.3s ease var(--wave-delay, 0ms) 1 both;
+}
+
+@keyframes contactTileWave {
+  0% {
+    transform: translateY(0) scale(1);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+  28% {
+    transform: translateY(-6px) scale(1.14);
+    border-color: var(--brand-border);
+    box-shadow: 0 10px 24px var(--brand-glow);
+  }
+  58% {
+    transform: translateY(-2px) scale(1.07);
+    border-color: var(--brand-border);
+    box-shadow: 0 8px 18px var(--brand-glow);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+}
+@keyframes contactFillWave {
+  0%, 100% { opacity: 0; }
+  22%, 56% { opacity: 1; }
+}
+@keyframes contactGlyphWave {
+  0%, 100% { color: var(--text-secondary); }
+  22%, 56% { color: #ffffff; }
+}
+
+.github   { --brand-bg: #24292f; --brand-border: rgba(240, 246, 252, 0.72); --brand-glow: rgba(240, 246, 252, 0.34); }
+.linkedin { --brand-bg: #0a66c2; --brand-border: #0a66c2; --brand-glow: rgba(10, 102, 194, 0.48); }
+.youtube  { --brand-bg: #ff0000; --brand-border: #ff0000; --brand-glow: rgba(255, 0, 0, 0.46); }
+.whatsapp { --brand-bg: #25d366; --brand-border: #25d366; --brand-glow: rgba(37, 211, 102, 0.45); }
 
 /* ══════════════════════════════════════════════════
    Right Column: Dispatch Ticket / Transmission Card

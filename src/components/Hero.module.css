@@ -316,11 +316,51 @@
   color: #fff !important;
 }
 
+.socialIconWave {
+  animation: socialTileWave 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--wave-delay, 0ms) 1 both;
+}
+.socialIconWave::before {
+  animation: socialFillWave 1.3s ease var(--wave-delay, 0ms) 1 both;
+}
+.socialIconWave .socialGlyph {
+  animation: socialGlyphWave 1.3s ease var(--wave-delay, 0ms) 1 both;
+}
+@keyframes socialTileWave {
+  0% {
+    transform: translateY(0) scale(1);
+    border-color: rgba(255,255,255,0.07);
+    box-shadow: none;
+  }
+  28% {
+    transform: translateY(-7px) scale(1.16);
+    border-color: var(--brand-border);
+    box-shadow: 0 10px 26px var(--brand-glow);
+  }
+  58% {
+    transform: translateY(-3px) scale(1.08);
+    border-color: var(--brand-border);
+    box-shadow: 0 8px 20px var(--brand-glow);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    border-color: rgba(255,255,255,0.07);
+    box-shadow: none;
+  }
+}
+@keyframes socialFillWave {
+  0%, 100% { opacity: 0; }
+  22%, 56% { opacity: 1; }
+}
+@keyframes socialGlyphWave {
+  0%, 100% { color: var(--text-secondary); }
+  22%, 56% { color: #ffffff; }
+}
+
 .whatsapp { --brand-bg: #25d366; --brand-border: #25d366; --brand-glow: rgba(37,211,102,0.45); }
 .linkedin { --brand-bg: #0a66c2; --brand-border: #0a66c2; --brand-glow: rgba(10,102,194,0.48); }
 .email    { --brand-bg: #ea4335; --brand-border: #ea4335; --brand-glow: rgba(234,67,53,0.42); }
 .youtube  { --brand-bg: #ff0000; --brand-border: #ff0000; --brand-glow: rgba(255,0,0,0.46); }
-.github   { --brand-bg: #333b44; --brand-border: rgba(240,246,252,0.5); --brand-glow: rgba(240,246,252,0.28); }
+.github   { --brand-bg: #24292f; --brand-border: rgba(240,246,252,0.72); --brand-glow: rgba(240,246,252,0.34); }
 
 /* ─── Responsive ─── */
 /* Mobile order puts identity + photo + CTAs in the first screen;
@@ -361,18 +401,20 @@
   .socialBar { order: 7; align-self: center; width: 100%; max-width: 440px; }
 }
 @media (max-width: 640px) {
-  .hero { padding: 16px 18px 44px; gap: 10px; }
-  .badge { font-size: 0.74rem; padding: 5px 14px; }
-  .name { gap: 4px; }
+  .hero { padding: 12px 16px 38px; gap: 5px; }
+  .badge { font-size: 0.7rem; padding: 4px 12px; }
+  .name { gap: 2px; }
+  .nameEyebrow { font-size: 0.68rem; letter-spacing: 0.16em; }
   .nameHighlight {
-    font-size: clamp(1.95rem, 8.2vw, 2.35rem);
-    letter-spacing: -0.8px;
+    font-size: clamp(1.74rem, 7.6vw, 2.08rem);
+    line-height: 1.02;
+    letter-spacing: -0.7px;
   }
   .typewriterRow {
-    font-size: clamp(1.16rem, 5vw, 1.42rem);
-    min-height: 2rem;
+    font-size: clamp(1.04rem, 4.5vw, 1.24rem);
+    min-height: 1.6rem;
   }
-  .idCardSlot { margin: 82px auto 2px; }
+  .idCardSlot { margin: 72px auto 2px; }
 
   .ctaRow {
     width: 100%;

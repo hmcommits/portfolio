@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { BrandIcon } from '../data/icons'
 import { usePortfolio } from '../context/PortfolioContext'
 import styles from './Contact.module.css'
@@ -64,11 +64,25 @@ export default function Contact() {
   const [emailCopied, setEmailCopied] = useState(false)
   const [istTime, setIstTime] = useState(formatISTTime)
   const sending = status.state === 'sending'
+  const reducedMotion = useReducedMotion()
+  const socialRowRef = useRef(null)
+  const isSocialInView = useInView(socialRowRef, { once: false, amount: 0.45 })
+  const [socialWave, setSocialWave] = useState(false)
 
   useEffect(() => {
     const id = setInterval(() => setIstTime(formatISTTime()), 15000)
     return () => clearInterval(id)
   }, [])
+
+  useEffect(() => {
+    if (reducedMotion || !isSocialInView) {
+      setSocialWave(false)
+      return
+    }
+    setSocialWave(true)
+    const timer = window.setTimeout(() => setSocialWave(false), 1750)
+    return () => window.clearTimeout(timer)
+  }, [isSocialInView, reducedMotion])
 
   const handleCopyEmail = async () => {
     await copyEmailText(EMAIL)
@@ -201,13 +215,23 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Connect With Me (Monochrome Dark Glass -> Signal tint on hover) */}
-          <motion.div className={styles.socialSection} variants={fadeUp}>
+          {/* Connect With Me (Brand-Color Wave on Scroll -> Settles back to Monochrome Glass) */}
+          <motion.div ref={socialRowRef} className={styles.socialSection} variants={fadeUp}>
             <h3 className={styles.socialTitle}>Connect Directly</h3>
             <div className={styles.socialRow}>
-              {SOCIALS.map(({ id, label, href }) => (
-                <a key={id} href={href} target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label={label}>
-                  <BrandIcon name={id} />
+              {SOCIALS.map(({ id, label, href }, idx) => (
+                <a
+                  key={id}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${styles.socialBtn} ${styles[id]} ${socialWave ? styles.socialBtnWave : ''}`}
+                  style={{ '--wave-delay': `${idx * 100}ms` }}
+                  aria-label={label}
+                >
+                  <span className={styles.socialGlyph}>
+                    <BrandIcon name={id} />
+                  </span>
                 </a>
               ))}
             </div>

@@ -577,21 +577,23 @@
   z-index: 4;
 }
 
-.bentoBanner:hover .peekCard0 {
-  transform: translate(-18px, -12px) rotate(-14deg);
-  border-color: rgba(255, 209, 102, 0.38);
-}
-.bentoBanner:hover .peekCard1 {
-  transform: translate(-6px, 8px) rotate(-5deg);
-  border-color: rgba(255, 209, 102, 0.32);
-}
-.bentoBanner:hover .peekCard2 {
-  transform: translate(6px, -14px) rotate(6deg);
-  border-color: rgba(56, 189, 248, 0.38);
-}
-.bentoBanner:hover .peekCard3 {
-  transform: translate(-10px, 6px) rotate(13deg);
-  border-color: rgba(52, 211, 153, 0.4);
+@media (min-width: 769px) {
+  .bentoBanner:hover .peekCard0 {
+    transform: translate(-18px, -12px) rotate(-14deg);
+    border-color: rgba(255, 209, 102, 0.38);
+  }
+  .bentoBanner:hover .peekCard1 {
+    transform: translate(-6px, 8px) rotate(-5deg);
+    border-color: rgba(255, 209, 102, 0.32);
+  }
+  .bentoBanner:hover .peekCard2 {
+    transform: translate(6px, -14px) rotate(6deg);
+    border-color: rgba(56, 189, 248, 0.38);
+  }
+  .bentoBanner:hover .peekCard3 {
+    transform: translate(-10px, 6px) rotate(13deg);
+    border-color: rgba(52, 211, 153, 0.4);
+  }
 }
 
 .peekTop {
@@ -613,6 +615,14 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
+}
+
+.peekArrow {
+  display: none;
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--peek-hue, var(--text-muted));
+  opacity: 0.85;
 }
 
 .peekTitle {
@@ -665,9 +675,104 @@
   .pill { padding: 5px 11px; font-size: 0.78rem; }
   .actionLinks { padding-top: 20px; gap: 12px; }
   .actionLink { min-height: 36px; }
-  .viewAllWrap { margin-top: 64px; }
-  .bentoBanner { padding: 26px 20px; border-radius: 22px; }
-  .viewAllHeading { font-size: 1.55rem; }
-  .viewAllBtn { width: 100%; justify-content: center; min-height: 48px; }
-  .bentoPreviewStage { display: none; }
+  .viewAllWrap { margin-top: 56px; }
+
+  .bentoBanner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 24px 18px 26px;
+    border-radius: 24px;
+  }
+  .bentoLeft {
+    display: contents;
+  }
+  .viewAllEyebrow {
+    order: 1;
+    margin-bottom: -8px;
+  }
+  .viewAllHeading {
+    order: 2;
+    font-size: 1.55rem;
+    margin-bottom: -6px;
+  }
+  .viewAllSub {
+    order: 3;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+  }
+  .bentoPreviewStage {
+    order: 4;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    height: auto;
+    margin: 2px 0 12px;
+  }
+  .peekCard {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    padding: 14px 13px 13px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--peek-hue, #ffd166) 22%, transparent), transparent 64%),
+      linear-gradient(158deg, rgba(28, 15, 18, 0.97), rgba(12, 6, 8, 0.99));
+    border: 1px solid color-mix(in srgb, var(--peek-hue, #fff) 30%, rgba(255, 255, 255, 0.12));
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.54),
+      0 0 18px color-mix(in srgb, var(--peek-hue, #d32f2f) 12%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+  .peekCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--peek-hue, #ffd166), transparent);
+  }
+  .peekArrow {
+    display: inline-block;
+  }
+
+  /* Rest state slightly tucked before entering mobile viewport */
+  .peekCard0 { transform: translate(12px, 10px) rotate(0deg) scale(0.95); transition-delay: 0ms; }
+  .peekCard1 { transform: translate(-12px, 10px) rotate(0deg) scale(0.95); transition-delay: 65ms; }
+  .peekCard2 { transform: translate(12px, -8px) rotate(0deg) scale(0.95); transition-delay: 130ms; }
+  .peekCard3 { transform: translate(-12px, -8px) rotate(0deg) scale(0.95); transition-delay: 195ms; }
+
+  /* Kinetic fan-out spread mirroring desktop hover motion when scrolled into view */
+  .bentoBanner[data-bento-open="true"] .peekCard {
+    border-color: color-mix(in srgb, var(--peek-hue, #fff) 54%, rgba(255, 255, 255, 0.2));
+    box-shadow:
+      0 18px 36px rgba(0, 0, 0, 0.62),
+      0 0 24px color-mix(in srgb, var(--peek-hue, #d32f2f) 22%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+  .bentoBanner[data-bento-open="true"] .peekCard0 {
+    transform: translate(-6px, -6px) rotate(-4.2deg) scale(1);
+  }
+  .bentoBanner[data-bento-open="true"] .peekCard1 {
+    transform: translate(6px, 8px) rotate(3.6deg) scale(1);
+  }
+  .bentoBanner[data-bento-open="true"] .peekCard2 {
+    transform: translate(-4px, 4px) rotate(3deg) scale(1);
+  }
+  .bentoBanner[data-bento-open="true"] .peekCard3 {
+    transform: translate(6px, -4px) rotate(-4deg) scale(1);
+  }
+  .peekTitle { font-size: 0.94rem; }
+  .peekStack { font-size: 0.58rem; line-height: 1.35; }
+  .viewAllBtn {
+    order: 5;
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
 }

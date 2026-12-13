@@ -11,6 +11,7 @@ import {
 import Lightbox from './Lightbox'
 import styles from './Achievements.module.css'
 import { IMAGES } from '../data/images'
+import { usePortfolio } from '../context/PortfolioContext'
 
 /* ── Safe image — hides on load error ── */
 function SafeImg({ src, alt, className, width, height, style }) {
@@ -58,12 +59,33 @@ const pressKeys = (fn) => (e) => {
 }
 
 /* ════════════════════════════════════════════
-   UNIFIED 5 COLLECTIBLE ACHIEVEMENT PASSES
+   UNIFIED 6 COLLECTIBLE ACHIEVEMENT PASSES
    ════════════════════════════════════════════ */
 const ACHIEVEMENT_PASSES = [
   {
-    id: 'rocketride',
+    id: 'supernova',
     passNo: '01',
+    roleTag: 'TEAM LEADER',
+    medal: '🥈',
+    rank: '1st Runner Up · AI/ML Track',
+    rankClass: 'rankGold',
+    hue: '#ffd166',
+    title: 'QuantumHack (Supernova 2.0)',
+    org: 'Tolani College, Andheri East · Team Dark Matter',
+    image: IMAGES.supernovahackathon,
+    imageWidth: 1024,
+    imageHeight: 913,
+    imagePosition: 'center 22%',
+    backImage: IMAGES.supernovatrophy,
+    backImageAlt: 'Supernova 2.0 QuantumHack The Nova Honour trophy with FINSHEILD',
+    frontLabel: 'Team Photo',
+    backLabel: 'Trophy View',
+    projectId: 'finsheild',
+    desc: 'Secured First Runner-Up in the AI/ML Track at QuantumHack (Supernova 2.0), Tolani College, cracking an imbalanced 8,000-transaction dataset (<10% fraud) scored blind on F1 using leak-free CV, tuned thresholds, and an XGBoost/CatBoost/ExtraTrees ensemble. Turned the pipeline into FINSHEILD—a Next.js & FastAPI XAI console featuring live TreeSHAP attribution, confusion-matrix exploration, and a "Flip Verdict" simulator.',
+  },
+  {
+    id: 'rocketride',
+    passNo: '02',
     roleTag: 'TEAM LEADER',
     medal: '🥈',
     rank: '1st Runner Up · Team Lead',
@@ -78,7 +100,7 @@ const ACHIEVEMENT_PASSES = [
   },
   {
     id: 'nhitm',
-    passNo: '02',
+    passNo: '03',
     roleTag: 'TEAM LEADER',
     medal: '🥈',
     rank: '2nd Position · Team Lead',
@@ -86,14 +108,19 @@ const ACHIEVEMENT_PASSES = [
     hue: '#ffd166',
     title: 'Pitch-Perfect Ideathon',
     org: 'NHITM — IIC & R&D Cell, Navi Mumbai',
-    image: IMAGES.nhitm,
-    imageWidth: 1536,
-    imageHeight: 1089,
+    image: IMAGES.nhitmphoto,
+    imageWidth: 1024,
+    imageHeight: 936,
+    imagePosition: 'center 16%',
+    backImage: IMAGES.nhitm,
+    backImageAlt: 'Pitch-Perfect Ideathon 2nd Position Certificate — NHITM',
+    frontLabel: 'Award Photo',
+    backLabel: 'Certificate View',
     desc: 'Secured 2nd Position at Pitch-Perfect, organized by New Horizon Institute of Technology & Management. Pitched NeelKavach — a blockchain-based verification platform eliminating ghost-forest claims in mangrove restoration.',
   },
   {
     id: 'unsaid',
-    passNo: '03',
+    passNo: '04',
     roleTag: 'SOLO',
     medal: '🥈',
     rank: '1st Runner Up · Solo',
@@ -108,7 +135,7 @@ const ACHIEVEMENT_PASSES = [
   },
   {
     id: 'devlynix',
-    passNo: '04',
+    passNo: '05',
     roleTag: 'SOLO',
     medal: '🥉',
     rank: '2nd Runner Up · Solo',
@@ -123,7 +150,7 @@ const ACHIEVEMENT_PASSES = [
   },
   {
     id: 'coral',
-    passNo: '05',
+    passNo: '06',
     roleTag: 'GLOBAL TOP 50',
     medal: '🌊',
     rank: 'Top 50 Internationally',
@@ -208,6 +235,7 @@ function AchievementPassCard({
   isMobile,
   slotRef,
   onOpenExhibit,
+  onViewProject,
 }) {
   const [isFlipped, setIsFlipped] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
@@ -375,6 +403,7 @@ function AchievementPassCard({
                   width={pass.imageWidth}
                   height={pass.imageHeight}
                   className={styles.passImg}
+                  style={pass.imagePosition ? { objectPosition: pass.imagePosition } : undefined}
                 />
                 <span className={styles.cornerTL} aria-hidden="true" />
                 <span className={styles.cornerTR} aria-hidden="true" />
@@ -384,7 +413,7 @@ function AchievementPassCard({
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
-                  Inspect Cert
+                  {pass.backImage ? 'Inspect Photo' : 'Inspect Cert'}
                 </span>
               </div>
 
@@ -447,15 +476,34 @@ function AchievementPassCard({
                 </button>
               </div>
 
-              <div className={styles.backStoryWrap}>
-                <div className={styles.hackRankRow}>
-                  <span className={styles.hackMedal}>{pass.medal}</span>
-                  <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+              {pass.backImage ? (
+                <div className={styles.backTrophyStage}>
+                  <div className={styles.backTrophyHeader}>
+                    <div className={styles.hackRankRow}>
+                      <span className={styles.hackMedal}>{pass.medal}</span>
+                      <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+                    </div>
+                    <h3 className={styles.backTrophyTitle}>{pass.title}</h3>
+                  </div>
+                  <div className={styles.backTrophyWrap}>
+                    <SafeImg
+                      src={pass.backImage}
+                      alt={pass.backImageAlt || `${pass.title} trophy`}
+                      className={styles.backTrophyImg}
+                    />
+                  </div>
                 </div>
-                <h3 className={styles.backPassTitle}>{pass.title}</h3>
-                <p className={styles.hackOrg}>{pass.org}</p>
-                <p className={styles.backPassDesc}>{pass.desc}</p>
-              </div>
+              ) : (
+                <div className={styles.backStoryWrap}>
+                  <div className={styles.hackRankRow}>
+                    <span className={styles.hackMedal}>{pass.medal}</span>
+                    <span className={`${styles.hackRank} ${styles[pass.rankClass]}`}>{pass.rank}</span>
+                  </div>
+                  <h3 className={styles.backPassTitle}>{pass.title}</h3>
+                  <p className={styles.hackOrg}>{pass.org}</p>
+                  <p className={styles.backPassDesc}>{pass.desc}</p>
+                </div>
+              )}
 
               <div className={styles.perforation}>
                 <span className={styles.notchLeft} aria-hidden="true" />
@@ -464,20 +512,37 @@ function AchievementPassCard({
               </div>
 
               <div className={styles.backCtaWrap}>
-                <button
-                  type="button"
-                  className={styles.expandCertBtn}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onOpenExhibit(index)
-                  }}
-                  tabIndex={isFlipped ? 0 : -1}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                  Inspect Certificate Drawer
-                </button>
+                {pass.projectId ? (
+                  <button
+                    type="button"
+                    className={styles.expandCertBtn}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onViewProject(pass.projectId)
+                    }}
+                    tabIndex={isFlipped ? 0 : -1}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                    View Project
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.expandCertBtn}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onOpenExhibit(index, true)
+                    }}
+                    tabIndex={isFlipped ? 0 : -1}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                    Inspect Certificate Drawer
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>
@@ -492,9 +557,14 @@ function AchievementPassCard({
    Collectible Pass Exhibition Drawer / Modal
    (High-res cert left + full story & prev/next pass cycling right)
    ══════════════════════════════════════════ */
-function PassExhibitDrawer({ activeIndex, onChangeIndex, onClose }) {
+function PassExhibitDrawer({ activeIndex, initialBack, onChangeIndex, onClose, onViewProject }) {
   const isOpen = activeIndex !== null
   const pass = isOpen ? ACHIEVEMENT_PASSES[activeIndex] : null
+  const [showBackMedia, setShowBackMedia] = useState(Boolean(initialBack))
+
+  useEffect(() => {
+    setShowBackMedia(Boolean(initialBack))
+  }, [pass?.id, initialBack])
 
   useEffect(() => {
     if (!isOpen) return
@@ -512,6 +582,9 @@ function PassExhibitDrawer({ activeIndex, onChangeIndex, onClose }) {
       window.removeEventListener('keydown', onKey)
     }
   }, [isOpen, activeIndex, onChangeIndex, onClose])
+
+  const activePhotoSrc = pass?.backImage && showBackMedia ? pass.backImage : pass?.image
+  const activePhotoAlt = pass?.backImage && showBackMedia ? (pass.backImageAlt || pass.title) : pass?.title
 
   return (
     <AnimatePresence>
@@ -559,12 +632,32 @@ function PassExhibitDrawer({ activeIndex, onChangeIndex, onClose }) {
             </div>
 
             <div className={styles.exhibitGrid}>
-              <div className={styles.exhibitImgFrame}>
-                <img
-                  src={pass.image}
-                  alt={pass.title}
-                  className={styles.exhibitImg}
-                />
+              <div className={styles.exhibitMediaCol}>
+                <div className={styles.exhibitImgFrame}>
+                  <img
+                    src={activePhotoSrc}
+                    alt={activePhotoAlt}
+                    className={styles.exhibitImg}
+                  />
+                </div>
+                {pass.backImage && (
+                  <div className={styles.exhibitMediaSwitch} role="group" aria-label="Switch achievement photo">
+                    <button
+                      type="button"
+                      className={`${styles.exhibitMediaBtn} ${!showBackMedia ? styles.exhibitMediaActive : ''}`}
+                      onClick={() => setShowBackMedia(false)}
+                    >
+                      {pass.frontLabel || 'Front Photo'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles.exhibitMediaBtn} ${showBackMedia ? styles.exhibitMediaActive : ''}`}
+                      onClick={() => setShowBackMedia(true)}
+                    >
+                      {pass.backLabel || 'Back View'}
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div className={styles.exhibitBody}>
@@ -575,6 +668,22 @@ function PassExhibitDrawer({ activeIndex, onChangeIndex, onClose }) {
                 <h3 className={styles.exhibitTitle}>{pass.title}</h3>
                 <p className={styles.exhibitOrg}>{pass.org}</p>
                 <p className={styles.exhibitDesc}>{pass.desc}</p>
+
+                {pass.projectId && (
+                  <button
+                    type="button"
+                    className={styles.exhibitProjectBtn}
+                    onClick={() => {
+                      onClose()
+                      onViewProject(pass.projectId)
+                    }}
+                  >
+                    <span>View Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </button>
+                )}
 
                 <div className={styles.exhibitNavRow}>
                   <button
@@ -666,8 +775,10 @@ function CertCard({ cert, onOpen }) {
    Main Component
    ══════════════════════════════════════════ */
 export default function Achievements() {
+  const { navigateToProjects } = usePortfolio()
   const [certLightbox, setCertLightbox] = useState(null)
   const [exhibitIndex, setExhibitIndex] = useState(null)
+  const [exhibitStartBack, setExhibitStartBack] = useState(false)
   const [manualGather, setManualGather] = useState(false)
   const [handOffsets, setHandOffsets] = useState([])
   const [slotCentersY, setSlotCentersY] = useState([])
@@ -782,9 +893,26 @@ export default function Achievements() {
     })
   }
 
-  // Cascade cards vertically so each card's top 52px header strip stays visible stacked upon the next
+  // Cascade cards vertically so each card's top 48px header strip stays visible stacked upon the next
   const anchorCy = slotCentersY[mobileAnchorIdx] ?? slotCentersY[0] ?? 0
-  const mobileGatherDys = slotCentersY.map((cy, i) => anchorCy + (i - mobileAnchorIdx) * 52 - cy)
+  const mobileGatherDys = slotCentersY.map((cy, i) => anchorCy + (i - mobileAnchorIdx) * 48 - cy)
+
+  const handleViewProject = useCallback(
+    (projectId) => {
+      navigateToProjects({ category: 'all', tech: null, projectId })
+    },
+    [navigateToProjects]
+  )
+
+  const handleOpenExhibit = useCallback((idx, startBack = false) => {
+    setExhibitStartBack(Boolean(startBack))
+    setExhibitIndex(idx)
+  }, [])
+
+  const handleCloseExhibit = useCallback(() => {
+    setExhibitIndex(null)
+    setExhibitStartBack(false)
+  }, [])
 
   const openCertLightbox = useCallback((src, alt) => setCertLightbox({ src, alt }), [])
   const closeCertLightbox = useCallback(() => setCertLightbox(null), [])
@@ -794,8 +922,13 @@ export default function Achievements() {
       <Lightbox item={certLightbox} onClose={closeCertLightbox} />
       <PassExhibitDrawer
         activeIndex={exhibitIndex}
-        onChangeIndex={setExhibitIndex}
-        onClose={() => setExhibitIndex(null)}
+        initialBack={exhibitStartBack}
+        onChangeIndex={(nextIdx) => {
+          setExhibitStartBack(false)
+          setExhibitIndex(nextIdx)
+        }}
+        onClose={handleCloseExhibit}
+        onViewProject={handleViewProject}
       />
 
       {/* Header */}
@@ -859,7 +992,8 @@ export default function Achievements() {
             slotRef={(el) => {
               slotRefs.current[i] = el
             }}
-            onOpenExhibit={setExhibitIndex}
+            onOpenExhibit={handleOpenExhibit}
+            onViewProject={handleViewProject}
           />
         ))}
       </div>

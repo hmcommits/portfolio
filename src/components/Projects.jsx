@@ -1,6 +1,6 @@
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ALL_PROJECTS, CATEGORY_META, PROJECTS } from '../data/projects'
+import { CATEGORY_META, PROJECTS } from '../data/projects'
 import { TECH_ICONS, BrandIcon } from '../data/icons'
 import { getFeaturedProjectsForTech, getProjectsForTech } from '../data/techUsage'
 import { usePortfolio } from '../context/PortfolioContext'
@@ -60,6 +60,7 @@ function TechPill({ techKey, selectedTech, onToggle }) {
   return (
     <button
       type="button"
+      data-tech-pill="true"
       className={`${styles.pill} ${isHighlighted ? styles.pillHighlighted : ''}`}
       onClick={() => onToggle(techKey)}
       aria-pressed={isHighlighted}
@@ -199,6 +200,8 @@ export default function Projects() {
   const allMatches = selectedTech ? getProjectsForTech(selectedTech) : []
   const hasMatches = featuredMatches.length > 0
   const activeTechInfo = selectedTech ? TECH_ICONS[selectedTech] : null
+  const bentoRef = useRef(null)
+  const isBentoInView = useInView(bentoRef, { once: false, amount: 0.35 })
 
   return (
     <section className={styles.section} id="projects">
@@ -224,6 +227,7 @@ export default function Projects() {
             {selectedTech && allMatches.length > 0 && (
               <motion.div
                 className={styles.filterBanner}
+                data-tech-filter-keep="true"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -299,7 +303,11 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
         >
-          <div className={styles.bentoBanner}>
+          <div
+            ref={bentoRef}
+            className={styles.bentoBanner}
+            data-bento-open={isBentoInView ? 'true' : 'false'}
+          >
             <div className={styles.bentoLeft}>
               <span className={styles.viewAllEyebrow}>FULL ARCHIVE · SHIPPED BUILDS</span>
               <h3 className={styles.viewAllHeading}>
@@ -334,6 +342,7 @@ export default function Projects() {
                   <div
                     key={item.id}
                     className={`${styles.peekCard} ${styles[`peekCard${idx}`]}`}
+                    style={{ '--peek-hue': cat.color }}
                   >
                     <div className={styles.peekTop}>
                       <span
@@ -344,6 +353,7 @@ export default function Projects() {
                       <span className={styles.peekCat} style={{ color: cat.color }}>
                         {cat.shortLabel}
                       </span>
+                      <span className={styles.peekArrow} aria-hidden="true">↗</span>
                     </div>
                     <p className={styles.peekTitle}>{item.title}</p>
                     <p className={styles.peekStack}>{item.stack}</p>
