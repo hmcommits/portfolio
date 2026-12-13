@@ -21,6 +21,18 @@ export const IMAGES = {
   aiacmegrade: 'https://res.cloudinary.com/me9hwxub/image/upload/v1794054205/portfolio/aiacmegrade.webp',
   mccinternshipcertificate: 'https://res.cloudinary.com/me9hwxub/image/upload/v1794054214/portfolio/mccinternshipcertificate.webp',
   mccinternshiplor: 'https://res.cloudinary.com/me9hwxub/image/upload/v1794054215/portfolio/mccinternshiplor.webp',
+  finsheild: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153624/portfolio/finsheild.webp',
+  fitme: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153624/portfolio/fitme.webp',
+  lifeos: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153626/portfolio/lifeos.webp',
+  mulenet: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153624/portfolio/mulenet.webp',
+  powerauditai: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153624/portfolio/powerauditai.webp',
+  sahayak: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153624/portfolio/sahayak.webp',
+  technitude26: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153624/portfolio/technitude26.webp',
+  yatrasarthi: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797153625/portfolio/yatrasarthi.webp',
+  resoluteai: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797156373/portfolio/resoluteai.webp',
+  varna: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797156327/portfolio/varna.webp',
+  peakform: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797156328/portfolio/peakform.webp',
+  medicare: 'https://res.cloudinary.com/me9hwxub/image/upload/v1797156327/portfolio/medicare.webp',
 }
 
 export default IMAGES

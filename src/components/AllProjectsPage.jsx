@@ -255,6 +255,11 @@ export default function AllProjectsPage() {
                         height={proj.imageHeight}
                         loading="lazy"
                         className={styles.cardThumb}
+                        style={
+                          proj.imageHeight > proj.imageWidth
+                            ? { objectFit: 'contain', padding: '6px' }
+                            : undefined
+                        }
                       />
                     </div>
                   )}

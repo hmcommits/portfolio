@@ -72,6 +72,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Winning',
     description:
       'An end-to-end fraud intelligence platform driven by a three-model ML ensemble (XGBoost, CatBoost, and ExtraTrees) across 10,000+ transactions. Beyond flagging suspicious activity, it explains every decision with TreeSHAP, lets analysts run real-time "what-if" counterfactuals, and pairs batch CSV verification with a grounded AI fraud copilot.',
+    image: IMAGES.finsheild,
+    imageWidth: 1600,
+    imageHeight: 858,
     live: 'https://finsheild.vercel.app',
     demo: null,
     github: 'https://github.com/hmcommits/finsheild',
@@ -85,6 +88,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Winning',
     description:
       'Audits electricity bills for multi-site Indian commercial and industrial facilities. It checks Maximum Demand and Power Factor penalties against DISCOM tariff rules, pinpoints overcharges down to the rupee, warns before meters breach limits, and drafts clause-cited disputes—always waiting on human approval before anything gets filed.',
+    image: IMAGES.powerauditai,
+    imageWidth: 1600,
+    imageHeight: 847,
     live: null,
     demo: 'https://youtu.be/m8BJYyNxMis',
     demoLabel: 'YouTube Demo',
@@ -135,6 +141,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Finalist',
     description:
       "Brings India's informal chowk labor market online—connecting households with local plumbers, painters, masons, and carpenters without forcing workers to change how they operate. It replaces price haggling with blind midpoint matching, diagnoses faults from photos or voice notes, dispatches workers fairly within 30 minutes, and backs them with instant UPI payouts, a voice-friendly ledger (Kaam Khata), and a portable digital Work Passport.",
+    image: IMAGES.sahayak,
+    imageWidth: 1600,
+    imageHeight: 854,
     live: 'https://sahayak-sepia.vercel.app/',
     demo: 'https://youtu.be/87FPjNXpZ_g',
     demoLabel: 'YouTube Demo',
@@ -149,6 +158,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Finalist',
     description:
       'A disruption-recovery companion built for multi-leg Indian group travel across flights, trains, and road routes. When a delay breaks the plan, it ranks realistic recovery options, handles split group payments, drafts policy-backed vendor messages, and separates quick self-updates from verified vendor proof—complete with a one-tap Suraksha emergency mode.',
+    image: IMAGES.yatrasarthi,
+    imageWidth: 1600,
+    imageHeight: 872,
     live: 'https://yatrasarthilive.vercel.app/',
     demo: 'https://youtu.be/a80--rQfmvc',
     demoLabel: 'YouTube Demo',
@@ -163,6 +175,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Finalist',
     description:
       "Catches organized money-mule rings in real time within the Supreme Court's 180-second freeze window. Instead of inspecting isolated rows, it models accounts, devices, and rapid split transfers as a graph scored by a GraphSAGE neural network, then isolates the causal subgraph to auto-generate a court-admissible evidence dossier.",
+    image: IMAGES.mulenet,
+    imageWidth: 1600,
+    imageHeight: 847,
     live: 'https://mochatrade-yc-p26-mumbai-hack-roan.vercel.app/',
     demo: null,
     github: 'https://github.com/hmcommits/Mochatrade-YC-P26-Mumbai-Hack',
@@ -176,6 +191,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Finalist',
     description:
       'A privacy-first personal assistant that runs entirely on your local machine, pulling your calendar, inbox, and messages into one actionable dashboard. Built around four focused modules—Social Capital Keeper, Wealth Tetris, Action-Bias Tracker, and Time-Tetris—it helps you stay on top of life without shipping personal data to the cloud.',
+    image: IMAGES.lifeos,
+    imageWidth: 1600,
+    imageHeight: 827,
     live: null,
     demo: 'https://youtu.be/Cfx1H0I9oGk',
     demoLabel: 'YouTube Demo',
@@ -190,6 +208,9 @@ export const ALL_PROJECTS = [
     category: 'Hackathon Finalist',
     description:
       'A modular cybersecurity command center unifying deepfake detection, synthetic media forensics, and policy-driven threat intelligence in one dashboard. Specialized ML models run in parallel to flag threats fast without bottlenecking the system.',
+    image: IMAGES.resoluteai,
+    imageWidth: 1600,
+    imageHeight: 843,
     live: null,
     demo: null,
     github: 'https://github.com/hmcommits/Resolute-AI',
@@ -205,6 +226,9 @@ export const ALL_PROJECTS = [
     category: 'Freelance',
     description:
       'A full-stack, production e-commerce clothing store built end-to-end for a real brand, complete with SSL security and a custom domain.',
+    image: IMAGES.varna,
+    imageWidth: 1600,
+    imageHeight: 857,
     live: 'https://varnaclothingin.in',
     demo: null,
     github: null,
@@ -218,6 +242,9 @@ export const ALL_PROJECTS = [
     category: 'Freelance',
     description:
       'A clean, fast web presence designed and built for a gym, deployed on Cloudflare Workers.',
+    image: IMAGES.peakform,
+    imageWidth: 1600,
+    imageHeight: 851,
     live: 'https://peakform.harshmayekar.workers.dev/',
     demo: null,
     github: null,
@@ -233,6 +260,9 @@ export const ALL_PROJECTS = [
     category: 'Other Project',
     description:
       'A dark-mode, mobile-first PWA for logging strength, cardio, and home workouts without wrestling with messy spreadsheets. Features frictionless logging, a consistency heatmap, plain-English analytics, and cloud-synced accounts.',
+    image: IMAGES.fitme,
+    imageWidth: 739,
+    imageHeight: 1200,
     live: 'https://fitme-6rb.pages.dev',
     demo: null,
     github: 'https://github.com/hmcommits/FitMe',
@@ -263,6 +293,9 @@ export const ALL_PROJECTS = [
     category: 'Other Project',
     description:
       'Official college event website—led a 3-developer team to build and ship it under tight deadlines while iterating directly on faculty feedback.',
+    image: IMAGES.technitude26,
+    imageWidth: 1600,
+    imageHeight: 853,
     live: 'https://technitude26.vercel.app/',
     demo: null,
     github: null,
@@ -276,6 +309,9 @@ export const ALL_PROJECTS = [
     category: 'Other Project',
     description:
       'A React Native mobile app linking patients and caregivers through secure 6-digit pairing codes. Delivers timezone-safe medication reminders while giving guardians live adherence tracking, 7-day analytics, and detailed dose logs so missed doses never go unnoticed.',
+    image: IMAGES.medicare,
+    imageWidth: 514,
+    imageHeight: 1200,
     live: null,
     demo: null,
     github: 'https://github.com/hmcommits/medicare',
