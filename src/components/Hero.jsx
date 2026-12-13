@@ -63,10 +63,27 @@ export default function Hero() {
         initial="hidden"
         animate="show"
       >
-        {/* Badge */}
+        {/* Creative non-blinking architectural status tag */}
         <motion.div className={styles.badge} variants={fadeDown} transition={{ duration: 0.5 }}>
-          <span className={styles.badgeDot} />
-          Available for opportunities
+          <svg
+            className={styles.badgeMark}
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 1.2 9.7 6.3 14.8 8 9.7 9.7 8 14.8 6.3 9.7 1.2 8 6.3 6.3 8 1.2Z"
+              fill="url(#badgeSparkGrad)"
+            />
+            <defs>
+              <linearGradient id="badgeSparkGrad" x1="2" y1="2" x2="14" y2="14" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#ffd166" />
+                <stop offset="100%" stopColor="#ff6659" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span className={styles.badgeRule} aria-hidden="true" />
+          <span className={styles.badgeText}>Available for opportunities</span>
         </motion.div>
 
         {/* Eyebrow + 2-line Display Name */}

@@ -1,5 +1,5 @@
-import { Suspense, lazy } from 'react'
-import { MotionConfig } from 'framer-motion'
+import { Suspense, lazy, useEffect, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext'
 import Background from './components/Background'
 import ScrollProgress from './components/ScrollProgress'
@@ -18,7 +18,12 @@ import Footer from './components/Footer'
 const AllProjectsPage = lazy(() => import('./components/AllProjectsPage'))
 
 function PortfolioShell() {
-  const { route } = usePortfolio()
+  const { route, flushPendingScroll } = usePortfolio()
+  const [hasMounted, setHasMounted] = useState(false)
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
 
   return (
     <>
@@ -34,20 +39,37 @@ function PortfolioShell() {
       <CommandPalette />
       <ConfettiBurst />
 
-      {route === 'projects' ? (
-        <Suspense fallback={null}>
-          <AllProjectsPage />
-        </Suspense>
-      ) : (
-        <main id="main">
-          <Hero />
-          <Projects />
-          <TechStack />
-          <Achievements />
-          <Experience />
-          <Contact />
-        </main>
-      )}
+      <AnimatePresence mode="wait" onExitComplete={flushPendingScroll}>
+        {route === 'projects' ? (
+          <motion.div
+            key="route-projects"
+            initial={hasMounted ? { opacity: 0, y: 12 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Suspense fallback={null}>
+              <AllProjectsPage />
+            </Suspense>
+          </motion.div>
+        ) : (
+          <motion.main
+            key="route-home"
+            id="main"
+            initial={hasMounted ? { opacity: 0, y: 10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Hero />
+            <Projects />
+            <TechStack />
+            <Achievements />
+            <Experience />
+            <Contact />
+          </motion.main>
+        )}
+      </AnimatePresence>
       <Footer />
     </>
   )

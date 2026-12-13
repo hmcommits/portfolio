@@ -17,12 +17,56 @@ export function PortfolioProvider({ children }) {
   const [route, setRoute] = useState(readInitialRoute)
   const [projectCategory, setProjectCategory] = useState('all')
   const [focusedProjectId, setFocusedProjectId] = useState(null)
-  const [selectedTech, setSelectedTech] = useState(null)
+  const [techState, setTechState] = useState({ key: null, origin: null })
+  const selectedTech = techState.key
+  const inspectorOrigin = techState.origin
   const [wireframeMode, setWireframeMode] = useState(false)
   const [confettiBurstId, setConfettiBurstId] = useState(0)
   const [flipSignal, setFlipSignal] = useState(0)
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
+  const pendingScrollRef = useRef(null)
+  const scrollPollTimerRef = useRef(null)
+
+  const clearScrollPoller = useCallback(() => {
+    if (scrollPollTimerRef.current) {
+      clearTimeout(scrollPollTimerRef.current)
+      scrollPollTimerRef.current = null
+    }
+  }, [])
+
+  const scrollToIdWhenReady = useCallback(
+    (elementId, block = 'start') => {
+      clearScrollPoller()
+      let attempts = 0
+      const tryScroll = () => {
+        const target = document.getElementById(elementId)
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block })
+          scrollPollTimerRef.current = null
+          return
+        }
+        attempts += 1
+        if (attempts < 24) {
+          scrollPollTimerRef.current = setTimeout(tryScroll, 50)
+        }
+      }
+      requestAnimationFrame(tryScroll)
+    },
+    [clearScrollPoller]
+  )
+
+  const flushPendingScroll = useCallback(() => {
+    const task = pendingScrollRef.current
+    if (!task) return
+    pendingScrollRef.current = null
+    if (task.type === 'id') {
+      scrollToIdWhenReady(task.id, task.block)
+    } else if (task.type === 'top') {
+      clearScrollPoller()
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [clearScrollPoller, scrollToIdWhenReady])
 
   const showToast = useCallback((message, icon = '✦') => {
     setToast({ id: Date.now(), message, icon })
@@ -33,8 +77,9 @@ export function PortfolioProvider({ children }) {
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
+      clearScrollPoller()
     }
-  }, [])
+  }, [clearScrollPoller])
 
   useEffect(() => {
     const syncFromLocation = () => {
@@ -64,49 +109,55 @@ export function PortfolioProvider({ children }) {
     }
   }, [wireframeMode])
 
-  const navigateToProjects = useCallback((opts = {}) => {
-    const { category = 'all', tech = undefined, projectId = null } = opts
-    if (tech !== undefined) setSelectedTech(tech)
-    setProjectCategory(category)
-    setFocusedProjectId(projectId)
-    if (typeof window !== 'undefined' && window.location.pathname !== '/projects') {
-      window.history.pushState({ route: 'projects' }, '', '/projects')
-    }
-    setRoute('projects')
-    requestAnimationFrame(() => {
-      if (projectId) {
-        setTimeout(() => {
-          document.getElementById(`all-project-${projectId}`)?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center',
-          })
-        }, 120)
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' })
-      }
+  const setSelectedTech = useCallback((val, origin = 'techstack') => {
+    setTechState({ key: val, origin: val ? origin : null })
+  }, [])
+
+  const toggleTech = useCallback((key, origin = 'techstack') => {
+    setTechState((prev) => {
+      const nextKey = prev.key === key ? null : key
+      return { key: nextKey, origin: nextKey ? origin : null }
     })
   }, [])
 
-  const navigateToHome = useCallback((sectionId = null) => {
-    setFocusedProjectId(null)
-    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-      window.history.pushState({ route: 'home' }, '', sectionId ? `/#${sectionId}` : '/')
-    }
-    setRoute('home')
-    requestAnimationFrame(() => {
-      if (sectionId) {
-        setTimeout(() => {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }, 90)
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' })
+  const navigateToProjects = useCallback(
+    (opts = {}) => {
+      const { category = 'all', tech = undefined, projectId = null } = opts
+      if (tech !== undefined) setSelectedTech(tech)
+      setProjectCategory(category)
+      setFocusedProjectId(projectId)
+      if (typeof window !== 'undefined' && window.location.pathname !== '/projects') {
+        window.history.pushState({ route: 'projects' }, '', '/projects')
       }
-    })
-  }, [])
+      pendingScrollRef.current = projectId
+        ? { type: 'id', id: `all-project-${projectId}`, block: 'center' }
+        : { type: 'top' }
+      const sameRoute = route === 'projects'
+      setRoute('projects')
+      if (sameRoute) {
+        requestAnimationFrame(flushPendingScroll)
+      }
+    },
+    [route, setSelectedTech, flushPendingScroll]
+  )
 
-  const toggleTech = useCallback((key) => {
-    setSelectedTech((prev) => (prev === key ? null : key))
-  }, [])
+  const navigateToHome = useCallback(
+    (sectionId = null) => {
+      setFocusedProjectId(null)
+      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+        window.history.pushState({ route: 'home' }, '', sectionId ? `/#${sectionId}` : '/')
+      }
+      pendingScrollRef.current = sectionId
+        ? { type: 'id', id: sectionId, block: 'start' }
+        : { type: 'top' }
+      const sameRoute = route === 'home'
+      setRoute('home')
+      if (sameRoute) {
+        requestAnimationFrame(flushPendingScroll)
+      }
+    },
+    [route, flushPendingScroll]
+  )
 
   const toggleWireframe = useCallback(() => {
     setWireframeMode((prev) => {
@@ -135,7 +186,9 @@ export function PortfolioProvider({ children }) {
         setFocusedProjectId,
         navigateToProjects,
         navigateToHome,
+        flushPendingScroll,
         selectedTech,
+        inspectorOrigin,
         setSelectedTech,
         toggleTech,
         wireframeMode,

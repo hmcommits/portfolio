@@ -22,30 +22,57 @@
   padding-top: 8px;
 }
 
-/* ─── Badge ─── */
+/* ─── Architectural Status Tag (Non-blinking brushed sheen + spark emblem) ─── */
 .badge {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(211, 47, 47,0.12);
-  border: 1px solid rgba(211, 47, 47,0.3);
+  gap: 9px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(211, 47, 47, 0.1));
+  border: 1px solid rgba(255, 128, 118, 0.36);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   border-radius: 100px;
-  padding: 6px 18px;
+  padding: 6px 16px 6px 13px;
   font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--accent-secondary);
-  letter-spacing: 0.5px;
+  font-weight: 600;
+  color: #f6f7fb;
+  letter-spacing: 0.45px;
   width: fit-content;
 }
-.badgeDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: blink 2s ease-in-out infinite;
+.badge::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -45%;
+  width: 36%;
+  height: 140%;
+  background: linear-gradient(100deg, transparent, rgba(255, 209, 102, 0.2), transparent);
+  transform: skewX(-22deg);
+  animation: badgeSheen 7s ease-in-out infinite;
+  pointer-events: none;
 }
-@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+@keyframes badgeSheen {
+  0%, 72% { left: -45%; opacity: 0; }
+  80% { opacity: 1; }
+  94%, 100% { left: 130%; opacity: 0; }
+}
+.badgeMark {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.38));
+}
+.badgeRule {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+.badgeText {
+  position: relative;
+  z-index: 1;
+}
 
 /* ─── Name (Quiet Mono Eyebrow + 2-Line Display Lockup) ─── */
 .name {

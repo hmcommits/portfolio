@@ -32,6 +32,7 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -43,14 +44,20 @@
   border-radius: 100px;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.25s ease, background 0.25s ease;
+  transition: color 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.icon { display: flex; }
+.icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
 .icon svg { width: 19px; height: 19px; }
 
 .label {
+  position: relative;
+  z-index: 1;
   font-size: 0.55rem;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -61,10 +68,18 @@
   transition: opacity 0.25s ease, max-height 0.25s ease;
 }
 
-.item.active {
-  color: #fff;
+.activePillBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
   background: linear-gradient(135deg, rgba(211, 47, 47, 0.85), rgba(255, 102, 89, 0.55));
   box-shadow: 0 4px 16px rgba(211, 47, 47, 0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.item.active {
+  color: #fff;
 }
 .item.active .label {
   opacity: 1;

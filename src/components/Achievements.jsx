@@ -2,12 +2,14 @@ import { useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react
 import {
   AnimatePresence,
   motion,
+  useDragControls,
   useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from 'framer-motion'
+import { MaskedReveal } from './MotionPrimitives'
 import Lightbox from './Lightbox'
 import styles from './Achievements.module.css'
 import { IMAGES } from '../data/images'
@@ -557,10 +559,11 @@ function AchievementPassCard({
    Collectible Pass Exhibition Drawer / Modal
    (High-res cert left + full story & prev/next pass cycling right)
    ══════════════════════════════════════════ */
-function PassExhibitDrawer({ activeIndex, initialBack, onChangeIndex, onClose, onViewProject }) {
+function PassExhibitDrawer({ activeIndex, initialBack, isMobile, onChangeIndex, onClose, onViewProject }) {
   const isOpen = activeIndex !== null
   const pass = isOpen ? ACHIEVEMENT_PASSES[activeIndex] : null
   const [showBackMedia, setShowBackMedia] = useState(Boolean(initialBack))
+  const dragControls = useDragControls()
 
   useEffect(() => {
     setShowBackMedia(Boolean(initialBack))
@@ -605,12 +608,39 @@ function PassExhibitDrawer({ activeIndex, initialBack, onChangeIndex, onClose, o
             className={styles.exhibitDrawer}
             style={{ '--exhibit-hue': pass.hue }}
             onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            initial={isMobile ? { opacity: 0, y: 48 } : { opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            exit={isMobile ? { opacity: 0, y: 64 } : { opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 280, damping: 25 }}
+            drag={isMobile ? 'y' : false}
+            dragListener={false}
+            dragControls={dragControls}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0.04, bottom: 0.7 }}
+            onDragEnd={(_, info) => {
+              if (isMobile && (info.offset.y > 75 || info.velocity.y > 380)) {
+                onClose()
+              }
+            }}
           >
-            <div className={styles.exhibitTopBar}>
+            {isMobile && (
+              <div
+                className={styles.sheetHandleZone}
+                onPointerDown={(e) => dragControls.start(e)}
+                aria-hidden="true"
+              >
+                <span className={styles.sheetHandlePill} />
+              </div>
+            )}
+            <div
+              className={styles.exhibitTopBar}
+              style={isMobile ? { touchAction: 'none' } : undefined}
+              onPointerDown={(e) => {
+                if (!isMobile) return
+                if (e.target instanceof Element && e.target.closest('button')) return
+                dragControls.start(e)
+              }}
+            >
               <div className={styles.passSerialGroup}>
                 <span className={styles.passId}>PASS #{pass.passNo}</span>
                 <span
@@ -923,6 +953,7 @@ export default function Achievements() {
       <PassExhibitDrawer
         activeIndex={exhibitIndex}
         initialBack={exhibitStartBack}
+        isMobile={isMobile}
         onChangeIndex={(nextIdx) => {
           setExhibitStartBack(false)
           setExhibitIndex(nextIdx)
@@ -934,10 +965,10 @@ export default function Achievements() {
       {/* Header */}
       <motion.div
         className={styles.header}
-        initial={{ opacity: 0, y: -18 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
+        transition={{ duration: 0.45 }}
       >
         <div className={styles.sectionTag}>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
@@ -946,10 +977,24 @@ export default function Achievements() {
           Recognition · {ACHIEVEMENT_PASSES.length} Passes · {CERTS.length} Credentials
         </div>
         <h2 className={styles.sectionTitle}>
-          Achievements &amp; <em className={styles.titleSerif}>Certifications</em>
+          <MaskedReveal>Achievements &amp;</MaskedReveal>{' '}
+          <MaskedReveal delay={0.07}>
+            <em className={styles.titleSerif}>Certifications</em>
+          </MaskedReveal>
         </h2>
         <p className={styles.sectionDesc}>
           Hackathon podiums, global Top 50 finish, and verified industry credentials collected along the journey.
+        </p>
+        <p className={styles.milestoneCallout}>
+          <span className={styles.milestoneNum}>
+            4<span className={styles.milestoneX}>x</span>
+          </span>{' '}
+          <span className={styles.milestoneLabel}>Hackathon +</span>{' '}
+          <span className={styles.milestoneNum}>
+            1<span className={styles.milestoneX}>x</span>
+          </span>{' '}
+          <span className={styles.milestoneLabel}>Ideathon Winner,</span>{' '}
+          <span className={styles.milestoneRest}>and just getting started</span>
         </p>
       </motion.div>
 

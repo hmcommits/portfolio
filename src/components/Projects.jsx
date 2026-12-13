@@ -1,5 +1,6 @@
-import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { MaskedReveal } from './MotionPrimitives'
 import { CATEGORY_META, PROJECTS } from '../data/projects'
 import { TECH_ICONS, BrandIcon } from '../data/icons'
 import { getFeaturedProjectsForTech, getProjectsForTech } from '../data/techUsage'
@@ -62,7 +63,7 @@ function TechPill({ techKey, selectedTech, onToggle }) {
       type="button"
       data-tech-pill="true"
       className={`${styles.pill} ${isHighlighted ? styles.pillHighlighted : ''}`}
-      onClick={() => onToggle(techKey)}
+      onClick={() => onToggle(techKey, 'projects')}
       aria-pressed={isHighlighted}
       title={`Filter & inspect ${label}`}
     >
@@ -95,9 +96,12 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
   const isMatch = !hasMatches || project.techKeys.includes(selectedTech)
   const isDimmed = hasMatches && !isMatch
 
+  const prefersReduced = useReducedMotion()
   const blockRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: blockRef, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [18, -18])
+  const imageY = useTransform(scrollYProgress, [0, 1], [18, -18])
+  const contentY = useTransform(scrollYProgress, [0, 1], [-8, 8])
+  const glowOpacity = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [0.42, 1, 1, 0.42])
 
   const ambientColor = AMBIENT_GLOWS[index % AMBIENT_GLOWS.length]
   const hostSlug = project.live
@@ -120,10 +124,11 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
         className={styles.visualColumn}
         aria-label={`Open ${project.title}`}
       >
-        <div
+        <motion.div
           className={styles.ambientBacklight}
           style={{
             background: `radial-gradient(circle at 50% 50%, ${ambientColor} 0%, transparent 70%)`,
+            opacity: prefersReduced ? 0.85 : glowOpacity,
           }}
           aria-hidden="true"
         />
@@ -138,7 +143,7 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
           </div>
           <div className={styles.screenViewport}>
             <motion.img
-              style={{ y }}
+              style={prefersReduced ? undefined : { y: imageY }}
               src={project.image}
               alt={project.title}
               className={styles.mockupImage}
@@ -149,7 +154,10 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
       </a>
 
       {/* Editorial Content */}
-      <div className={styles.contentColumn}>
+      <motion.div
+        className={styles.contentColumn}
+        style={prefersReduced ? undefined : { y: contentY }}
+      >
         <div className={styles.metaRow}>
           <span className={styles.projectNumber}>{(index + 1).toString().padStart(2, '0')}</span>
           <div className={styles.divider} />
@@ -186,7 +194,7 @@ function ProjectBlock({ project, index, selectedTech, hasMatches, onToggleTech }
           )}
           {project.github && <ActionLink href={project.github} Icon={GithubIcon} label="Source Code" />}
         </div>
-      </div>
+      </motion.div>
     </article>
   )
 }
@@ -209,10 +217,10 @@ export default function Projects() {
         {/* Left-Aligned Editorial Header with subtle index + hairline rule */}
         <motion.div
           className={styles.sectionHeader}
-          initial={{ opacity: 0, y: -18 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.45 }}
         >
           <div className={styles.headerTopRow}>
             <span className={styles.headerIndex} aria-hidden="true">01</span>
@@ -220,7 +228,10 @@ export default function Projects() {
             <div className={styles.headerRule} aria-hidden="true" />
           </div>
           <h2 className={styles.sectionTitle}>
-            Editorial <em className={styles.sectionTitleSerif}>Case Studies</em>
+            <MaskedReveal>Editorial</MaskedReveal>{' '}
+            <MaskedReveal delay={0.07}>
+              <em className={styles.sectionTitleSerif}>Case Studies</em>
+            </MaskedReveal>
           </h2>
 
           <AnimatePresence>
@@ -262,11 +273,12 @@ export default function Projects() {
                   <button
                     type="button"
                     className={styles.filterJumpBtn}
-                    onClick={() =>
+                    onClick={() => {
+                      setSelectedTech(selectedTech, 'techstack')
                       document.getElementById('techstack')?.scrollIntoView({ behavior: 'smooth' })
-                    }
+                    }}
                   >
-                    Inspect Stack ↑
+                    Open in Stack ↓
                   </button>
                   <button
                     type="button"

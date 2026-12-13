@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import useActiveSection, { SECTIONS } from '../hooks/useActiveSection'
 import styles from './MobileNav.module.css'
 
@@ -66,19 +67,30 @@ export default function MobileNav() {
       aria-label="Section navigation"
       aria-hidden={!visible}
     >
-      {SECTIONS.map(({ id, label }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className={`${styles.item} ${activeSection === id ? styles.active : ''}`}
-          aria-label={label}
-          aria-current={activeSection === id ? 'true' : undefined}
-          tabIndex={visible ? 0 : -1}
-        >
-          <span className={styles.icon}>{ICONS[id]}</span>
-          <span className={styles.label}>{label}</span>
-        </a>
-      ))}
+      {SECTIONS.map(({ id, label }) => {
+        const isActive = activeSection === id
+        return (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={`${styles.item} ${isActive ? styles.active : ''}`}
+            aria-label={label}
+            aria-current={isActive ? 'true' : undefined}
+            tabIndex={visible ? 0 : -1}
+          >
+            {isActive && (
+              <motion.span
+                layoutId="activeMobilePill"
+                className={styles.activePillBg}
+                aria-hidden="true"
+                transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.7 }}
+              />
+            )}
+            <span className={styles.icon}>{ICONS[id]}</span>
+            <span className={styles.label}>{label}</span>
+          </a>
+        )
+      })}
     </nav>
   )
 }

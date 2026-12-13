@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
+import { MaskedReveal } from './MotionPrimitives'
 import Lightbox from './Lightbox'
 import styles from './Experience.module.css'
 import { IMAGES } from '../data/images'
@@ -66,10 +67,10 @@ export default function Experience() {
       {/* ── Left-Aligned Editorial Header (Index 02 + Hairline Rule) ── */}
       <motion.div
         className={styles.header}
-        initial={{ opacity: 0, y: -18 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
+        transition={{ duration: 0.45 }}
       >
         <div className={styles.headerTopRow}>
           <span className={styles.headerIndex} aria-hidden="true">02</span>
@@ -77,7 +78,10 @@ export default function Experience() {
           <div className={styles.headerRule} aria-hidden="true" />
         </div>
         <h2 className={styles.sectionTitle}>
-          Professional <em className={styles.titleSerif}>Experience</em>
+          <MaskedReveal>Professional</MaskedReveal>{' '}
+          <MaskedReveal delay={0.07}>
+            <em className={styles.titleSerif}>Experience</em>
+          </MaskedReveal>
         </h2>
       </motion.div>
 

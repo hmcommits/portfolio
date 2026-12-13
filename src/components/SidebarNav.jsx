@@ -1,4 +1,4 @@
-import { useMotionValue } from 'framer-motion'
+import { motion, useMotionValue } from 'framer-motion'
 import useActiveSection, { SECTIONS } from '../hooks/useActiveSection'
 import { MagneticDockItem } from './MagneticDockItem'
 import styles from './SidebarNav.module.css'
@@ -75,7 +75,22 @@ export default function SidebarNav() {
                   aria-label={section.label}
                   aria-current={isActive ? 'true' : undefined}
                 >
-                  {isActive && <span className={styles.activeIndicator} aria-hidden="true" />}
+                  {isActive && (
+                    <>
+                      <motion.span
+                        layoutId="activeSidebarBg"
+                        className={styles.activeBg}
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.7 }}
+                      />
+                      <motion.span
+                        layoutId="activeSidebarBar"
+                        className={styles.activeIndicator}
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.7 }}
+                      />
+                    </>
+                  )}
                   <span className={styles.icon}>{ICONS[section.id]}</span>
                 </a>
               </MagneticDockItem>

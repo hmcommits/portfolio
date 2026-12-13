@@ -358,8 +358,8 @@ export default function HangingIdCard({ className = '' }) {
   }
 
   const dropOffset = isCompact ? -150 : -420
-  const dropSwing = isCompact ? -8 : -13
-  const dropShift = isCompact ? -14 : -30
+  const dropSwing = isCompact ? -11 : -13
+  const dropShift = isCompact ? -18 : -30
 
   return (
     <div className={`${styles.stage} ${className}`}>
@@ -385,7 +385,7 @@ export default function HangingIdCard({ className = '' }) {
             ? { duration: 0.25 }
             : {
                 opacity: { duration: 0.22 },
-                duration: 1.45,
+                duration: isCompact ? 2.05 : 1.45,
                 times: [0, 0.3, 0.52, 0.72, 0.87, 1],
                 ease: 'easeOut',
               }
@@ -458,7 +458,6 @@ export default function HangingIdCard({ className = '' }) {
                   <div className={styles.cardHeader}>
                     <div className={styles.brandCluster}>
                       <span className={styles.monogram} aria-hidden="true">HM</span>
-                      <span className={styles.passCode}>ID // 2026</span>
                     </div>
                     <button
                       type="button"
@@ -607,7 +606,7 @@ export default function HangingIdCard({ className = '' }) {
                     <div className={styles.backQrText}>
                       <span className={styles.scanLabel}>Scan to connect</span>
                       <span className={styles.scanSub}>LinkedIn · Verified Profile</span>
-                      <span className={styles.scanHint}>PASS ID · HM-2026</span>
+                      <span className={styles.scanHint}>PASS ID · HM</span>
                     </div>
                   </div>
                 </div>

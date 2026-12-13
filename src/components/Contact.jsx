@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { MaskedReveal } from './MotionPrimitives'
 import { BrandIcon } from '../data/icons'
 import { usePortfolio } from '../context/PortfolioContext'
 import styles from './Contact.module.css'
@@ -134,10 +135,10 @@ export default function Contact() {
       {/* ── Header ── */}
       <motion.div
         className={styles.header}
-        initial={{ opacity: 0, y: -18 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45 }}
       >
         <div className={styles.sectionTag}>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
@@ -146,7 +147,10 @@ export default function Contact() {
           Dispatch
         </div>
         <h2 className={styles.sectionTitle}>
-          Say Hi, <em className={styles.titleSerif}>Don&apos;t Be Shy</em>
+          <MaskedReveal>Say Hi,</MaskedReveal>{' '}
+          <MaskedReveal delay={0.07}>
+            <em className={styles.titleSerif}>Don&apos;t Be Shy</em>
+          </MaskedReveal>
         </h2>
       </motion.div>
 

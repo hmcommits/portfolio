@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, motion, useDragControls, useInView, useReducedMotion } from 'framer-motion'
+import { MaskedReveal } from './MotionPrimitives'
 import { TECH_ICONS, BrandIcon } from '../data/icons'
 import { CATEGORY_META } from '../data/projects'
 import { TECH_USAGE, getProjectsForTech } from '../data/techUsage'
@@ -173,7 +174,13 @@ function TechPill({ techKey, selectedTech, onToggle, hintGlow, pillIndex }) {
 }
 
 /* ── Signature Hue-Tinted Curved Inspector Window ── */
-function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpToProject }) {
+function TechInspectorWindow({
+  selectedTech,
+  onClear,
+  onOpenAllWithTech,
+  onJumpToProject,
+  onDragStartHandle,
+}) {
   const tech = selectedTech ? TECH_ICONS[selectedTech] : null
   if (!tech) return null
 
@@ -189,15 +196,33 @@ function TechInspectorWindow({ selectedTech, onClear, onOpenAllWithTech, onJumpT
       style={{ '--inspector-hue': hue }}
       role="region"
       aria-label={`${tech.label} project inspector`}
-      initial={{ opacity: 0, x: 28, scale: 0.97 }}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      exit={{ opacity: 0, x: 22, scale: 0.97 }}
+      initial={onDragStartHandle ? { opacity: 0, y: 8 } : { opacity: 0, x: 28, scale: 0.97 }}
+      animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      exit={onDragStartHandle ? { opacity: 0, y: 8 } : { opacity: 0, x: 22, scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 300, damping: 27 }}
     >
       <div className={styles.inspectorTopGlowLine} aria-hidden="true" />
 
+      {onDragStartHandle && (
+        <div
+          className={styles.sheetHandleZone}
+          onPointerDown={onDragStartHandle}
+          aria-hidden="true"
+        >
+          <span className={styles.sheetHandlePill} />
+        </div>
+      )}
+
       {/* Curved Window Chrome Header */}
-      <div className={styles.windowChrome}>
+      <div
+        className={styles.windowChrome}
+        style={onDragStartHandle ? { touchAction: 'none', cursor: 'grab' } : undefined}
+        onPointerDown={(e) => {
+          if (!onDragStartHandle) return
+          if (e.target instanceof Element && e.target.closest('button')) return
+          onDragStartHandle(e)
+        }}
+      >
         <div className={styles.windowDots} aria-hidden="true">
           <span className={styles.dotHue} />
           <span className={styles.dotMuted} />
@@ -371,8 +396,9 @@ function ToolCard({ tool }) {
    Main TechStack component
    ══════════════════════════════════════════════ */
 export default function TechStack() {
-  const { selectedTech, toggleTech, setSelectedTech, navigateToProjects } = usePortfolio()
+  const { selectedTech, inspectorOrigin, toggleTech, setSelectedTech, navigateToProjects } = usePortfolio()
   const reducedMotion = useReducedMotion()
+  const sheetDragControls = useDragControls()
   const stackGridRef = useRef(null)
   const isStackInView = useInView(stackGridRef, { once: false, amount: 0.16 })
   const [hintGlow, setHintGlow] = useState(false)
@@ -408,14 +434,25 @@ export default function TechStack() {
       if (target.closest('[data-tech-inspector], [data-tech-pill], [data-tech-filter-keep]')) return
       setSelectedTech(null)
     }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedTech(null)
+    }
     document.addEventListener('click', onDocClick)
-    return () => document.removeEventListener('click', onDocClick)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('click', onDocClick)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [selectedTech, setSelectedTech])
 
-  const isSplitDesktop = Boolean(selectedTech) && !isNarrow
+  const isSplitDesktop = Boolean(selectedTech) && !isNarrow && inspectorOrigin === 'techstack'
+  const showFloatingInspector = Boolean(selectedTech) && (isNarrow || inspectorOrigin === 'projects')
 
   const handleJumpToProject = (proj) => {
     if (proj.featured && document.getElementById(`project-${proj.id}`)) {
+      if (inspectorOrigin === 'projects' || isNarrow) {
+        setSelectedTech(null)
+      }
       jumpToElement(`project-${proj.id}`)
     } else {
       navigateToProjects({ projectId: proj.id, tech: selectedTech })
@@ -428,10 +465,10 @@ export default function TechStack() {
         {/* ── Section header ── */}
         <motion.div
           className={styles.sectionHeader}
-          initial={{ opacity: 0, y: -18 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.45 }}
         >
           <div className={styles.sectionTag}>
             <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
@@ -440,7 +477,10 @@ export default function TechStack() {
             Arsenal
           </div>
           <h2 className={styles.sectionTitle}>
-            My <em className={styles.sectionTitleSerif}>Tech Stack</em>
+            <MaskedReveal>My</MaskedReveal>{' '}
+            <MaskedReveal delay={0.07}>
+              <em className={styles.sectionTitleSerif}>Tech Stack</em>
+            </MaskedReveal>
           </h2>
           <p className={styles.sectionDesc}>
             Technologies powering my production builds, hackathon wins, and AI systems.
@@ -487,10 +527,10 @@ export default function TechStack() {
               })()}
             </motion.div>
 
-            {/* Right Sticky Curved Inspector Window (Desktop) */}
+            {/* Right Sticky Curved Inspector Window (Desktop inside TechStack) */}
             {!isNarrow && (
               <AnimatePresence mode="wait">
-                {selectedTech && (
+                {selectedTech && inspectorOrigin === 'techstack' && (
                   <aside className={styles.rightColumn} aria-live="polite">
                     <TechInspectorWindow
                       selectedTech={selectedTech}
@@ -505,25 +545,34 @@ export default function TechStack() {
           </div>
         </LayoutGroup>
 
-        {/* Mobile / Tablet Curved Floating Inspector Sheet */}
-        {isNarrow &&
-          typeof document !== 'undefined' &&
+        {/* Contextual Floating Inspector Portal (All viewports when triggered from Projects, plus Mobile sheets) */}
+        {typeof document !== 'undefined' &&
           createPortal(
             <AnimatePresence>
-              {selectedTech && (
+              {showFloatingInspector && (
                 <motion.div
-                  className={styles.mobileSheetBackdrop}
+                  className={isNarrow ? styles.mobileSheetBackdrop : styles.projectFloatBackdrop}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setSelectedTech(null)}
                 >
                   <motion.div
-                    className={styles.mobileSheetWrap}
-                    initial={{ y: 40, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 40, opacity: 0 }}
+                    className={isNarrow ? styles.mobileSheetWrap : styles.projectFloatWrap}
+                    initial={isNarrow ? { y: 48, opacity: 0 } : { x: 36, opacity: 0, scale: 0.97 }}
+                    animate={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+                    exit={isNarrow ? { y: 72, opacity: 0 } : { x: 28, opacity: 0, scale: 0.97 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    drag={isNarrow ? 'y' : false}
+                    dragListener={false}
+                    dragControls={sheetDragControls}
+                    dragConstraints={{ top: 0, bottom: 0 }}
+                    dragElastic={{ top: 0.04, bottom: 0.7 }}
+                    onDragEnd={(_, info) => {
+                      if (isNarrow && (info.offset.y > 75 || info.velocity.y > 380)) {
+                        setSelectedTech(null)
+                      }
+                    }}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <TechInspectorWindow
@@ -531,6 +580,7 @@ export default function TechStack() {
                       onClear={() => setSelectedTech(null)}
                       onOpenAllWithTech={(t) => navigateToProjects({ tech: t })}
                       onJumpToProject={handleJumpToProject}
+                      onDragStartHandle={isNarrow ? (e) => sheetDragControls.start(e) : undefined}
                     />
                   </motion.div>
                 </motion.div>

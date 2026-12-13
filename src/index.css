@@ -11,18 +11,19 @@
 :root {
   --bg-base:          #120303;
   --accent-primary:   #d32f2f;
-  --accent-secondary: #ff6659;
+  --accent-secondary: #ff7b72;
   --accent-pink:      #ff6b9d;
   --accent-gold:      #ffd166;
-  --text-primary:     #f0f4ff;
-  --text-secondary:   #8892b0;
-  --text-muted:       #6b7a99;   /* lightened for WCAG AA contrast on dark bg */
+  --text-primary:     #f6f7fb;
+  --text-secondary:   #c2c8da;
+  --text-muted:       #9aa3bd;   /* crisp accessible contrast across dark crimson canvas */
   --glass-bg:         rgba(255, 255, 255, 0.04);
   --glass-border:     rgba(255, 255, 255, 0.08);
   --glass-shadow:     rgba(0, 0, 0, 0.4);
   --gradient-type:    linear-gradient(135deg, #f8f9fc 0%, #ff8a80 48%, #ffd166 100%);
   --font-main:        'Outfit', sans-serif;
-  --font-mono:        'JetBrains Mono', monospace;
+  --font-display:     'Bricolage Grotesque', 'Outfit', sans-serif;
+  --font-mono:        'IBM Plex Mono', monospace;
   --font-serif:       'Instrument Serif', Georgia, serif;
   --radius-sm:        10px;
   --radius-md:        18px;
